@@ -4,9 +4,9 @@ Written 27 December 2026 from five research reports in [docs/research](docs/rese
 
 Labels: **Measured** = we ran it. **Sourced** = read on a page linked in the research. **Guess** = our judgement, not tested yet.
 
-## 0. Where it stands (27 December 2026, second pass)
+## 0. Where it stands (27 December 2026, third pass)
 
-**The first act is built and playable: 7 nights, ending in a storm boss.** This section wins wherever an older section disagrees.
+**Seven acts are built and playable: 54 nights, each act ending in a boss.** Eight more acts and a workshop with real Rust, C++, Python, SQL and DevOps tools are being built. This section wins wherever an older section disagrees.
 
 It is now built for one player, Aman. So testers, market, rivals and release plans below are history, kept only for reference.
 
@@ -24,7 +24,7 @@ It is now built for one player, Aman. So testers, market, rivals and release pla
 
 How a night works: read the letter, write code, survive three growing waves, then the same code is checked on four hidden nights. Hints open one at a time, only after a new failed attempt. A won window starts to flicker after 3 days, then 7, 20 and 60, and asks you to rebuild it from an empty page. `lib.py` keeps your own functions for later nights.
 
-**Next act, "Under the floor": AI inference.** The full spec for writing a continuous-batching scheduler is in [05-cloud-devops-inference.md](docs/research/05-cloud-devops-inference.md). Then SQL indexes, graphs, and queues across two offices.
+**Every night of all seven acts was won in a real browser with real clicks**, and every starting program was seen to lose with a clear message.
 
 **Not known yet:** whether it is fun and whether the difficulty is right. Only bots and Claude have played it.
 
