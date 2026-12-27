@@ -35,6 +35,8 @@ import { metalA } from './acts/metalA.ts';
 import { metalB } from './acts/metalB.ts';
 import { robotA } from './acts/robotA.ts';
 import { robotB } from './acts/robotB.ts';
+import { sigA } from './acts/sigA.ts';
+import { sigB } from './acts/sigB.ts';
 import { cloudA } from './acts/cloudA.ts';
 import { cloudB } from './acts/cloudB.ts';
 import { webA } from './acts/webA.ts';
@@ -76,6 +78,7 @@ export const ACTS: { key: string; title: string; line: string; nights: Night[] }
   { key: 'logic', title: 'The silent machine', line: 'It answers yes or no, and that turns out to be enough', nights: [...logicA, ...logicB] },
   { key: 'metal', title: 'The engine room', line: 'Small machines that must never be late', nights: [...metalA, ...metalB] },
   { key: 'robot', title: 'The walking yard', line: 'Everything here moves, and most of it knows where it is', nights: [...robotA, ...robotB] },
+  { key: 'sig', title: 'The listening post', line: 'A light far out on the water, blinking for somebody', nights: [...sigA, ...sigB] },
   { key: 'cloud', title: 'The weather balloons', line: 'Somebody else’s machines, and your bill', nights: [...cloudA, ...cloudB] },
   { key: 'web', title: 'The front counter', line: 'Everybody comes to the counter, and some of them lie', nights: [...webA, ...webB] },
   { key: 'dist', title: 'The seven bells', line: 'They ring only when most of them agree', nights: [...distA, ...distB] },
