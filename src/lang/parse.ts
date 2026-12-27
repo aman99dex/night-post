@@ -67,6 +67,8 @@ function tokenize(src: string, line0 = 1, inline = false): Tok[] {
 const AUG = new Set(['+=', '-=', '*=', '/=', '//=', '%=', '**=', '&=', '|=', '^=', '>>=', '<<=']);
 const BINP: Record<string, number> = { '|': 1, '^': 2, '&': 3, '<<': 4, '>>': 4, '+': 5, '-': 5, '*': 6, '/': 6, '//': 6, '%': 6 };
 
+/** A pattern turns the value it looks at into a true or false test. `star` marks *rest. */
+type Pat = ((v: Node) => Node) & { star?: boolean };
 class P {
   T: Tok[]; i = 0;
   constructor(t: Tok[]) { this.T = t }
@@ -98,15 +100,63 @@ class P {
         this.i++; const b = this.block('try'), hs: Node[] = [];
         while (this.k === 'except') { const l = this.line; this.i++; let ty = null, as = null; if (this.k !== ':') { ty = this.expr(); if (this.at('as')) as = this.need('NAME').v } hs.push({ t: 'H', line: l, ty, as, b: this.block('except') }) }
         const e = this.at('else') ? this.block('else') : null;
-        if (this.k === 'finally') this.err('"finally" is not supported here yet.');
-        if (!hs.length) this.err('A try needs an except after it.');
-        out.push({ t: 'Try', line, b, hs, e }); return;
+        const f = this.at('finally') ? this.block('finally') : null;
+        if (!hs.length && (!f || e)) this.err('A try needs an except or a finally after it.');
+        out.push({ t: 'Try', line, b, hs, e, f }); return;
       }
-      case 'with': case 'async': case 'await': this.err(`"${this.k}" is not supported here yet.`);
-      case 'elif': case 'else': case 'except': this.err(`This "${this.k}" does not line up with a block above it.`);
+      case 'with': {
+        this.i++; const it: { e: Node; v: Node | null }[] = [], p = this.k === '(' && this.withParens(); if (p) this.i++;
+        do { if (p && this.k === ')') break; const e = this.expr(); let v = null; if (this.at('as')) { v = this.bin(1); this.tgt(v) } it.push({ e, v }) } while (this.at(',')); if (p) this.need(')');
+        out.push(it.reduceRight<Node[]>((b, x) => [{ t: 'With', line, e: x.e, v: x.v, b }], this.block('with'))[0]); return;
+      }
+      case 'async': case 'await': this.err(`"${this.k}" is not supported here yet.`);
+      case 'NAME': if (this.isMatch()) this.match(out); else this.simple(out); return;
+      case 'elif': case 'else': case 'except': case 'finally': this.err(`This "${this.k}" does not line up with a block above it.`);
       default: this.simple(out);
     }
   }
+  /** with (a as x, b as y): the bracket belongs to "with" only if the line ends right after it closes and there is an "as" or a comma inside. */
+  withParens() { let d = 0, j = this.i, as = false; for (; ; j++) { const k = this.T[j].k; if (k === 'EOF' || k === 'NL') return false; if ('([{'.includes(k)) d++; else if (')]}'.includes(k) && !--d) return as && this.T[j + 1].k === ':'; else if (d === 1 && k === 'as') as = true } }
+  /** "match" is only a keyword when the line ends in ":" and the block below starts with "case". */
+  isMatch() { const T = this.T; let j = this.i; if (T[j].v !== 'match' || ['=', '.', ',', ':', 'NL', ')'].includes(T[j + 1].k)) return false; while (T[j].k !== 'NL' && T[j].k !== 'EOF') j++; return T[j - 1].k === ':' && T[j + 1]?.k === 'INDENT' && T[j + 2].v === 'case' }
+  /** match becomes plain if tests on a hidden variable, so the rest of the language does not need to know about it. */
+  match(out: Node[]) {
+    const line = this.line; this.i++; const x: Node = { t: 'Name', line, n: '.m' + this.m++ }, arms: { c: Node; b: Node[]; line: number }[] = [];
+    out.push({ t: 'Assign', line, ts: [x], e: this.exprs() }); this.need(':', ' after match'); this.need('NL'); this.need('INDENT');
+    while (this.k !== 'DEDENT' && this.k !== 'EOF') {
+      const l = this.line; if (this.T[this.i].v !== 'case') this.err('Only "case" blocks belong inside match.'); this.i++;
+      let c = this.patTop()(x); if (this.at('if')) c = { t: 'Bool', line: l, op: 'and', a: c, b: this.named() }; arms.push({ c, line: l, b: this.block('case') });
+    }
+    this.at('DEDENT'); out.push(arms.reduceRight<Node[] | null>((e, a) => [{ t: 'If', line: a.line, c: a.c, b: a.b, e }], null)![0]);
+  }
+  m = 0;
+  patTop(): Pat { const line = this.line, p = this.patAs(); return this.k === ',' || p.star !== undefined ? this.patSeq(line, p, ':') : p }
+  patAs(): Pat { let p = this.patOne(); while (this.at('|')) { const a = p, b = this.patOne(), line = this.line; p = v => ({ t: 'Bool', line, op: 'or', a: a(v), b: b(v) }) } if (this.at('as')) { const a = p, line = this.line, n = this.need('NAME').v; p = v => ({ t: 'Bool', line, op: 'and', a: a(v), b: { t: 'Bind', line, n, e: v } }) } return p }
+  patSeq(line: number, first: Pat | null, end: string): Pat {
+    const ps = first ? [first] : []; if (!first || this.at(',')) while (this.k !== end && this.k !== 'if') { ps.push(this.patAs()); if (!this.at(',')) break }
+    const star = ps.findIndex(p => p.star !== undefined); return this.patCall(line, '.seq', [{ t: 'Int', line, v: ps.length }, { t: 'Int', line, v: star }], ps);
+  }
+  /** Asks a hidden helper to take the value apart (a tuple of parts, or None), then tests each part. */
+  patCall(line: number, f: string, args: Node[], ps: Pat[]): Pat {
+    const n = '.m' + this.m++; return v => ps.reduce<Node>((a, p, i) => ({ t: 'Bool', line, op: 'and', a, b: p({ t: 'Index', line, e: { t: 'Name', line, n }, ix: { t: 'Int', line, v: i } }) }),
+      { t: 'Cmp', line, a: { t: 'Walrus', line, n, e: { t: 'Call', line, f: { t: 'Name', line, n: f }, args: [v, ...args], kw: [], star: false } }, ops: ['is not'], v: [{ t: 'Const', line, v: null }] });
+  }
+  patOne(): Pat {
+    const line = this.line, k = this.k, is = (e: Node, op = '=='): Pat => v => ({ t: 'Cmp', line, a: v, ops: [op], v: [e] }), bind = (n: string): Pat => v => n === '_' ? { t: 'Const', line, v: true } : { t: 'Bind', line, n, e: v };
+    if (k === 'True' || k === 'False' || k === 'None') return is(this.atom(), 'is'); if (k === 'INT' || k === 'FLT' || k === 'STR') return is(this.atom()); if (k === '-') return is(this.unary());
+    if (this.at('*')) return Object.assign(bind(this.need('NAME').v), { star: true });
+    if (this.at('[')) { const p = this.patSeq(line, null, ']'); this.need(']'); return p }
+    if (this.at('(')) { if (this.at(')')) return this.patSeq(line, null, this.k); const a = this.patAs(), p = this.k === ',' || a.star ? this.patSeq(line, a, ')') : a; this.need(')'); return p }
+    if (this.at('{')) {
+      const ks: Node[] = [], ps: Pat[] = []; let rest = false; while (this.k !== '}') { if (this.at('**')) { rest = true; ps.push(bind(this.need('NAME').v)) } else { ks.push(this.k === 'NAME' ? this.dotted() : this.unary()); this.need(':'); ps.push(this.patAs()) } if (!this.at(',')) break } this.need('}');
+      return this.patCall(line, '.map', [{ t: 'Tuple', line, v: ks }, { t: 'Const', line, v: rest }], ps);
+    }
+    if (k !== 'NAME') return this.err(`I do not understand this pattern: ${this.show()}.`);
+    const e = this.dotted(); if (!this.at('(')) return e.t === 'Name' ? bind(e.n) : is(e);
+    const ps: Pat[] = [], ks: Node[] = []; while (this.k !== ')') { if (this.k === 'NAME' && this.T[this.i + 1].k === '=') { ks.push({ t: 'Str', line, v: this.need('NAME').v }); this.i++ } else if (ks.length) this.err('Plain patterns must come before named ones.'); ps.push(this.patAs()); if (!this.at(',')) break } this.need(')');
+    return this.patCall(line, '.cls', [e, { t: 'Int', line, v: ps.length - ks.length }, { t: 'Tuple', line, v: ks }], ps);
+  }
+  dotted(): Node { const line = this.line; let e: Node = { t: 'Name', line, n: this.need('NAME').v }; while (this.at('.')) e = { t: 'Attr', line, e, n: this.need('NAME').v }; return e }
   elifs(): Node[] | null {
     if (this.k === 'elif') { const line = this.line; this.i++; const c = this.named(), b = this.block('elif'); return [{ t: 'If', line, c, b, e: this.elifs() }] }
     return this.at('else') ? this.block('else') : null;
@@ -124,13 +174,13 @@ class P {
       case 'break': this.i++; return { t: 'Break', line };
       case 'continue': this.i++; return { t: 'Continue', line };
       case 'return': this.i++; return { t: 'Return', line, v: this.k === 'NL' || this.k === ';' ? null : this.exprs() };
-      case 'raise': { this.i++; const v = this.k === 'NL' ? null : this.expr(); if (this.at('from')) this.expr(); return { t: 'Raise', line, v } }
+      case 'raise': { this.i++; const v = this.k === 'NL' ? null : this.expr(); const from = this.at('from') ? this.expr() : null; return { t: 'Raise', line, v, from } }
       case 'assert': { this.i++; const c = this.expr(); return { t: 'Assert', line, c, m: this.at(',') ? this.expr() : null } }
       case 'global': case 'nonlocal': { const t = this.k === 'global' ? 'Global' : 'Nonlocal'; this.i++; const n = [this.need('NAME').v]; while (this.at(',')) n.push(this.need('NAME').v); return { t, line, n } }
-      case 'del': { this.i++; const v = [this.expr()]; while (this.at(',')) v.push(this.expr()); return { t: 'Del', line, v } }
-      case 'import': { this.i++; const m = this.need('NAME').v; return { t: 'Import', line, m, as: this.at('as') ? this.need('NAME').v : m } }
+      case 'del': { this.i++; const v: Node[] = [], add = (n: Node): void => { if (n.t === 'Tuple' || n.t === 'List') n.v.forEach(add); else if (n.t === 'Name' || n.t === 'Attr' || n.t === 'Index') v.push(n); else this.err('You cannot delete this.', n.line) }; do add(this.expr()); while (this.at(',')); return { t: 'Del', line, v } }
+      case 'import': { this.i++; const ms: [string, string][] = []; do { const m = this.mod(); ms.push([m, this.at('as') ? this.need('NAME').v : m]) } while (this.at(',')); return { t: 'Import', line, ms } }
       case 'from': {
-        this.i++; const m = this.need('NAME').v; this.need('import'); const n: [string, string][] = [];
+        this.i++; const m = this.mod(); this.need('import'); const n: [string, string][] = [];
         if (this.at('*')) return { t: 'From', line, m, n: null };
         const p = this.at('('); do { const a = this.need('NAME').v; n.push([a, this.at('as') ? this.need('NAME').v : a]) } while (this.at(',') && this.k !== ')'); if (p) this.need(')');
         return { t: 'From', line, m, n };
@@ -138,7 +188,7 @@ class P {
     }
     const v = this.exprs();
     if (AUG.has(this.k)) { const op = this.k.slice(0, -1); this.i++; this.tgt(v, true); return { t: 'Aug', line, v, op, e: this.exprs() } }
-    if (this.k === ':' && ['Name', 'Attr', 'Index'].includes(v.t)) { this.i++; this.expr(); return this.at('=') ? { t: 'Assign', line, ts: [v], e: this.exprs() } : { t: 'Pass', line } }
+    if (this.k === ':' && ['Name', 'Attr', 'Index'].includes(v.t)) { this.i++; const h = this.expr(), hn = h.t === 'Index' ? h.e : h, ann = v.t === 'Name' && hn.n !== 'ClassVar' ? v.n : null; return this.at('=') ? { t: 'Assign', line, ts: [v], e: this.exprs(), ann } : { t: 'Pass', line, ann } }
     if (this.k === '=') { const ts = [v]; let e!: Node; while (this.at('=')) { e = this.exprs(); ts.push(e) } ts.pop(); ts.forEach(x => this.tgt(x)); return { t: 'Assign', line, ts, e } }
     return { t: 'Expr', line, e: v };
   }
@@ -147,23 +197,29 @@ class P {
     if (!aug && (n.t === 'Tuple' || n.t === 'List')) { n.v.forEach((x: Node) => this.tgt(x.t === 'Star' ? x.e : x)); return }
     this.err(n.t === 'Call' ? 'You cannot assign to a function call. Did you mean "=="?' : 'You cannot assign to this.', n.line);
   }
+  mod(): string { let m = this.need('NAME').v; while (this.at('.')) m += '.' + this.need('NAME').v; return m }
   params(end: string) {
-    const ps: { n: string; d: Node | null }[] = []; let star: string | null = null;
+    type A = { n: string; d: Node | null }; const ps: A[] = [], ko: A[] = []; let star: string | null = null, dstar: string | null = null, named = false; const hint = () => { if (end === ')' && this.at(':')) this.expr() };
     while (this.k !== end) {
-      if (this.k === '**') this.err('**kwargs is not supported here yet.');
-      if (this.at('*')) star = this.need('NAME').v;
-      else { const n = this.need('NAME', ' for the parameter').v; if (end === ')' && this.at(':')) this.expr(); const d = this.at('=') ? this.expr() : null; if (!d && !star && ps.some(p => p.d)) this.err('A parameter with a default must come after the ones without.'); if (star) this.err('Parameters after *args are not supported here yet.'); ps.push({ n, d }) }
+      if (dstar) this.err('Nothing can come after **' + dstar + '.');
+      if (this.at('**')) { dstar = this.need('NAME').v; hint() }
+      else if (this.at('*')) { if (named) this.err('Only one * is allowed in a parameter list.'); named = true; if (this.k !== ',') { star = this.need('NAME').v; hint() } }
+      else if (!this.at('/')) { const n = this.need('NAME', ' for the parameter').v; if ([...ps, ...ko].some(p => p.n === n)) this.err(`The parameter ${n} is there twice.`); hint(); const d = this.at('=') ? this.expr() : null; if (!d && !named && ps.some(p => p.d)) this.err('A parameter with a default must come after the ones without.'); (named ? ko : ps).push({ n, d }) }
       if (!this.at(',')) break;
     }
-    return { ps, star };
+    return { ps, ko, star, dstar };
   }
   def(deco: Node[]): Node { const line = this.line; this.need('def'); const n = this.need('NAME', ' for the function').v; this.need('('); const p = this.params(')'); this.need(')'); if (this.at('->')) this.expr(); return { t: 'Def', line, n, ...p, b: this.block('def'), deco } }
-  cls(deco: Node[]): Node { const line = this.line; this.need('class'); const n = this.need('NAME').v; let base = null; if (this.at('(')) { if (this.k !== ')') base = this.expr(); this.need(')') } return { t: 'Class', line, n, base, b: this.block('class'), deco } }
+  cls(deco: Node[]): Node {
+    const line = this.line; this.need('class'); const n = this.need('NAME').v, bases: Node[] = [];
+    if (this.at('(')) { while (this.k !== ')') { if (this.k === 'NAME' && this.T[this.i + 1].k === '=') { if (this.T[this.i].v !== 'metaclass') this.err('Only base classes can go here.'); this.i += 2 } bases.push(this.expr()); if (!this.at(',')) break } this.need(')') }
+    return { t: 'Class', line, n, bases, b: this.block('class'), deco };
+  }
 
   targets(): Node { const line = this.line, v = [this.star(true)]; let c = false; while (this.at(',')) { c = true; if (this.k === 'in') break; v.push(this.star(true)) } const r = c ? { t: 'Tuple', line, v } : v[0]; this.tgt(r); return r }
   star(t = false): Node { const line = this.line; if (this.at('*')) return { t: 'Star', line, e: this.bin(1) }; return t ? this.bin(1) : this.named() }
   exprs(): Node { const line = this.line; if (this.k === 'yield') return this.yld(); const v = [this.star()]; let c = false; while (this.at(',')) { c = true; if (['NL', '=', ')', ']', '}', ':', 'EOF', ';'].includes(this.k)) break; v.push(this.star()) } return c ? { t: 'Tuple', line, v } : v[0] }
-  yld(): Node { const line = this.line; this.need('yield'); if (this.k === 'from') this.err('"yield from" is not supported here yet.'); return { t: 'Yield', line, e: this.k === 'NL' || this.k === ')' ? null : this.exprs() } }
+  yld(): Node { const line = this.line; this.need('yield'); if (this.at('from')) return { t: 'YieldFrom', line, e: this.expr() }; return { t: 'Yield', line, e: this.k === 'NL' || this.k === ')' ? null : this.exprs() } }
   named(): Node { const line = this.line, e = this.expr(); if (this.k === ':=') { if (e.t !== 'Name') this.err('":=" needs a plain name on its left.'); this.i++; return { t: 'Walrus', line, n: e.n, e: this.expr() } } return e }
   expr(): Node {
     const line = this.line;
@@ -197,8 +253,8 @@ class P {
       else if (this.at('(')) {
         const args: Node[] = [], kw: [string, Node][] = []; let star = false;
         while (this.k !== ')') {
-          if (this.k === '**') this.err('Calling with ** is not supported here yet.');
-          if (this.k === 'NAME' && this.T[this.i + 1].k === '=') { const n = this.need('NAME').v; this.i++; kw.push([n, this.expr()]) }
+          if (this.at('**')) kw.push(['**', this.expr()]);
+          else if (this.k === 'NAME' && this.T[this.i + 1].k === '=') { const n = this.need('NAME').v; this.i++; kw.push([n, this.expr()]) }
           else { const e = this.star(); if (e.t === 'Star') star = true; if (kw.length) this.err('Plain arguments must come before named ones.'); args.push(this.k === 'for' ? this.comp('Gen', e, null, line) : e) }
           if (!this.at(',')) break;
         }
@@ -224,13 +280,16 @@ class P {
       case 'True': case 'False': return { t: 'Const', line, v: tk.k === 'True' };
       case 'None': return { t: 'Const', line, v: null };
       case 'NAME': return { t: 'Name', line, n: tk.v };
+      case '...': return { t: 'Name', line, n: 'Ellipsis' };
       case 'STR': { const ps: Node[] = []; this.i--; while (this.k === 'STR') { const s = this.T[this.i++]; ps.push(s.pre!.includes('f') ? fstr(s.v, line) : { t: 'Str', line, v: s.v }) } return ps.length === 1 ? ps[0] : ps.every(p => p.t === 'Str') ? { t: 'Str', line, v: ps.map(p => p.v).join('') } : { t: 'FStr', line, v: ps.flatMap(p => p.t === 'Str' ? [p] : p.v) } }
       case '(': { if (this.at(')')) return { t: 'Tuple', line, v: [] }; if (this.k === 'yield') { const y = this.yld(); this.need(')'); return y } const e = this.exprs(); const r = this.k === 'for' ? this.comp('Gen', e, null, line) : e; if (!this.at(')')) this.err('A "(" on this line is never closed.', line); return r }
       case '[': { if (this.at(']')) return { t: 'List', line, v: [] }; const a = this.star(); if (this.k === 'for') { const c = this.comp('List', a, null, line); this.need(']'); return c } const v = [a]; while (this.at(',')) { if (this.k === ']') break; v.push(this.star()) } if (!this.at(']')) this.err('A "[" on this line is never closed.', line); return { t: 'List', line, v } }
       case '{': {
         if (this.at('}')) return { t: 'Dict', line, v: [] };
+        const all = this.k === '**', two = (): Node[] => { const l = this.line; if (this.at('**')) return [{ t: 'Spread2', line: l, e: this.bin(1) }]; const k = this.expr(); this.need(':'); return [k, this.expr()] };
+        if (all) { const v = two(); while (this.at(',')) { if (this.k === '}') break; v.push(...two()) } if (!this.at('}')) this.err('A "{" on this line is never closed.', line); return { t: 'Dict', line, v } }
         const a = this.star();
-        if (this.at(':')) { const b = this.expr(); if (this.k === 'for') { const c = this.comp('Dict', a, b, line); this.need('}'); return c } const v = [a, b]; while (this.at(',')) { if (this.k === '}') break; v.push(this.expr()); this.need(':'); v.push(this.expr()) } if (!this.at('}')) this.err('A "{" on this line is never closed.', line); return { t: 'Dict', line, v } }
+        if (this.at(':')) { const b = this.expr(); if (this.k === 'for') { const c = this.comp('Dict', a, b, line); this.need('}'); return c } const v = [a, b]; while (this.at(',')) { if (this.k === '}') break; v.push(...two()) } if (!this.at('}')) this.err('A "{" on this line is never closed.', line); return { t: 'Dict', line, v } }
         if (this.k === 'for') { const c = this.comp('Set', a, null, line); this.need('}'); return c }
         const v = [a]; while (this.at(',')) { if (this.k === '}') break; v.push(this.star()) } if (!this.at('}')) this.err('A "{" on this line is never closed.', line); return { t: 'Set', line, v };
       }
