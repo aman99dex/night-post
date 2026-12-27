@@ -1,0 +1,8 @@
+/** What each act teaches, in the words you would search for. The story names stay as they are. */
+export const TOPICS: Record<string, string> = {
+  desk: 'First steps: event loop, hash map, heap, cache, retries', floor: 'DSA: arrays, windows, stacks, binary search', roads: 'DSA: trees, graphs, dynamic programming, backtracking',
+  ledger: 'Backend: databases, indexes, queues, rate limits', region: 'System design: load balancing, sharding, replication', winter: 'DevOps: Kubernetes, deploys, autoscaling, alerts', furnace: 'AI inference: serving large models fast',
+  lld: 'Low level design and machine coding', hld: 'High level design: feeds, search, chat, uploads', dsa: 'DSA interview patterns', store: 'How databases and streams work inside', wire: 'Networks, operating systems and security', py: 'Python in depth', ml: 'Machine learning from scratch', agents: 'AI agents: tools, RAG, evals, safety',
+  volt: 'Electronics: circuits, transistors, sensors, power', logic: 'Digital logic: from gates to a processor', metal: 'Embedded systems and firmware', robot: 'Robotics: control, localisation, planning', sig: 'Signals: filters, Fourier, error correction', cloud: 'Cloud: CDN, queues, identity, networks, cost', web: 'Web and APIs: caching, OAuth, TLS, webhooks', dist: 'Distributed systems: Raft, clocks, CRDTs',
+  dsx: 'Advanced DSA: flows, bitmasks, interval DP', deep: 'More machine learning: boosting, A/B tests, recommenders', llm: 'Language models inside: tokens, LoRA, DPO, training', lang: 'Compilers, interpreters and garbage collection', pixel: 'Graphics and game programming', book: 'HFT: order books, market making, risk', quant: 'Quant: probability, options, backtests', fast: 'Low latency: caches, lock-free code, tail latency',
+};

@@ -29,9 +29,8 @@ test('only the newest tab writes', () => {
   const s = box(), a = fresh(), b = { ...fresh(), lib: 'b' }; claim(s, 'A'); assert.equal(write(s, 'A', a), 'ok'); claim(s, 'B'); assert.equal(write(s, 'B', b), 'ok'); assert.equal(write(s, 'A', a), 'other'); assert.equal(JSON.parse(s.m.get(KEY)!).lib, 'b');
   claim(s, 'A'); assert.equal(write(s, 'A', a), 'ok'); s.m.delete(TAB); assert.equal(write(s, 'B', b), 'ok'); assert.equal(write(box({}, 5), 'A', a), 'full');
 });
-test('nights open one by one, and other acts open after the first', () => {
+test('every act is open at once, and its nights open one by one', () => {
   const S = fresh(); assert.ok(isOpen(S, ids[0])); assert.ok(!isOpen(S, ids[1])); assert.ok(!isOpen(S, 'nowhere')); S.won[ids[0]] = w(); assert.ok(isOpen(S, ids[1]));
-  for (const a of ACTS.slice(1)) if (a.nights.length) assert.ok(!isOpen(S, a.nights[0].id)); for (const i of ids) S.won[i] = w();
   for (const a of ACTS.slice(1)) { if (a.nights[0]) assert.ok(isOpen(S, a.nights[0].id)); if (a.nights[1]) assert.ok(!isOpen(S, a.nights[1].id)) }
 });
 test('repairs: at most three, all due, kept until done, in a mixed order', () => {
@@ -40,3 +39,4 @@ test('repairs: at most three, all due, kept until done, in a mixed order', () =>
   S.won[a[0]].next = 9999; const b = repairs(S, a, now); assert.deepEqual(b.slice(0, 2), a.slice(1)); assert.equal(b.length, 3); assert.ok(!b.includes(a[0])); assert.deepEqual(repairs(fresh(), a, now), []);
 });
 test('the chart needs two runs and survives equal numbers', () => { assert.equal(chart([5], 5, 5, 'ticks'), ''); for (const r of [[5, 5], [900, 20, 30]]) { const c = chart(r, Math.min(...r), 5, 'ticks'); assert.doesNotMatch(c, /NaN|Infinity/); assert.equal(c.match(/class="run/g)!.length, r.length + 1); assert.equal(c.match(/ best"/g)!.length, 1) } });
+test('the winning code comes back with the save, and a damaged one is dropped', () => { const S: any = fresh(); S.won[ids[0]] = { ...w(), code: 'x = 1' }; S.won[ids[1]] = { ...w(), code: 7 }; const r = upgrade(JSON.parse(JSON.stringify(S))); assert.equal(r.won[ids[0]].code, 'x = 1'); assert.ok(!('code' in r.won[ids[1]])) });
