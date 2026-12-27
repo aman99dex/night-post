@@ -24,6 +24,7 @@ export const TRACKS: Track[] = [
   { id: 'devops', title: 'DevOps', check: 'check.py', tools: ['python', 'bash'] },
   { id: 'hft', title: 'HFT in C++', check: 'check.cpp', tools: ['g++'] },
   { id: 'embedded', title: 'Embedded C', check: 'check.py', tools: ['python', 'gcc'] },
+  { id: 'go', title: 'Go', check: 'check.py', tools: ['python', 'go'] },
 ];
 
 export function exercises(track: Track): Exercise[] {
@@ -210,9 +211,9 @@ function lay(ex: Exercise) {
 /** Start again from the original. Returns where the old code went. */
 function reset(ex: Exercise): string {
   const file = mineOf(ex), ext = path.extname(file);
-  let n = 1, old = '';
+  let n = 1, old = ''; // Go compiles every file of a folder, except names that begin with _
   if (fs.existsSync(file)) {
-    do old = path.join(path.dirname(file), `old-${n++}${ext}`); while (fs.existsSync(old));
+    do old = path.join(path.dirname(file), `${ext === '.go' ? '_' : ''}old-${n++}${ext}`); while (fs.existsSync(old));
     fs.renameSync(file, old);
   }
   lay(ex);
