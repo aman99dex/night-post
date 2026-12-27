@@ -16,7 +16,7 @@ const isSeq = (x: Val, y: Val) => (x instanceof List && y instanceof List) || (x
 const isSlot = (k: any) => typeof k === 'string' && k.charCodeAt(0) === 1;
 
 export class VM {
-  now = 0; steps = 0; idle = 0; line = 1; file = 'main'; fr: Frame[] = []; done = false; out: string[] = [];
+  deeper = false; now = 0; steps = 0; idle = 0; line = 1; file = 'main'; fr: Frame[] = []; done = false; out: string[] = [];
   g = new Map<string, Val>(); mods = new Map<string, Mod>(); src: Record<string, string>; natives: Record<string, Val>; locked: Record<string, string> = {};
   heat = new Map<number, number>(); limit = Infinity; onLimit: () => never = () => { throw new Halt('dawn') }; outLines = 0; rnd: () => number = () => 0; private depth = 0; private ret: Val = null; private seen = 0; private tail = '';
   /** Called around every function of the game world, so that the world can catch up and end the wave at an exact tick. */
@@ -72,7 +72,7 @@ export class VM {
       for (let i = np; i < all; i++) if (v[i] === undefined) { const d = p.kd[i - np]; if (d < 0) raise('TypeError', `${p.name}() is missing the argument '${p.names[i]}', which must be given by name`); v[i] = f.defs[d] }
       const fr = this.frame(p, f.g, { v, up: f.env });
       if (p.gen) return new Gen(fr);
-      if (this.fr.length >= 1000) raise('RecursionError', 'maximum recursion depth exceeded'); this.fr.push(fr); return undefined;
+      if (this.fr.length >= 1000) raise('RecursionError', 'maximum recursion depth exceeded' + (this.deeper ? '. This game stays at 1,000 calls inside each other, whatever sys.setrecursionlimit says' : '')); this.fr.push(fr); return undefined;
     }
     if (f instanceof Native) return this.native(f, a, kw);
     if (f instanceof Bound) return this.enter(f.f, [f.self, ...a], kw);
