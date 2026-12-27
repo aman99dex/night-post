@@ -1,0 +1,42 @@
+212.0 False
+0.0 0 32.0 2.5 True
+AttributeError True Temp Temp True
+Kelvin 1050.0 K
+square 9 4 TypeError TypeError True True
+TypeError
+['D', 'B', 'C', 'A'] ['D', 'B', 'C', 'A', 'object']
+P(x=3, y=-4, tags=['a']) 7 True False [] 7 True
+TypeError TypeError TypeError TypeError TypeError
+[Job(rank=1, name='z', cost=2.0), Job(rank=2, name='b', cost=1.5)] True True True 2 Job(rank=9, name='b', cost=1.5)
+{'rank': 2, 'name': 'b', 'cost': 1.5, 'secret': 's'} (1, 'z', 2.0, 's')
+FrozenInstanceError
+frozen cannot assign to field 'rank'
+Rect(w=2, h=3, area=6) Box(w=2, h=3, area=6, d=4) 1
+TypeError ValueError
+Color.RED <Color.GREEN: 2> 3 RED Color.GREEN Color.BLUE ['red', 'green', 'blue'] 3 True Color.RED Color.BLUE Color.RED
+ValueError KeyError r False False True True [<Color.RED: 1>]
+0.3333333333333333 (5, 6) Planet.MARS
+AttributeError AttributeError
+Vec(4, 5) True Vec(8, 10) Vec(8, 10) Vec(-4, -5) 5.0 5 2 [4, 5] True False True False 40 [4, 5] TypeError TypeError
+{Vec(1, 2): 'b'} True None 2 5 2 True 1
+{}
+5 True False
+4 True False
+5 [0, 1, 2, 3, 4]
+TypeError TypeError True
+False False False
+True True False False (1, 10) True [(1, 9), (1, 10)]
+True False TypeError 2
+3 [2, 1, 0] end StopIteration True
+5 False 5 x True 3
+1 {'_Bank__money': 5, '_open': True, 'extra': 1} True
+ABC AttributeError
+no 7 ('no',) Shyer('no') True Shyer
+True
+Pt(x=1, y=2) 1 2 True Pt(x=5, y=2) {'x': 1, 'y': 2} [1, 2] 1 ('x', 'y') True
+3 Pt(x=1, y=9)
+Row(id=4, name='none') NONE BO True Row
+1 None
+woof True True False True True float True NoneType True False True
+[1, 2, 3, 4] True 3
+[1] [1, 2] True False 1

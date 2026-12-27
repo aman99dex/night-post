@@ -1,0 +1,30 @@
+ret | try | finally
+handled | try | except v | finally
+out | 'k' | try | finally
+after | try | end | else | finally
+(0, 1) | 0 | f0 | f1 | 2 | f2 | f3 | in | in | out
+1 | 2
+new | a | ZeroDivisionError | b
+ValueError(1)
+ValueError('cause')
+two | +a | +b | ab | -b None None | -a None None
+brackets | +c | +d | c | -d None None | -c None None
+eaten | +e | -e ValueError eaten
+kept | +f | -f ValueError kept
+gone | +0 | -0 None None | +1 | -1 None None
+[1, 2]
+all | +g | closing | -g None None
+closed | +g | closing | -g GeneratorExit 
+over
+tag | <p> | P | </p>
+KeyError('z') | <q> | </q>
+fine
+none; bool; small; minus; float; word run; long longer text; str; kind a; other; empty; one 5; 5; a b; one say; zero point then 2; nested 123; pair; origin; on x at 4; diagonal 3; other; circle 1 2 1.0; pay 3; pay {'coins': 'x'}; dict; number 77; number 1.5; other; pair; 
+3 [3]
+open 2
+1 [2, 3]
+['zero', 'f', 'g', 1, 'f', 'g', 0, 'f', 'g']
+nf
+2
+KeyError('b')
+6
