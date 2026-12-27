@@ -29,6 +29,8 @@ import { agentsA } from './acts/agentsA.ts';
 import { agentsB } from './acts/agentsB.ts';
 import { voltA } from './acts/voltA.ts';
 import { voltB } from './acts/voltB.ts';
+import { logicA } from './acts/logicA.ts';
+import { logicB } from './acts/logicB.ts';
 import { metalA } from './acts/metalA.ts';
 import { metalB } from './acts/metalB.ts';
 import { bookA } from './acts/bookA.ts';
@@ -55,6 +57,7 @@ export const ACTS: { key: string; title: string; line: string; nights: Night[] }
   { key: 'ml', title: 'The weather house', line: 'Forty years of rain, and a guess about tomorrow', nights: [...mlA, ...mlB] },
   { key: 'agents', title: 'The couriers', line: 'They can think a little. That is the trouble', nights: [...agentsA, ...agentsB] },
   { key: 'volt', title: 'The lamp works', line: 'A little current goes a long way, and too much goes further', nights: [...voltA, ...voltB] },
+  { key: 'logic', title: 'The silent machine', line: 'It answers yes or no, and that turns out to be enough', nights: [...logicA, ...logicB] },
   { key: 'metal', title: 'The engine room', line: 'Small machines that must never be late', nights: [...metalA, ...metalB] },
   { key: 'book', title: 'The exchange', line: 'Two prices for everything, and no time to think', nights: [...bookA, ...bookB] },
   { key: 'quant', title: 'The dice house', line: 'She will always offer you a bet', nights: [...quantA, ...quantB] },
