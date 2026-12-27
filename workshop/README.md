@@ -1,13 +1,13 @@
 # The workshop
 
-Small jobs with real tools: HFT in C++, Rust, C++, Python, the machine under the programs, SQL and DevOps. You work in your own editor. A little program watches your file and checks it on every save. Nothing is downloaded, and no account is needed.
+Small jobs with real tools: HFT in C++, embedded C, Rust, C++, Python, the machine under the programs, SQL and DevOps. You work in your own editor. A little program watches your file and checks it on every save. Nothing is downloaded, and no account is needed.
 
 ## Play
 
 | Command | What it does |
 |---|---|
 | `npm run workshop` | goes on with the first unfinished exercise of your last track, or shows all tracks |
-| `npm run workshop rust` | starts or continues a track: `hft`, `rust`, `cpp`, `python`, `machine`, `sql`, `devops` |
+| `npm run workshop rust` | starts or continues a track: `hft`, `embedded`, `rust`, `cpp`, `python`, `machine`, `sql`, `devops` |
 | `npm run workshop rust 03` | opens one exercise again |
 | `npm run workshop rust once` | one check, no watching. Exit code 0 means it passes. `npm run workshop rust -- --once` is the same |
 
@@ -15,7 +15,7 @@ While it watches: `h` next hint, `l` list, `r` start this one again (your old co
 
 Your files and your progress are in `workshop/mine/`. Git ignores that folder. Only your task file counts there: the check always comes from the original folder, so changing the copy of the check changes nothing.
 
-You need `rustc` for Rust, `g++` for C++ and HFT, Python 3 for the other tracks, and bash (it comes with Git on Windows) for DevOps. A track without its tool is skipped.
+You need `rustc` for Rust, `g++` for C++ and HFT, `gcc` and Python 3 for embedded C (gcc comes with g++), Python 3 for the other tracks, and bash (it comes with Git on Windows) for DevOps. A track without its tool is skipped.
 
 ## Write an exercise
 
