@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="darkreader-lock">
+<title>Night Post</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%2310243a'/><rect x='5' y='9' width='22' height='15' fill='%23ffc46b'/><path d='M5 9l11 9 11-9' fill='none' stroke='%2310243a' stroke-width='2'/></svg>">
+</head>
+<body>
+<canvas id="scene" aria-label="The valley. Drag to look around, scroll to zoom."></canvas>
+<section id="desk" aria-label="Your code">
+  <header><div role="tablist" id="tabs"><button role="tab" data-tab="main">tonight.py</button><button role="tab" data-tab="lib">lib.py</button><button role="tab" data-tab="guide">Field guide</button></div><button id="reset" class="quiet">Reset code</button></header>
+  <div id="editor"></div><div id="libeditor" hidden></div><div id="guide" hidden></div>
+  <div id="msg" role="status" hidden></div>
+  <div id="bar"><button id="run">Run</button><button id="stop" class="quiet" disabled>Stop</button><label id="speedbox">Speed <input id="speed" type="range" min="0" max="7" step="1" value="0"><output id="speedout">Auto</output></label><button id="hint" class="quiet">Hint</button></div>
+  <pre id="out" aria-label="Printed output"></pre>
+</section>
+<nav id="nights" aria-label="Nights"></nav>
+<section id="status" hidden aria-live="off">
+  <h2 id="wtitle"></h2><div id="wsize"></div>
+  <div id="flow"><i id="fgood"></i><i id="flate"></i><b id="fneed"></b></div>
+  <dl><div><dt id="goodL">On time</dt><dd id="sgood">0</dd></div><div><dt id="lateL">Late or lost</dt><dd id="slate">0</dd></div><div><dt id="trayL">In the tray</dt><dd id="stray">0</dd></div><div id="deskbox"><dt>Books on desk</dt><dd id="sdesk">0</dd></div></dl>
+  <div id="clock"><i></i></div>
+</section>
+<div id="tools"><button id="letterbtn" class="quiet">Read the brief</button><button id="sound" class="quiet" aria-pressed="false">Sound on</button><button id="save" class="quiet">Back up</button><button id="load" class="quiet">Restore</button><input id="file" type="file" accept=".json" hidden></div>
+<dialog id="letter"><div class="paper"><div id="body"></div><footer id="acts"></footer></div></dialog>
+<script type="module" src="/src/ui/main.ts"></script>
+</body>
+</html>

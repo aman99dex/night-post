@@ -1,0 +1,29 @@
+{
+  "name": "night-post",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "dev": "vite --port 4477 --strictPort",
+    "build": "tsc && vite build"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@fontsource-variable/commissioner": "^6.0.1",
+    "@fontsource/fira-code": "^6.0.0",
+    "@fontsource/im-fell-english": "^6.0.0",
+    "@lezer/highlight": "^1.2.5",
+    "codemirror": "^6.0.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "type": "module"
+}

@@ -1,0 +1,13 @@
+// Every letter that gets home plays a note, so a program that flows sounds like music.
+let ac: AudioContext | null = null, out: GainNode, noise: AudioBuffer, step = 0, lastNote = 0; export let muted = false;
+const SCALE = [0, 3, 5, 7, 10, 12, 15, 17, 19, 22];
+export function wake() { if (ac) { ac.resume(); return } ac = new AudioContext(); out = ac.createGain(); out.gain.value = muted ? 0 : .5; const c = ac.createDynamicsCompressor(), d = ac.createDelay(1), fb = ac.createGain(), wet = ac.createGain(); d.delayTime.value = .29; fb.gain.value = .38; wet.gain.value = .35; out.connect(c); out.connect(d); d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(c); c.connect(ac.destination); noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const a = noise.getChannelData(0); for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1 }
+export function mute(v: boolean) { muted = v; if (ac) out.gain.setTargetAtTime(v ? 0 : .5, ac.currentTime, .05) }
+function tone(f: number, dur: number, vol: number, type: OscillatorType = 'triangle', at = 0) { if (!ac) return; const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .05) }
+const hz = (n: number) => 196 * 2 ** (n / 12);
+export function home(road: number) { if (!ac) return; const t = ac.currentTime; if (t - lastNote < .07) return; lastNote = t; step = (step + 1 + road % 3) % SCALE.length; tone(hz(SCALE[step]), .7, .12); if (step % 4 === 0) tone(hz(SCALE[step] - 12), 1.1, .07, 'sine') }
+export function bad() { if (!ac || ac.currentTime - lastNote < .12) return; lastNote = ac.currentTime; tone(92, .35, .14, 'sawtooth') }
+export function thunder() { if (!ac) return; const t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise; f.type = 'lowpass'; f.frequency.setValueAtTime(2400, t); f.frequency.exponentialRampToValueAtTime(60, t + 1.6); g.gain.setValueAtTime(.9, t); g.gain.exponentialRampToValueAtTime(.001, t + 1.9); s.connect(f); f.connect(g); g.connect(out); s.start(t); s.stop(t + 2) }
+export function wave() { [0, 7, 12].forEach((n, i) => tone(hz(n), 1.2, .13, 'triangle', i * .11)) }
+export function win() { [0, 3, 7, 12, 15, 19, 24].forEach((n, i) => tone(hz(n), 1.9, .15, 'triangle', i * .13)); [-12, -5].forEach(n => tone(hz(n), 3.5, .12, 'sine', .2)) }
+export function fail() { [7, 3, 0, -5].forEach((n, i) => tone(hz(n), .9, .1, 'sine', i * .2)) }
