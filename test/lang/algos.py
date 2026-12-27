@@ -136,3 +136,4 @@ print(perms([1, 2, 3]))
 print(sorted(Counter('mississippi').items(), key=lambda kv: (-kv[1], kv[0])))
 def matrix(m): return [list(r) for r in zip(*m[::-1])]
 print(matrix([[1, 2], [3, 4]]))
+print(list(heapq.merge([1, 4, 9], [], (2, 4, 4), iter([0, 10]))), list(heapq.merge(['bb', 'a'], ['cc', 'd'], key=lambda s: -len(s))), next(heapq.merge([3], [1])))
