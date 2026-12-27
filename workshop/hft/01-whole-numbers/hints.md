@@ -1,0 +1,5 @@
+Print `0.57 * 10000` with 20 digits: `std::cout << std::setprecision(20) << 0.57 * 10000;`. The cast to a whole number cuts off everything after the point. Rounding would repair this price, but a very big price would still lose its last digits, because a `double` has only about 16 of them.
+---
+Forget the number and look at the text. `"12.5"` becomes 125,000 when you take the digits `12`, the digits `5`, and fill up with zeros until there are 4 digits after the point. Then it is one whole number. What happens to `"-0.5"` when you read the part before the point as a number?
+---
+Take off the `-` first and remember it. Build one string of digits: before the point, after the point, then `digits.append(4 - after.size(), '0')`. Check with `find_first_not_of("0123456789")` that nothing else is in it. `std::from_chars` from `<charconv>` reads it and reports a number that is too big. For `to_text`, write the sign yourself, then `n / 10'000` and `n % 10'000`. The format `{:04}` keeps the zeros in front.

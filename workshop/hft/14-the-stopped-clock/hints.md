@@ -1,0 +1,5 @@
+Write down the numbers from 128 to 135 in binary. Drawers of 4 put the first four together. What do these four have in common? And how many of the leading bits decide about the drawer, for every big number?
+---
+The first 6 bits decide: the leading 1 and the 5 after it. `std::bit_width(time)` says how many bits a number has, so `shift = bit_width(time) - 6` bits are thrown away (0 for small numbers). `time >> shift` is then between 32 and 63. Together with `shift` it names the drawer. For point 2: the place rounded up is `(count_ * part + 999'999) / 1'000'000`, and it is at least 1.
+---
+For `time >= 32`: `drawer = shift * 32 + (time >> shift)`. For smaller times the drawer is the time itself, and there is no jump between the two. Back: for `drawer >= 64`, `shift = drawer / 32 - 1` and `top = drawer % 32 + 32`. The greatest time in it is `((top + 1) << shift) - 1`. That makes 60 * 32 drawers. In the loop of point 3, compare before you subtract: an unsigned number never goes below 0, it jumps to the largest one.
