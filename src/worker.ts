@@ -1,16 +1,17 @@
 import { Run, HIDDEN, play, type Ev, type Result } from './sim/run.ts';
+import { pace, type Pace } from './sim/pace.ts';
 import { byId } from './sim/nights.ts';
 import { SyntaxErr } from './lang/parse.ts';
 /** `id` comes back on every message, so the page can ignore a run it has already left. With `at`, one lost wave is played again, slowly, from just before that moment. */
 export type Job = { id: number; night: string; code: string; lib: string; wave: number; seed?: number; at?: number };
-let job: Job | null = null, run: Run | null = null, speed = 0, paused = false, target = 0, last = 0, heatAt = 0, token = 0, outSent = 0, skipTo = 0, slow = 0, seen: number[] | null = null;
+let job: Job | null = null, run: Run | null = null, steady: Pace = { rate: 60, quiet: Infinity, tail: 60 }, speed = 0, paused = false, target = 0, last = 0, heatAt = 0, token = 0, outSent = 0, skipTo = 0, slow = 0, seen: number[] | null = null;
 const post = (m: any) => (self as any).postMessage({ ...m, id: job?.id });
-const auto = () => { const r = run!, first = r.L[0]?.at ?? 0, end = r.L.length ? r.L[r.L.length - 1].at + 400 : r.dawn * .8, pace = Math.max(60, (end - first) / [16, 20, 26][r.wave]); return r.nextL ? pace : Math.max(pace, first / 3) }; // a pace that shows the whole wave, with at most three seconds of waiting for the first letter
+const auto = () => { const first = run!.L[0]?.at ?? 0; return !run!.nextL && first ? Math.max(steady.rate, first / 3) : run!.vm.now > steady.quiet ? steady.tail : steady.rate }; // at most three seconds of waiting for the first letter
 const rate = () => speed ? speed * 60 : slow || auto();
 const RUNUP = 12; // a slow replay starts this many events before the moment, and takes six seconds to reach it
 function start(wave: number, from = 0) {
   try { run = new Run(byId(job!.night)!, wave, job!.seed ?? 1, job!.code, job!.lib) } catch (e) { if (e instanceof SyntaxErr) { post({ t: 'syntax', msg: e.message, line: e.line }); job = null; return } throw e }
-  const at = job!.at; seen = null; slow = 0; if (at === undefined) skipTo = 0; else if (from || at < 2) { skipTo = from; slow = Math.max(20, (at - from) / 6) } else { skipTo = at; seen = [] } // a replay goes through once unseen, to learn where to begin
+  const at = job!.at; if (at === undefined) steady = pace(run.night, wave, job!.seed ?? 1, job!.code, job!.lib); seen = null; slow = 0; if (at === undefined) skipTo = 0; else if (from || at < 2) { skipTo = from; slow = Math.max(20, (at - from) / 6) } else { skipTo = at; seen = [] } // a replay goes through once unseen, to learn where to begin
   target = 0; outSent = 0; last = performance.now(); if (!seen) post({ t: 'wave', wave, total: run.total, need: Math.ceil(run.total * run.night.need[wave]), desk: !!run.world.desk, sys: !run.L.length }); const my = ++token; setTimeout(() => tick(my), 0);
 }
 /** The third number under the bar: what lies in the tray, or on nights without a tray, what is still open. */
