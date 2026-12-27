@@ -36,7 +36,7 @@ type Visit = { m: Machine | null; change: Change | null; write: boolean; parcel:
 const older = (rec: Rec, all: Change[], to: number): Rec => { const o = new Map(rec); for (let i = all.length - 1; i >= 0 && all[i].number > to; i--) { const c = all[i]; if (c.what === 'add') o.delete(c.field); else if (c.what === 'drop') o.set(c.field, c.value!); else if (c.what === 'rename') { o.set(c.field, o.get(c.becomes!)!); o.delete(c.becomes!) } else o.set(c.field, Math.floor(o.get(c.field) as number / c.times!)) } return o };
 /** Where a field of an old form lives today, or null if nobody keeps it any more. */
 const today = (f: string, v: Val, all: Change[], from: number): [string, Val] | null => { for (const c of all) if (c.number > from && c.field === f) { if (c.what === 'drop') return null; if (c.what === 'rename') f = c.becomes!; else if (c.what === 'units') v = (v as number) * c.times! } return [f, v] };
-const MACHINES = 'lighthouse,fish crane,old ferry,tram clock,ice house,harbour bell,bakery scale,coal lift,post mill,night bus,rope works,school gong,salt barge,customs gate,pilot boat,paper mill,town pump,sugar crane,toll bridge,net loft,organ,dry dock,grain silo,weather mast,cable car,fire watch,cinema,signal box,tea shed,wool press'.split(',');
+const MACHINES = 'tide gauge,fish crane,old ferry,tram clock,ice house,harbour bell,bakery scale,coal lift,post mill,night bus,rope works,school gong,salt barge,customs gate,pilot boat,paper mill,town pump,sugar crane,toll bridge,net loft,organ,dry dock,grain silo,weather mast,cable car,fire watch,cinema,signal box,tea shed,wool press'.split(',');
 
 // ---- ask once ----
 type Thing = { h: Host; id: string; name: string; to: Record<string, Thing[]> };
@@ -234,13 +234,13 @@ def page(request):
       practise: 'With SQLite: 200,000 rows, page 4,000 with OFFSET and then with the key. Look at both with EXPLAIN QUERY PLAN. LeetCode 1146 Snapshot Array trains the idea behind the twist',
       say: 'The design shows numbered pages, 1 to 800, and the product owner loves them. What do you say about page 700?',
       twist: 'Now the board is sorted by the time of the last change, and a note that is changed jumps to the top. A reader is on page 5, and a note from page 9 jumps to page 1. Which promise can your ticket no longer keep, and what would you offer instead?' },
-    found: ['The last reader folds his glasses. He has read all of it, down to the oldest note, and he wants to know if the horse is still for sale. Lotte looks at the ceiling.', 'One note in the bottom corner has no kind and no number, so it never came onto a tray. "Back soon. Please leave the light on." Under it, in many different hands, people have written: "Yes."'],
+    found: ['The last reader folds his glasses. He has read all of it, down to the oldest note, and he wants to know if the horse is still for sale. Lotte looks at the ceiling.', 'One note in the bottom corner has no kind and no number, so it never came onto a tray. "Does anybody still read this?" Under it, in many different hands, people have written: "Yes."'],
   },
   {
     id: 'old-friends', place: 'yard', words: ['Understood', 'Broken or late', 'Waiting'], bad: r => r.late + r.lost,
     title: 'Old friends', job: 'Change the parcel form without breaking a single old machine', need: [1, .97, .97], sizes: ['40 visits, 4 old machines, 2 new forms', '500 visits, 14 machines, 9 new forms', '2,400 visits, 30 machines, 24 new forms'], par: 446913,
     brief: [
-      'In the yard behind the counter the machines of Lowmere come to ask about parcels: the fish crane, the bakery scale, the lighthouse. Each was built for one form of the parcel sheet, visit.form, and reads exactly those fields. A field it does not know it ignores. If a field that it knows is missing, or suddenly means something else, it stops.',
+      'In the yard behind the counter the machines of Lowmere come to ask about parcels: the fish crane, the bakery scale, the tide gauge. Each was built for one form of the parcel sheet, visit.form, and reads exactly those fields. A field it does not know it ignores. If a field that it knows is missing, or suddenly means something else, it stops.',
       'The office upstairs loves new forms. All night they add a field, drop one, rename one, or count something in smaller units. Every visitor must still get the fields of its own form, with true values. A machine that writes sends back its whole form, with one thing changed, and you give it the result. Up to 3 in 100 may be late. Nobody may read something wrong.',
       '"They are not stupid," says Lotte. "They are old. Be nice to them." Each form that you still keep is tested every hour, and that takes you more and more time. You may retire a form when no machine needs it. Name a newer form in move_to, and most owners rebuild their machine after a few of these notes. Some never will.',
     ],
@@ -277,7 +277,7 @@ while is_open():
         else { const f = pick(r, has.filter(x => fields.get(x) !== 'big')); c = { number: i + 2, what, field: f, value: fields.get(f) === 'text' ? 'none' : 0 }; fields.delete(f) } all.push(c);
       }
       const recs: Rec[] = Array.from({ length: P }, () => new Map<string, Val>([['to', pick(r, NAMES)], ['village', pick(r, VILLAGES)], ['weight', 1 + Math.floor(r.rnd() * 60)], ['coins', 1 + Math.floor(r.rnd() * 90)], ['day', 1 + Math.floor(r.rnd() * 30)], ['note', pick(r, ['none', 'wet', 'handle softly', 'ring twice'])]]));
-      const ms: Machine[] = shuffle(MACHINES.slice(1), r.rnd).slice(0, M - 1).concat('lighthouse').map((name, i) => { const old = i >= M * .5 || !w, rare = w > 0 && (name === 'lighthouse' || i % 7 === 5); return { name, form: old ? 1 : 0, mood: !w || name === 'lighthouse' || i % 8 === 6 ? 999 : [2, 3, 5, 8, 12, 16][i % 6], notes: 0, every: rare ? RARELY * .9 : 0, next: old ? 0 : end * .75 * (i + .3) / (M * .5), seen: false } });
+      const ms: Machine[] = shuffle(MACHINES.slice(1), r.rnd).slice(0, M - 1).concat('tide gauge').map((name, i) => { const old = i >= M * .5 || !w, rare = w > 0 && (name === 'tide gauge' || i % 7 === 5); return { name, form: old ? 1 : 0, mood: !w || name === 'tide gauge' || i % 8 === 6 ? 999 : [2, 3, 5, 8, 12, 16][i % 6], notes: 0, every: rare ? RARELY * .9 : 0, next: old ? 0 : end * .75 * (i + .3) / (M * .5), seen: false } });
       // Each visit gets its machine at once, so that a rare one is never away for longer than RARELY.
       const at = [...ms], visits: { t: number; v: Visit }[] = []; let t = 100; for (const m of at) if (m.every) m.next = r.rnd() * m.every * .8;
       const by = new Map(at.map(m => [m, m.every ? m.next : m.next + (m.form ? r.rnd() * RARELY * .7 : 0)]));
@@ -323,7 +323,7 @@ while is_open():
     hints: [
       'Look at the second panel. A machine reads a name that no longer exists, or 1,200 where it expects 12. The machine did nothing new. What would it need to see?',
       'You need one small step for each change, and each step in two directions. How do you get from form 9 to form 3 with steps that only know their neighbour? And must you really repair every parcel on the shelf when a form changes, or can that wait until somebody asks?',
-      'Now a write. The lighthouse knows six fields and sends six. The parcel has nine. If you save its form, three are gone, and the machine did nothing wrong. It also saw a weight of 12, rounded down, where the shelf says 1,234 in smaller units. So compare what it sent with what it was shown. Only the difference is what it wanted to say.',
+      'Now a write. The tide gauge knows six fields and sends six. The parcel has nine. If you save its form, three are gone, and the machine did nothing wrong. It also saw a weight of 12, rounded down, where the shelf says 1,234 in smaller units. So compare what it sent with what it was shown. Only the difference is what it wanted to say.',
       'def answer(visit):\n    record = ...                      # load, and bring to the newest form\n    seen = older(record, visit.form)  # what this machine can see\n    if visit.kind == \'write\':\n        before = newer(seen, visit.form)\n        after = newer(visit.fields, visit.form)\n        for name in after:\n            if ...:                   # did the machine change it?\n                record[name] = after[name]\n        save(visit.parcel, record)\n    give(visit, older(record, visit.form), latest)\n# retire(form): only if nobody came with it, or was sent to it, for RARELY ticks',
     ],
     card: { name: 'API versioning, backward compatibility and deprecation',
@@ -331,8 +331,8 @@ while is_open():
       work: 'Stripe pins each account to the version it started with and runs a chain of small version changes backwards. Protobuf keeps unknown fields so that an old program can pass them on. PUT with a full body from an old client is a classic way to lose data, and that is why PATCH exists. Deprecation follows the same path as here: announce it (Deprecation and Sunset headers), measure who still calls, wait one full cycle of the rarest caller, then remove.',
       practise: 'Take a small JSON API of your own. Rename one field without breaking an old client: first send both names, then move the clients, then drop the old one. Write a test that plays a recorded old request',
       say: 'Is it a breaking change to add a new value to an enum in a response? And to make an optional request field required?',
-      twist: 'Now a machine may also clear a field by leaving it out. When the lighthouse sends no note, did it delete the note, or does it not know that notes exist? What in the visit tells you which one it is?' },
-    found: ['The lighthouse machine came as form 1 and left as form 1. It got everything it asked for. Lotte pats it on the lid, which is hot.', 'On its side is a plate from the factory: "This machine will be replaced next spring." The year has been scratched out and written again, five times, always one further.'],
+      twist: 'Now a machine may also clear a field by leaving it out. When the tide gauge sends no note, did it delete the note, or does it not know that notes exist? What in the visit tells you which one it is?' },
+    found: ['The tide gauge came as form 1 and left as form 1. It got everything it asked for. Lotte pats it on the lid, which is hot.', 'On its side is a plate from the factory: "This machine will be replaced next spring." The year has been scratched out and written again, five times, always one further.'],
   },
   {
     id: 'ask-once', place: 'network', words: ['Answered', 'Wrong or late', 'Waiting'], bad: r => r.late + r.lost,
@@ -419,6 +419,6 @@ while is_open():
       practise: 'LeetCode 102 Binary Tree Level Order Traversal, 690 Employee Importance. With SQLite and two tables, print the number of SELECTs for a page with 50 posts and their authors, then bring it down to two',
       say: 'A colleague proposes a depth limit of 5 to protect the API. Show a harmful query with depth 3, and an honest one with depth 10',
       twist: 'One of the ten writers is in a room that this visitor may not see. Should the whole answer fail, or only that one place? And where does this check belong: in the loader, or in the one who asks it?' },
-    found: ['The sheet with the answer is as long as the sheet with the question. The two hang side by side to dry, and Lotte reads them like a novel. "The mayor is his own best friend," she says.', 'One question was never collected. It begins at the lighthouse and asks for its friends, and for the friends of its friends, and so on. The price is one short line of sums, and somebody has written under it: "Worth it."'],
+    found: ['The sheet with the answer is as long as the sheet with the question. The two hang side by side to dry, and Lotte reads them like a novel. "The mayor is his own best friend," she says.', 'One question was never collected. It begins at the baker and asks for his friends, and for the friends of his friends, and so on. The price is one short line of sums, and somebody has written under it: "Worth it."'],
   },
 ];
