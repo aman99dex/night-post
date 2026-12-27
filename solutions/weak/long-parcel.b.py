@@ -1,0 +1,19 @@
+crate = 200          # how many blocks to risk at once. Learns from the line
+
+while is_open():
+    wait()
+    parcel = take()
+    marks = [mark(parcel, i) for i in range(parcel.blocks)]
+    where = {m: i for i, m in enumerate(marks)}
+    while True:
+        need = missing(marks)          # the far office remembers, we do not have to
+        if not need:
+            break
+        at = 0
+        while at < len(need):
+            try:
+                send(parcel, [where[m] for m in need[at:at + crate]])
+                at += crate
+            except ConnectionError:
+                pass
+    finish(parcel, marks)
