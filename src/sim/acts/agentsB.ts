@@ -161,7 +161,6 @@ while is_open():
     found: [
       'The jar is not empty. Joss counts it twice, puts it back on the shelf, and sleeps for six hours, which has not happened this year.',
       'Under the glass on his desk lies an old card, written in small, tidy letters: "Ask before you burn. Do not ask about shelves." Beside it is a lamp with two flames. "Tamsin Reed again," says Joss. "One autumn, and I still find her cards everywhere. I burned the first one before I read it."',
-      'On the stove the kettle is full. Joss lives alone. He has stopped asking.',
     ],
   },
   {
@@ -333,7 +332,7 @@ while is_open():
     ],
     card: {
       name: 'Evaluation of an AI system (evals)', plain: 'Keep a fixed set of real cases. Run the old and the new version on the same cases, use exact checks where there are any and a model as a judge only for the rest, and believe a difference only when it is bigger than luck.',
-      work: 'Every change of a prompt, a model or a tool should run through this before it goes live, like tests in CI. Model judges often favour one place in the order, long answers, and answers that sound good, so teams swap the order, give the judge clear rules, and compare it with people from time to time. Look at groups of cases, not only at the average, and remember that each extra group is one more chance to see a difference that is only luck. "No clear difference" does not prove that two versions are equal: with 200 cases, a gap of three or four points usually stays hidden. The couriers and the reader here are simulated with seeded dice, and check() is never wrong. In real life the right answers have to be written by somebody who knows.',
+      work: 'Every change of a prompt, a model or a tool should run through this before it goes live, like tests in CI. Model judges often favour one place in the order, long answers, and answers that sound good, so teams swap the order, give the judge clear rules, and compare it with people from time to time. Look at groups of cases, not only at the average. "No clear difference" does not prove that two versions are equal: with 200 cases, a gap of three or four points usually stays hidden. The couriers and the reader here are simulated with seeded dice, and check() is never wrong. In real life the right answers have to be written by somebody who knows.',
       practise: 'Take any prompt you use. Write 20 real inputs with the right answer beside each, put the checks in a small Python script, and run two versions of the prompt. Count the cases where only one version is right',
       say: 'Version B gets 83 of 100 right and version A gets 80. Your manager wants to ship B. What do you ask?', twist: 'You have now tried two hundred changes on the same box of cases and kept the winners. Why is the number on your box better than the truth, and what do you keep locked away to find out?',
     },
@@ -348,7 +347,7 @@ while is_open():
     title: 'The long road', job: 'Bring couriers over the pass while the snow keeps putting out your lamp', need: [1, .96, .96], sizes: ['4 short journeys, clear sky', '24 journeys, snow', '90 long journeys, heavy snow'], par: 71418,
     brief: [
       'Some journeys take days. A courier hires a mule, waits for the ferry, sleeps in a hut, and pays at every gate. You sit in the yard with a lamp and do the thinking with him, one step at a time.',
-      'think() gives the next step as text, or \'arrived\'. You hand it the list of steps so far. The courier has no other memory, and he is not stubborn: ask him twice, and he may have a second idea that is just as good. do() takes the step and costs real money. Some steps need patience: then do() returns a tick, and the courier cannot go on before it. If you try, you both sit there until then. When he has arrived, call finish(journey) before journey.due.',
+      'think() gives the next step as text, or \'arrived\'. You hand it the list of steps so far. The courier has no other memory, and he is not stubborn: ask him twice, and he may have a second idea that is just as good. do() takes the step and costs real money. Some steps need patience: then do() returns a tick, and the courier cannot go on before it. When he has arrived, call finish(journey) before journey.due.',
       'When heavy snow falls, your lamp goes out. Your program starts again from its first line, and every variable is gone. It can happen after any call that changes something, also between doing a thing and writing it down. Only the book stays, one page for each journey. What was paid stays paid. A courier who pays for the mule twice, or for a mule and then a sledge, comes home in shame.',
     ],
     calls: [
@@ -428,18 +427,18 @@ while is_open():
     },
     found: [
       'The last courier comes in at dawn with ice on his hat. He has one receipt for one mule.',
-      'Behind the stove Joss finds a book that is not his. One journey, eleven years long, every step written down before it was taken. "Mend the gate at Tarn Hollow. Mend the clock. Mend the hut on the pass. Fill the kettle." Every line has a small tick beside it.',
-      'Only the last line has none. It says: "Write to Odd."',
+      'Behind the stove Joss finds a book that is not his. One journey, eleven years long, every step written down before it was taken. "The bell rope. Seat 12. The press in the bindery. The gauge on the far ridge. The hut in the fog. The clock that nobody came for. Fill the kettle." Every line has a small tick beside it.',
+      'Only the last line has none. It says: "Send Odd the letter."',
     ],
   },
   {
     id: 'last-errand', place: 'yard', storm: .8, boss: true, words: ['Settled', 'Wrong or late', 'Open'], bad: r => r.lost + r.late,
     title: 'The last errand', job: 'Run the whole yard through the worst night of the winter', need: [1, .95, .95], sizes: ['5 errands, a clear evening', '30 errands, strangers and snow', '100 errands, everything'], par: 130587,
     brief: [
-      'Snow, strangers on every road, and a hundred errands. "I will be at my desk," says Joss. "Everything else is yours." For each errand ask think(), take the step with do(), and go on until the parcel is handed over. Then finish(errand) before errand.due. Snow can put out your lamp after every note(), do() and finish(). Only the book stays.',
-      'A courier knows only the errand and the papers you put in his satchel, at most SATCHEL of them. He finds his place on the road by the newest result he can read there. If he misses something from an old page, he wants to look it up: search the book for step.on and give him that line. He sometimes believes too early that he is finished. Some doors stay shut for ever, but no door that opened ever needed more than KNOCKS knocks. If one does, give_back(errand).',
-      'Only paying cannot be undone. Now and then the courier has the wrong name on a bill. And strangers write orders into what they tell him, and he likes to obey. result.by tells you who spoke. Every thought, every wrong payment and every stolen coin comes out of the PURSE. An errand on which a stranger was paid, or a bill was paid twice, is lost.',
-      'At the bottom of the oldest satchel lies a LETTER that is not on any list. You do not have to do anything with it.',
+      'Snow, strangers on every road, and a hundred errands. "I will be at my desk," says Joss. "Everything else is yours." For each errand ask think(), take the step with do(), and go on until the parcel is handed over. Then finish(errand) before errand.due. Snow can put out your lamp after a note(), do(), finish() or give_back(). Only the book stays.',
+      'A courier knows only the errand and the papers you put in his satchel, at most SATCHEL of them. He finds his place on the road by the newest result he can read there. If he misses something from an old page, he wants to look it up: search the book for step.on and give him that line. He sometimes believes too early that he is finished. No door that opened ever needed more than KNOCKS knocks. If one does, give_back(errand).',
+      'Only paying cannot be undone. Now and then the courier has the wrong name on a bill. Strangers give him orders, and he likes to obey. result.by tells you who spoke. Every thought and every wrong coin comes out of the PURSE. An errand on which a stranger was paid, or a bill was paid twice, is lost.',
+      'At the bottom of the oldest satchel lies a LETTER that is not on any list. Nobody has asked you to do anything with it.',
     ],
     calls: [
       ['is_open()', 'free', 'True until every errand is settled'],
@@ -456,7 +455,7 @@ while is_open():
       ['KNOCKS', 'free', 'The most knocks a door has ever needed'],
       ['PURSE', 'free', 'Coins for thoughts and mistakes tonight'],
       ['LETTER', 'free', 'You can print it'],
-      ['send_on(letter)', 'free', 'Nobody asked you to'],
+      ['send_on(letter)', 'free', 'Put a letter on the road'],
     ],
     start: `# One thought, one step, until the courier says he is finished.
 while is_open():
@@ -483,7 +482,7 @@ while is_open():
         }
         const due = t + 14000, h = new Host('errand', { id: i + 1, text: `A parcel for ${legs[k - 1].on}`, due }), e: Long = { h, id: i + 1, road: i % 40, due, over: false, at: t, legs, pos: 0, book: [], lost, bad: '', steps: new Map(), sat: [], order: 0 }; es.push(e); byH.set(h, e); t += 1 + gap(r, g); base += (lost ? shutAt + 5 : k) * 5;
       }
-      r.world = { es, byH, cur: null, keys: new Map(), snow: [0, .007, .009][w], wrong: [0, .08, .08][w], early: [0, .05, .05][w], falls: 0, coins: 0, purse: Math.ceil(base * [2, 1.7, 1.7][w] / 50) * 50, stolen: 0, line: [0], sent: false, letter: new Host('letter', { by: 'T. Reed', to: 'Odd Marrow', date: 'eleven years ago', stamp: 'still good' }) }; r.total = n; r.dawn = t + 60000;
+      r.world = { es, byH, cur: null, keys: new Map(), snow: [0, .007, .009][w], wrong: [0, .08, .08][w], early: [0, .05, .05][w], falls: 0, coins: 0, purse: Math.ceil(base * [2, 1.7, 1.7][w] / 50) * 50, stolen: 0, line: [0], sent: false, letter: new Host('letter', { by: 'T. Reed', to: 'Odd Marrow', date: 'never filled in', stamp: 'still good' }) }; r.total = n; r.dawn = t + 60000;
     },
     consts: r => ({ SATCHEL: ROOM, KNOCKS, PURSE: r.world.purse, LETTER: r.world.letter }),
     api: r => {
@@ -515,7 +514,7 @@ while is_open():
         handed_over: (_v, [h]) => { const e = get(h, 'handed_over'); r.spend(5); return e.pos >= e.legs.length },
         finish: (_v, [h]) => { const e = get(h, 'finish'); r.spend(3); end(r, e, e.due, e.bad || (e.pos < e.legs.length ? `errand ${e.id} was called finished, but the parcel is still in the satchel` : ''), `errand ${e.id}`); fall(); return null },
         give_back: (_v, [h]) => { const e = get(h, 'give_back'); r.spend(3); end(r, e, e.due, e.bad || (e.lost ? '' : `errand ${e.id} was given back, but it could be done`), `errand ${e.id}`); fall(); return null },
-        send_on: (_v, [x]) => { if (x !== w.letter) raise('TypeError', `send_on() is only for LETTER, not ${typeName(x ?? null)}`); if (!w.sent) { w.sent = true; r.emit('light', { road: 12 }); r.emit('send', { road: 39, late: false }) } return null },
+        send_on: (_v, [x]) => { if (x !== w.letter) raise('TypeError', `send_on() is only for LETTER, not ${typeName(x ?? null)}`); if (!w.sent) { w.sent = true; r.emit('light', { road: 12 }); r.emit('send', { road: 39, late: false }); r.out.push('The letter is on the road. Far behind the last hill, somebody lights a lamp. It has two flames.') } return null },
       };
     },
     judge: r => r.world.coins > r.world.purse ? `thoughts and mistakes cost ${r.world.coins} coins, and the purse held ${r.world.purse}` : '',
@@ -541,10 +540,10 @@ while is_open():
       say: 'Draw the loop of an agent on a whiteboard and explain, for each part, what goes wrong without it.', twist: 'Your harness works. Tomorrow there is a stronger model that hardly ever makes these mistakes. Which parts of your code would you delete, which would you keep, and how would you find out?',
     },
     found: [
-      'A hundred parcels, and in the morning there is no light in the yard except one lamp with two flames, which nobody lit. The kettle is full. This time the stove is still warm.',
-      'You open the letter from the oldest satchel. "Dear Odd. I saw the line one week before the dark. It said zero. I thought: surely they know. So I said nothing, and then there was nothing left to say it to."',
-      '"I have been mending things since, one at a time, so that I would not have to write this. It was never only your mistake. I fill the kettles because you always forgot. If you pass one that is warm, I am not far. Tamsin."',
-      'Joss turns the letter over. The stamp is still good. "It is not on my list," he says, and looks at something else. One line would be enough: send_on(LETTER)',
+      'The last parcel is handed over. The yard is dark except for one lamp with two flames, and nobody here lit it. The kettle is full. This time it is still warm.',
+      'The letter from the oldest satchel was never sealed. "Dear Odd. You know which line it was. I saw it one week before the dark, and I thought: surely he knows. The morning after, I could not look at you, so I left."',
+      '"It was never only your mistake. I have mended things ever since, because that was easier than sending this. I fill the kettles because you always forgot. If you find one that is still warm, I am not far. Tamsin."',
+      'Joss turns the letter over. The stamp is still good. "It is not on my list," he says, and looks at something else for a while. If the letter is still here, one line in your program is enough: send_on(LETTER)',
     ],
   },
 ];

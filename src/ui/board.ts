@@ -10,10 +10,10 @@ export function fmt(x: number): string {
   let v = n, i = -1; while (Math.abs(v) >= 999.5) { v /= 1000; i++ } return +v.toFixed(Math.abs(v) < 99.95 ? 1 : 0) + 'kMBT'[i];
 }
 export const cut = (s: string, n: number) => s.length <= n ? s : n < 2 ? s.slice(0, Math.max(0, n)) : s.slice(0, n - 1).trimEnd() + '…';
-/** Breaks a label into at most two lines. The first may be shorter, to leave room for a number. The second is cut if it is still too long. */
-export function wrap(s: string, first: number, W: number, width: (s: string) => number): string[] {
-  if (width(s) <= first) return [s]; const w = s.split(' '); let k = 1; while (k < w.length && width(w.slice(0, k + 1).join(' ')) <= first) k++;
-  const trim = (s: string, room: number) => { if (width(s) <= room) return s; let n = s.length; while (n > 1 && width(cut(s, n)) > room) n--; return cut(s, n) }; return [trim(w.slice(0, k).join(' '), first), ...k < w.length ? [trim(w.slice(k).join(' '), W)] : []];
+/** Breaks a label into at most `most` lines. The first may be shorter, to leave room for a number. The last is cut if it is still too long. */
+export function wrap(s: string, first: number, W: number, width: (s: string) => number, most = 2): string[] {
+  const trim = (s: string, room: number) => { if (width(s) <= room) return s; let n = s.length; while (n > 1 && width(cut(s, n)) > room) n--; return cut(s, n) }, out: string[] = []; let w = s.split(' ');
+  while (w.length) { const room = out.length ? W : first; if (out.length === most - 1 || width(w.join(' ')) <= room) { out.push(trim(w.join(' '), room)); break } let k = 1; while (k < w.length && width(w.slice(0, k + 1).join(' ')) <= room) k++; out.push(trim(w.slice(0, k).join(' '), room)); w = w.slice(k) } return out;
 }
 export type Cells = { tier: number; font: number; chars: number; cw: number; ch: number; gap: number; per: number; rows: number; foot: number; h: number };
 // Each step is smaller than the last: [font size, longest name] and then plain squares with no text.
@@ -43,15 +43,15 @@ export function share(want: number[], least: number[], room: number): number[] {
   const sum = (a: number[]) => a.reduce((x, y) => x + y, 0), w = want.map((x, i) => Math.max(x, least[i])); if (sum(w) <= room) return w;
   const low = sum(least), more = sum(w) - low; return room <= low ? least.map(x => x * Math.max(0, room) / low) : w.map((x, i) => least[i] + (room - low) * (x - least[i]) / more);
 }
-export type Plan = { pad: number; W: number; y: number[]; h: number[]; total: number; two: boolean[] };
-/** Where each panel goes in a W x H box. If the box is too short, the last panels are left out, so what is shown can be read. floor holds panels at a height they had a moment ago. two says which labels want a second line: they get it only if that pushes no panel out. */
-export function plan(panels: Panel[], W: number, H: number, floor: number[] = [], two: boolean[] = []): Plan {
+export type Plan = { pad: number; W: number; y: number[]; h: number[]; total: number; two: number[] };
+/** Where each panel goes in a W x H box. If the box is too short, the last panels are left out, so what is shown can be read. floor holds panels at a height they had a moment ago. two says how many more lines each label wants: they get them only if that pushes no panel out. */
+export function plan(panels: Panel[], W: number, H: number, floor: number[] = [], two: number[] = []): Plan {
   const pad = W < 260 ? 10 : 16, top = pad - 3, inner = Math.max(0, W - 2 * pad); let k = Math.min(3, panels.length); const least = panels.map(p => LEAST[p.kind] ?? 24);
-  const extra = (k: number) => MORE * two.slice(0, k).filter(Boolean).length, spare = (k: number) => H - 2 * top - k * LINE - extra(k) - (k - 1) * GAP, need = (k: number) => least.slice(0, k).reduce((a, b) => a + b, 0);
-  if (two.some(Boolean) && spare(k) < need(k)) return plan(panels, W, H, floor); while (k && spare(k) < need(k)) k--;
+  const extra = (k: number) => MORE * two.slice(0, k).reduce((a, b) => a + b, 0), spare = (k: number) => H - 2 * top - k * LINE - extra(k) - (k - 1) * GAP, need = (k: number) => least.slice(0, k).reduce((a, b) => a + b, 0);
+  if (two.some(Boolean) && spare(k) < need(k)) { const i = two.indexOf(Math.max(...two)); return plan(panels, W, H, floor, two.map((x, j) => j === i ? x - 1 : x)) } while (k && spare(k) < need(k)) k--;
   if (!k || inner < 40) return { pad, W: inner, y: [], h: [], total: 0, two: [] };
   const room = spare(k), ps = panels.slice(0, k), h = share(ps.map((p, i) => Math.min(Math.max(ideal(p, inner), floor[i] ?? 0), k > 1 ? room * .62 : room)), least.slice(0, k), room).map((x, i) => { const p = ps[i]; return p.kind === 'cells' ? Math.max(Math.min(x, fitCells(p.v.length, ...lens(p.v) as [number, number], inner, x).h), Math.min(x, floor[i] ?? 0), least[i]) : x }); // boxes that had to shrink give back what they do not use
-  const y: number[] = []; let at = top; h.forEach((x, i) => { at += two[i] ? LINE + MORE : LINE; y.push(at); at += x + GAP }); return { pad, W: inner, y, h, total: at - GAP + top, two };
+  const y: number[] = []; let at = top; h.forEach((x, i) => { at += LINE + MORE * (two[i] ?? 0); y.push(at); at += x + GAP }); return { pad, W: inner, y, h, total: at - GAP + top, two };
 }
 /** What happened between two lists: [where, how many left, how many came in]. Lets a queue slide forward instead of blinking. */
 export function match(a: unknown[], b: unknown[]): [number, number, number] {
@@ -99,14 +99,14 @@ export class Board {
     const { c, W, H } = this, d = devicePixelRatio || 1, w = Math.round(W * d), h = Math.round(H * d); if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h } c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H);
     const on = this.live.length > 0 && this.lay.h.length > 0; this.alpha = this.ease(this.alpha, on ? 1 : 0, .01); if (!on && !this.alpha) { this.slots = []; this.tall = 0; return }
     if (on) this.tall = this.tall ? this.ease(this.tall, this.lay.total, .4) : this.lay.total; c.globalAlpha = this.alpha; c.fillStyle = INK.glass; c.beginPath(); c.roundRect(0, 0, W, this.tall, 8); c.fill(); c.save(); c.clip();
-    for (const [i, s] of this.slots.entries()) { if (i >= this.lay.h.length) break; s.y = this.ease(s.y, this.lay.y[i], .3); c.save(); c.translate(this.lay.pad, s.y); this.head(s, !!this.lay.two[i]); if (s.p.kind === 'cells') this.cells(s, s.p); else if (s.p.kind === 'bars') this.bars(s, s.p); else if (s.p.kind === 'grid') this.grid(s, s.p); else if (s.p.kind === 'graph') this.graph(s, s.p); else this.line(s, s.p); c.restore() }
+    for (const [i, s] of this.slots.entries()) { if (i >= this.lay.h.length) break; s.y = this.ease(s.y, this.lay.y[i], .3); c.save(); c.translate(this.lay.pad, s.y); this.head(s, this.lay.two[i] ?? 0); if (s.p.kind === 'cells') this.cells(s, s.p); else if (s.p.kind === 'bars') this.bars(s, s.p); else if (s.p.kind === 'grid') this.grid(s, s.p); else if (s.p.kind === 'graph') this.graph(s, s.p); else this.line(s, s.p); c.restore() }
     c.restore(); if (this.moving) this.wake();
   }
   private ease(now: number, to: number, near: number) { if (Math.abs(to - now) <= near) return to; const x = now + (to - now) * this.f; if (x !== to) this.moving = true; return x }
   /** New data or a new size: choose the layout and match old items to new ones. */
   private settle(now: number) {
     const ps = this.live.slice(0, 3); if (ps.length !== this.slots.length || ps.some((p, i) => p.kind !== this.slots[i].p.kind)) this.slots = ps.map(p => ({ p, it: [], keys: [], y: NaN, h: 0, lo: 0, hi: NaN, few: true, mark: new Set(), bad: new Set(), dim: new Set(), was: [], t: new Float32Array() }));
-    const inner = plan(ps, this.W, 1e4).W; this.slots.forEach((s, i) => { s.p = ps[i]; s.two = hold(s.two, this.label(s.p, inner).lines.length - 1, now) }); const two = this.slots.map(s => !!s.two!.v), first = plan(ps, this.W, this.H, [], two); this.slots.forEach((s, i) => { s.tall = hold(s.tall, first.h[i] ?? 0, now) }); this.lay = plan(ps, this.W, this.H, this.slots.map(s => s.tall!.v), two);
+    const inner = plan(ps, this.W, 1e4).W; this.slots.forEach((s, i) => { s.p = ps[i]; s.two = hold(s.two, this.label(s.p, inner).lines.length - 1, now) }); const two = this.slots.map(s => s.two!.v), first = plan(ps, this.W, this.H, [], two); this.slots.forEach((s, i) => { s.tall = hold(s.tall, first.h[i] ?? 0, now) }); this.lay = plan(ps, this.W, this.H, this.slots.map(s => s.tall!.v), two);
     this.slots.forEach((s, i) => {
       const p = s.p = ps[i]; if (Number.isNaN(s.y)) s.y = this.lay.y[i] ?? NaN; s.h = this.lay.h[i] ?? 0;
       if (p.kind === 'grid') { if (s.was.length !== p.v.length) { s.was = p.v.slice(); s.keys = p.v; s.t = new Float32Array(p.v.length).fill(1) } let lit = 0; p.v.forEach((x, k) => { if (x !== s.keys[k]) { s.was[k] = s.keys[k] as number; s.t[k] = 0; if (x === 2) lit++ } }); s.few = lit <= 12; s.keys = p.v; return }
@@ -127,14 +127,14 @@ export class Board {
   private arrow(x: number, y: number, r = 3.5) { const c = this.c; c.fillStyle = INK.mark; c.beginPath(); c.moveTo(x, y); c.lineTo(x + r, y + r + 1); c.lineTo(x - r, y + r + 1); c.fill() }
   private halo(o: Item, x: number, y: number, w: number, h: number, fill = INK.mark) { o.glow = this.ease2(o.glow); if (!o.glow) return; const c = this.c, a = c.globalAlpha, g = 5 * o.glow; c.globalAlpha = a * .3 * o.glow; c.fillStyle = fill; c.beginPath(); c.roundRect(x - g, y - g, w + 2 * g, h + 2 * g, 4 + g); c.fill(); c.globalAlpha = a }
   private ease2(g: number) { if (g < .02) return 0; this.moving = true; return this.still.matches ? 0 : g * (1 - this.f * .4) } // a glow fades more slowly than things move
-  /** The label in one or two lines, and the number that stands at the end of the first. */
-  private label(p: Panel, W: number) {
+  /** The label in up to five lines, and the number that stands at the end of the first. */
+  private label(p: Panel, W: number, most = 5) {
     const c = this.c, size = W < 240 ? 12 : 13, now = p.kind === 'line' && p.v.length ? fmt(p.v[p.v.length - 1]) : '', note = [now, 'limit' in p && p.limit !== undefined ? `limit ${fmt(p.limit)}` : ''].filter(Boolean).join(', ');
-    c.font = `500 ${size}px ${SAY}`; return { size, now, note, lines: wrap(p.label, note ? W - 10 - note.length * WIDE * 12 : W, W, s => c.measureText(s).width) };
+    c.font = `500 ${size}px ${SAY}`; return { size, now, note, lines: wrap(p.label, note ? W - 10 - note.length * WIDE * 12 : W, W, s => c.measureText(s).width, most) };
   }
-  private head(s: Slot, two: boolean) {
-    const W = this.lay.W, { size, now, note, lines } = this.label(s.p, W), y = two ? -12 - MORE : -12; if (!two && lines[1]) lines[0] = cut(lines[0] + '  ', lines[0].length + 1);
-    lines.slice(0, two ? 2 : 1).forEach((l, i) => this.text(l, 0, y + i * MORE, size, INK.dim, 'left', SAY)); if (note) this.text(note, W, y, 12, now ? INK.text : INK.dim, 'right');
+  private head(s: Slot, two: number) {
+    const W = this.lay.W, { size, now, note, lines } = this.label(s.p, W, two + 1), y = -12 - MORE * two;
+    lines.forEach((l, i) => this.text(l, 0, y + i * MORE, size, INK.dim, 'left', SAY)); if (note) this.text(note, W, y, 12, now ? INK.text : INK.dim, 'right');
   }
   private none(s = 'Empty') { this.text(s, 0, 11, 12.5, INK.dim, 'left', SAY) }
   private cells(s: Slot, p: Extract<Panel, { kind: 'cells' }>) {

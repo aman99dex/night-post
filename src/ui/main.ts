@@ -153,6 +153,7 @@ function atlas() {
     s.innerHTML = `<div><h3>${esc(a.title)}${a === act() ? ' <small>You are here</small>' : ''}</h3><p>${esc(a.line)}</p></div><div class="wins"></div><p class="prog">${!some ? `Opens when every window of ${esc(ACTS[0].title)} is lit` : !a.nights.length ? 'No post from here yet' : `${lit} of ${a.nights.length} lit${flick ? `, ${flick} flickering` : ''}`}</p>`;
     s.querySelector('.wins')!.append(...a.nights.map((x, k) => pane(x, k, leave(x.id)))); box.append(s);
   }
+  const w = document.createElement('section'); w.innerHTML = '<div><h3>The workshop</h3><p>91 small jobs with real tools, in your own editor: Rust, C++, Python, the machine, SQL and DevOps</p></div><p class="prog">On your computer, in the folder of the game: <code>npm run workshop</code></p>'; box.append(w);
   if (!d.open) d.showModal(); d.scrollTop = 0; box.querySelector<HTMLElement>('[aria-current]')?.focus({ preventScroll: true });
 }
 

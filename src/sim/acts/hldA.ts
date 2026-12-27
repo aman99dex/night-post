@@ -262,7 +262,7 @@ while is_open():
       twist: `A famous writer is forgotten again and falls below your limit. Which notes are now in nobody's box? (In real life other workers do the copying from a queue, so readers do not stand behind a big delivery as they do here. The copies still cost the same, and notes of small writers wait behind them.)` },
     found: [
       'The papers are on the doorsteps before anybody is awake. One reader has written "how did you know" on the envelope.',
-      'The kettle in the planning room is always full in the morning. Isolde does not fill it. She lives alone up there, and she drinks only coffee.'],
+      'The kettle in the planning room is always full in the morning. Isolde asked everyone in the house how many times they had filled it. She added up the answers. The sum was nought.'],
   },
   {
     id: 'half-a-word', place: 'office', words: ['Found their name', 'Gave up', 'Still to come'],
@@ -341,7 +341,7 @@ def picked(name):
       work: 'Search boxes, address fields, command palettes, product search. The same trade is made by every summary table: more work when something is written, and much less when it is read. Real teams measure the same thing as tonight: how many letters people type before they click. Old counts are made smaller every day, so that new names can win.',
       practise: 'LeetCode 208 Implement Trie, 1268 Search Suggestions System, 642 Design Search Autocomplete System',
       say: '6,000 names have more than 20,000 different beginnings. Which of them would you prepare, if you had room for only 2,000 lists?',
-      twist: 'Now only the picks of the last hour count, so a number can also go down and a name can fall out of a list. Why is it no longer enough to keep only 5 names for each beginning? (In real life the counts are often collected for some minutes, new lists are built beside the old ones, and then they change places. Browsers also wait a moment before they ask, so not every key becomes a question. And here everybody reads all 5 names. Real people look mostly at the first ones, so the order matters too.)' },
+      twist: 'Now only the picks of the last hour count, so a number can also go down and a name can fall out of a list. Why is it no longer enough to keep only 5 names for each beginning? And here everybody reads all 5 names. Real people look mostly at the first ones. What does that change?' },
     found: [
       'The machine clicks, and people laugh a little, because it knew.',
       'In the book, beside a name that nobody ever picks, somebody has drawn a small lamp with two flames. The name has one pick now. You gave it.'],

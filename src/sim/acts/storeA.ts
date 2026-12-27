@@ -242,7 +242,7 @@ while is_open():
     found: [
       'The stairs are quiet now. Three walks, and any card in the library is in your hand.',
       'Corvin says that the old hall had one shelf for every card, and a clerk with very strong legs.',
-      'There is a small room down here with a chair and a kettle. The kettle is full. Corvin has not been down in years, and never fills it.',
+      'There is a small room down here with a chair and a kettle. The kettle is full. Corvin has kept this library for years and did not know that there was a room.',
     ],
   },
   {
