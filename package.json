@@ -2,7 +2,7 @@
   "name": "night-post",
   "version": "1.0.0",
   "scripts": {
-    "test": "node --test \"test/*.test.ts\"",
+    "test": "node --test \"test/**/*.test.ts\"",
     "dev": "vite --port 4477 --strictPort",
     "build": "tsc && vite build"
   },

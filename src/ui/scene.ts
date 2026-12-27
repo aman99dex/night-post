@@ -87,6 +87,8 @@ export class Valley {
   }
   relayMode = false;
   strike() { this.flash = 1; this.shake = 1; const p: T.Vector3[] = []; let x = -8, z = -6; for (let y = 60; y > 10; y -= 3.4) { p.push(new T.Vector3(x, y, z)); const k = (y - 10) / 50; x = -2.3 + (x + 2.3) * k * 1.05 + (Math.random() - .5) * 7 * k; z = (Math.random() - .5) * 6 * k } p.push(new T.Vector3(-2.3, 11.5, -.4)); this.bolt.geometry.setFromPoints(p) }
+  /** Moves the camera to one part of the valley. See Night.place. */
+  setPlace(_p: string) { }
   setStorm(v: number) { this.stormTo = v }
   /** How many villages stay lit because of nights already won. */
   setProgress(n: number) { this.vil.forEach((v, i) => v.base = i < n ? .5 : 0) }

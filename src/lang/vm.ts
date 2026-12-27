@@ -70,7 +70,7 @@ export class VM {
   /** Time passes but no work is done, so no line is blamed for it. */
   sleep(n: number) { this.now += n; this.idle = 0; if (this.now > this.limit) this.onLimit() }
   /** Work done inside lib.py or a module counts against the line of the main file that called it. */
-  private mainLine() { if (this.file === 'main') return this.line; for (let i = this.fr.length - 1; i >= 0; i--) { const f = this.fr[i]; if (f.p.file === 'main') return f.p.lines[f.pc - 1] } return 0 }
+  mainLine() { if (this.file === 'main') return this.line; for (let i = this.fr.length - 1; i >= 0; i--) { const f = this.fr[i]; if (f.p.file === 'main') return f.p.lines[f.pc - 1] } return 0 }
   charge(n: number) { if (!n) return; this.now += n; this.idle = 0; const l = this.mainLine(); if (l) this.heat.set(l, (this.heat.get(l) || 0) + n); if (this.now > this.limit) this.onLimit() }
 
   /** Run until game time reaches `until` or about `max` steps were used. */
