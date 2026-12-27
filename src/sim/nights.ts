@@ -13,6 +13,9 @@ import { furnaceA } from './acts/furnaceA.ts';
 import { furnaceB } from './acts/furnaceB.ts';
 import { lldA } from './acts/lldA.ts';
 import { lldB } from './acts/lldB.ts';
+import { dsaA } from './acts/dsaA.ts';
+import { dsaB } from './acts/dsaB.ts';
+import { dsaC } from './acts/dsaC.ts';
 import { storeA } from './acts/storeA.ts';
 import { storeB } from './acts/storeB.ts';
 import { wireA } from './acts/wireA.ts';
@@ -28,6 +31,7 @@ export const ACTS: { key: string; title: string; line: string; nights: Night[] }
   { key: 'winter', title: 'The long winter', line: 'Machines, storms, and someone changing things at night', nights: [...winterA, ...winterB] },
   { key: 'furnace', title: 'Under the floor', line: 'Something down there has been learning to read', nights: [...furnaceA, ...furnaceB] },
   { key: 'lld', title: 'The toolmaker’s shop', line: 'Every customer changes their mind', nights: [...lldA, ...lldB] },
+  { key: 'dsa', title: 'The long climb', line: 'Older puzzles, cut into the rock beside the path', nights: [...dsaA, ...dsaB, ...dsaC] },
   { key: 'store', title: 'The stone library', line: 'Where things are kept so that fire cannot take them', nights: [...storeA, ...storeB] },
   { key: 'wire', title: 'The wire', line: 'Fog, locks, strangers, and one line between two hills', nights: [...wireA, ...wireB] },
   { key: 'py', title: 'The clockmaker', line: 'You use these tools every day. Look inside one', nights: [...pyA] },
