@@ -1,0 +1,23 @@
+# Prepares every answer once, before the office opens.
+picks = {}      # name -> how often it was picked
+top = {}        # the letters so far -> the 5 best names, ready to show
+
+entries = book()
+entries.sort(key=lambda e: -e[1])
+for name, n in entries:
+    picks[name] = n
+    for i in range(1, len(name) + 1):
+        best = top.setdefault(name[:i], [])
+        if len(best) < 5:
+            best.append(name)
+
+def picked(name):
+    pass
+
+while is_open():
+    wait()
+    item = take()
+    if item.kind == 'pick':
+        picked(item.name)
+    else:
+        show(item, top.get(item.typed, []))
