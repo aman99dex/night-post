@@ -160,7 +160,7 @@ function atlas() {
     s.innerHTML = `<div><h3>${esc(a.title)}${a === act() ? ' <small>You are here</small>' : ''}</h3><p class="topic">${esc(TOPICS[a.key] ?? '')}</p><p>${esc(a.line)}</p></div><div class="wins"></div><div class="prog">${meter(lit, a.nights.length)}<span>${lit} of ${a.nights.length} done${flick ? `, ${flick} to repair` : ''}</span></div><details><summary>What is done</summary><ul>${a.nights.map(x => `<li class="${S.won[x.id] ? 'done' : ''}"><b>${esc(x.title)}</b> <span>${stand(x)}</span></li>`).join('')}</ul></details>`;
     s.querySelector('.wins')!.append(...a.nights.map((x, k) => pane(x, k, leave(x.id)))); if (next) { const b = document.createElement('button'); b.textContent = lit ? 'Carry on' : 'Start'; b.setAttribute('aria-label', `${b.textContent}: ${a.title}`); b.onclick = leave(next.id); s.querySelector('.prog')!.append(b) } box.append(s);
   }
-  const w = document.createElement('section'); w.innerHTML = '<div><h3>The workshop</h3><p>142 small jobs with real tools, in your own editor: HFT in C++, embedded C, Go, Rust, C++, Python, the machine, SQL and DevOps</p></div><p class="prog">On your computer, in the folder of the game: <code>npm run workshop</code></p>'; box.append(w);
+  const w = document.createElement('section'); w.innerHTML = '<div><h3>The workshop</h3><p>155 small jobs with real tools, in your own editor: HFT in C++, embedded C, Go, TypeScript, Rust, C++, Python, the machine, SQL and DevOps</p></div><p class="prog">On your computer, in the folder of the game: <code>npm run workshop</code></p>'; box.append(w);
   if (!d.open) d.showModal(); d.scrollTop = 0; box.querySelector<HTMLElement>('[aria-current]')?.focus({ preventScroll: true });
 }
 
