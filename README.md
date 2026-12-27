@@ -73,7 +73,7 @@ The design is in [DESIGN.md](DESIGN.md).
 
 ## The workshop
 
-Small jobs with real tools, in your own editor: HFT in C++, embedded C, Go, Rust, C++, Python, the machine under your programs, SQL and DevOps. A little program checks your file every time you save it.
+Small jobs with real tools, in your own editor: HFT in C++, embedded C, Go, TypeScript, Rust, C++, Python, the machine under your programs, SQL and DevOps. A little program checks your file every time you save it.
 
 ```
 npm install

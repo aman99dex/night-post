@@ -25,6 +25,7 @@ export const TRACKS: Track[] = [
   { id: 'hft', title: 'HFT in C++', check: 'check.cpp', tools: ['g++'] },
   { id: 'embedded', title: 'Embedded C', check: 'check.py', tools: ['python', 'gcc'] },
   { id: 'go', title: 'Go', check: 'check.py', tools: ['python', 'go'] },
+  { id: 'ts', title: 'TypeScript', check: 'check.py', tools: ['python'] },
 ];
 
 export function exercises(track: Track): Exercise[] {
@@ -147,7 +148,7 @@ function crash(r: Ran): string {
 export async function check(ex: Exercise, answer: string, seconds = CHECK_SECONDS): Promise<Result> {
   const dir = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), 'workshop-'));
   temps.add(dir);
-  const env: NodeJS.ProcessEnv = { ...process.env, PYTHONUTF8: '1', PYTHONDONTWRITEBYTECODE: '1', NO_COLOR: '1',
+  const env: NodeJS.ProcessEnv = { ...process.env, WORKSHOP_ROOT: ROOT, PYTHONUTF8: '1', PYTHONDONTWRITEBYTECODE: '1', NO_COLOR: '1',
     // git inside a check sees neither the player's settings nor a repository around the folder
     GIT_CONFIG_GLOBAL: path.join(dir, 'no-gitconfig'), GIT_CONFIG_NOSYSTEM: '1', GIT_CEILING_DIRECTORIES: path.dirname(dir) };
   for (const k in env) if (/^(GIT_DIR|GIT_WORK_TREE|GIT_INDEX_FILE|FORCE_COLOR|NODE_TEST_CONTEXT)$/i.test(k)) delete env[k];

@@ -1,0 +1,21 @@
+/** A change that somebody sends in: everything may be missing, but the id must be there. */
+export type Draft<T extends { id: unknown }> = T;
+
+/** What is left of a T after JSON.stringify and JSON.parse. */
+export type Wire<T> = T;
+
+/** The values that a path needs: Params<'/ships/:ship/crates/:crate'> is { ship: string; crate: string }. */
+export type Params<Path extends string> = Record<string, string>;
+
+// The two functions below are right. Only their types depend on yours.
+
+/** Sends a value over the wire and gives back what arrives on the other side. */
+export function overTheWire<T>(value: T): Wire<T> {
+  return JSON.parse(JSON.stringify(value));
+}
+
+/** Puts the values into the path. */
+export function fill<Path extends string>(path: Path, params: Params<Path>): string {
+  const values = new Map(Object.entries(params));
+  return path.replace(/:(\w+)/g, (_, name: string) => encodeURIComponent(String(values.get(name))));
+}
