@@ -29,6 +29,8 @@ import { agentsA } from './acts/agentsA.ts';
 import { agentsB } from './acts/agentsB.ts';
 import { voltA } from './acts/voltA.ts';
 import { voltB } from './acts/voltB.ts';
+import { fastA } from './acts/fastA.ts';
+import { fastB } from './acts/fastB.ts';
 
 export const ACTS: { key: string; title: string; line: string; nights: Night[] }[] = [
   { key: 'desk', title: 'The desk', line: 'A post office that has been dark for eleven years', nights: desk },
@@ -47,6 +49,7 @@ export const ACTS: { key: string; title: string; line: string; nights: Night[] }
   { key: 'ml', title: 'The weather house', line: 'Forty years of rain, and a guess about tomorrow', nights: [...mlA, ...mlB] },
   { key: 'agents', title: 'The couriers', line: 'They can think a little. That is the trouble', nights: [...agentsA, ...agentsB] },
   { key: 'volt', title: 'The lamp works', line: 'A little current goes a long way, and too much goes further', nights: [...voltA, ...voltB] },
+  { key: 'fast', title: 'The short wire', line: 'The distance is short, and it is still too far', nights: [...fastA, ...fastB] },
 ];
 export const NIGHTS = ACTS.flatMap(a => a.nights);
 export const byId = (id: string) => NIGHTS.find(n => n.id === id);
