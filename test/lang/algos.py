@@ -152,3 +152,9 @@ from functools import cmp_to_key
 sys.setrecursionlimit(10 ** 5)
 big = sorted(['3', '30', '34', '5', '9'], key=cmp_to_key(lambda a, b: -1 if a + b > b + a else 1 if a + b < b + a else 0))
 print(''.join(big), sys.maxsize > 10 ** 15, sorted([3, 1, 2], key=cmp_to_key(lambda a, b: b - a)), max([4, 9, 2], key=cmp_to_key(lambda a, b: a - b)))
+
+
+s, places = 'abcabcab', [None, -99, -3, -1, 0, 1, 3, 5, 7, 8, 9, 99]
+for w in ['', 'a', 'ab', 'cab', 'abcabcab', 'abcabcabc', 'zz', 'b']:
+    for b in places: print(w, b, *[(s.startswith(w, b, e) + 2 * s.endswith(w, b, e), s.find(w, b, e), s.rfind(w, b, e), s.count(w, b, e)) for e in places])
+print(s.startswith('ca', 2), s.startswith(('x', 'bc'), 1), s.endswith(('x', 'bc'), 0, 6), s.count('ab', 1), s.rfind('ab', 0, 7), ''.count(''), ''.startswith(''), 'aaaa'.count('aa', 1))
