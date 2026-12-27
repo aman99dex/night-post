@@ -157,6 +157,24 @@ export const nativeMod = (n: string): Mod | null => { made ??= Object.fromEntrie
 // Same algorithm as CPython, in Python, so its cost is counted honestly.
 export const PY_MODS: Record<string, string> = {
   heapq: `
+def merge(*iterables, key=None, reverse=False):
+    if reverse:
+        raise ValueError('merge() here only goes from small to large')
+    heap = []
+    for i, it in enumerate(iterables):
+        it = iter(it)
+        for v in it:
+            heappush(heap, [v if key is None else key(v), i, v, it])
+            break
+    while heap:
+        top = heap[0]
+        v = top[2]
+        for n in top[3]:
+            heapreplace(heap, [n if key is None else key(n), top[1], n, top[3]])
+            break
+        else:
+            heappop(heap)
+        yield v
 def heappush(heap, item):
     heap.append(item)
     _down(heap, 0, len(heap) - 1)

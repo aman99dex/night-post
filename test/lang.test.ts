@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync, readdirSync, writeFileSync } from 'node:fs'; import { spawnSync } from 'node:child_process';
-import { VM, PyErr, Halt, Host } from '../src/lang/vm.ts'; import { SyntaxErr } from '../src/lang/parse.ts'; import { argsOf, bind, play, Run, type Night } from '../src/sim/run.ts'; import { js, method, num, py } from '../src/sim/kit.ts';
+import { List } from '../src/lang/vals.ts'; import { VM, PyErr, Halt, Host } from '../src/lang/vm.ts'; import { SyntaxErr } from '../src/lang/parse.ts'; import { argsOf, bind, play, Run, type Night } from '../src/sim/run.ts'; import { js, method, num, py } from '../src/sim/kit.ts';
 const run = (src: string, slice = Infinity) => { const v = new VM(src); while (v.run(Infinity, slice) !== 'done'); return v };
 const lines = (s: string) => s.replace(/\r/g, '').trimEnd().split('\n');
 // The .out files were written by real Python 3.14. After changing a .py file here: PY=1 node --test test/lang.test.ts
@@ -50,7 +50,7 @@ test('game calls take names, and say what is wrong', () => {
 });
 test('messages use the right word and the right line', () => {
   const why = (code: string, n = night({})) => { const r = new Run(n, 0, 1, code); while (!r.step()); return r.res! };
-  assert.equal(why('send(5, 1)').why, 'TypeError: send() needs an order, not int'); assert.equal(why('o = take()\nsend(o, 1)\nsend(o, 1)').why, 'ValueError: that order has already left the office'); assert.match(why('a = take()\nwait()\nb = take()\nwait()\nc = take()\ntake()').why, /no more orders will come tonight. You still hold 3 orders: finish them first/); assert.equal(why('send(take(), 2)').first!.why, 'order 1 went down road 2 and was lost');
+  assert.equal(why('send(5, 1)').why, 'TypeError: send() needs an order, not int'); assert.equal(why('o = take()\nsend(o, 1)\nsend(o, 1)').why, 'ValueError: you are already done with that order'); assert.match(why('a = take()\nwait()\nb = take()\nwait()\nc = take()\ntake()').why, /no more orders will come tonight. You still hold 3 orders: finish them first/); assert.equal(why('send(take(), 2)').first!.why, 'order 1 went down road 2 and was lost');
   const blames = night({ driver: 'while _next():\n    _use(pick())\n', calls: [['pick()', 'you write this', '']], api: r => ({ _next: () => r.left > 0, _use: (_v, [x]) => { r.spend(1); if (x === 1) r.good++; else { r.lost++; r.blame('bad pick') } return null } }) });
   assert.deepEqual(why('n = 0\ndef pick():\n    global n\n    n += 1\n    return n\n', blames).first, { why: 'bad pick', line: 5, at: 2 }); assert.equal(why('def pick():\n    raise ValueError(1)', blames).line, 2);
   assert.equal(why('class E(Exception):\n    def __str__(self): return 1 / 0\nraise E()').why, 'E: (its text could not be shown)');
@@ -60,3 +60,4 @@ test('values cross between the game and the player', () => {
   const vm = new VM('print(d["a"], 3 in s, sorted(d))\nr = {"x": (1, 2.5)}', { d: py(new Map([['a', 1], ['b', 2]])), s: py(new Set([3])) }); vm.run(); assert.deepEqual(vm.out, ["1 True ['a', 'b']"]); assert.deepEqual(js(vm.g.get('r')), new Map([['x', [1, 2.5]]]));
 });
 test('a night gives the same result every time, even with ids and hashes', () => { const c = 'class A: pass\nprint(id(A()), hash(A()), hash("a") % 97, A())\n' + loop; assert.deepEqual(run(c.split('while')[0]).out, run(c.split('while')[0]).out); assert.ok(play(night({}), 0, 1, c).ok) });
+test('a list that holds itself many times does not hang the board', () => { const a = new List([]); for (let i = 0; i < 12; i++) a.a.push(a); const t = performance.now(); js(a); assert.ok(performance.now() - t < 1500) });

@@ -5,7 +5,7 @@ import { SyntaxErr } from './lang/parse.ts';
 export type Job = { id: number; night: string; code: string; lib: string; wave: number; seed?: number; at?: number };
 let job: Job | null = null, run: Run | null = null, speed = 0, paused = false, target = 0, last = 0, heatAt = 0, token = 0, outSent = 0, skipTo = 0, slow = 0, seen: number[] | null = null;
 const post = (m: any) => (self as any).postMessage({ ...m, id: job?.id });
-const auto = () => { const r = run!, end = r.L.length ? r.L[r.L.length - 1].at + 400 : r.dawn * .8; return Math.max(60, end / [16, 20, 26][r.wave]) }; // a pace that shows the whole wave
+const auto = () => { const r = run!, first = r.L[0]?.at ?? 0, end = r.L.length ? r.L[r.L.length - 1].at + 400 : r.dawn * .8, pace = Math.max(60, (end - first) / [16, 20, 26][r.wave]); return r.nextL ? pace : Math.max(pace, first / 3) }; // a pace that shows the whole wave, with at most three seconds of waiting for the first letter
 const rate = () => speed ? speed * 60 : slow || auto();
 const RUNUP = 12; // a slow replay starts this many events before the moment, and takes six seconds to reach it
 function start(wave: number, from = 0) {

@@ -33,7 +33,7 @@ const serve = (r: Run) => {
 };
 /** Enough answers were right, so what the judge has to say is the real news. */
 const fine = (r: Run) => r.good >= Math.ceil(r.total * r.night.need[r.wave]);
-const said = (m: Making): Panel => ({ kind: 'cells', label: `The last answers of your ${m.cls}`, v: m.seen.map(s => s.t), bad: m.seen.flatMap((s, i) => s.bad ? [i] : []) });
+const said = (m: Making): Panel => ({ kind: 'cells', label: `The last answers of your ${m.cls}`, v: m.seen.slice(-8).map(s => s.t), bad: m.seen.slice(-8).flatMap((s, i) => s.bad ? [i] : []) });
 const faults = (m: Making): Panel => { const e = [...m.wrong]; return { kind: 'bars', label: `Wrong or late, by what was asked${m.dear.n ? `. Dearest call lately: ${m.dear.f}(), ${m.dear.n} ticks` : ''}`, v: e.map(x => x[1]), names: e.map(x => x[0]), bad: e.flatMap((x, i) => x[1] ? [i] : []) } };
 /** Things that happen later, in order of time: first in, first out at the same tick. */
 class Later { q: { t: number; n: number; f: (t: number) => void }[] = []; n = 0; add(t: number, f: (t: number) => void) { t = Math.round(t); let lo = 0, hi = this.q.length; while (lo < hi) { const k = (lo + hi) >> 1; if (this.q[k].t <= t) hi = k; else lo = k + 1 } this.q.splice(lo, 0, { t, n: this.n++, f }) } next() { return this.q.pop() } }

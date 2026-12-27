@@ -585,7 +585,7 @@ while _next():
       const s = r.world, m: Body = s.at, here = ROOMS.indexOf(m.room), from = ROOMS.indexOf(s.from), short: Record<Room, string> = { waiting: 'ready', counting: 'coins', turning: 'turning', 'last one': 'last one', 'door open': 'door', broken: 'broken' };
       return [
         { kind: 'graph', label: s.why ? `Where machine ${m.n} should be. Last complaint: ${s.why}` : `Where machine ${m.n} should be now, and the ways out`, nodes: ROOMS.map((n, i) => ({ x: PLACE[i][0], y: PLACE[i][1], name: n, s: i === here ? (m.bad ? 3 : 2) : 0 })), edges: DOORS.map(([a, b]) => ({ a, b, s: a === from && b === here && from !== here ? 4 : a === here ? 1 : 0 })) },
-        { kind: 'cells', label: 'What the machines were told last', v: s.log.map((q: any) => q[0]), bad: s.log.map((q: any, i: number) => q[1] ? i : -1).filter((i: number) => i >= 0) },
+        { kind: 'cells', label: 'What the machines were told last', v: s.log.slice(-8).map((q: any) => q[0]), bad: s.log.slice(-8).map((q: any, i: number) => q[1] ? i : -1).filter((i: number) => i >= 0) },
         { kind: 'cells', label: 'Every machine', v: s.ms.map((q: Body) => short[q.room]), mark: [m.n - 1], bad: s.ms.filter((q: Body) => q.bad).map((q: Body) => q.n - 1) },
       ];
     },
