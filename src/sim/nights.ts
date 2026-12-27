@@ -45,6 +45,8 @@ import { dsxA } from './acts/dsxA.ts';
 import { dsxB } from './acts/dsxB.ts';
 import { deepA } from './acts/deepA.ts';
 import { deepB } from './acts/deepB.ts';
+import { llmA } from './acts/llmA.ts';
+import { llmB } from './acts/llmB.ts';
 import { bookA } from './acts/bookA.ts';
 import { bookB } from './acts/bookB.ts';
 import { quantA } from './acts/quantA.ts';
@@ -77,6 +79,7 @@ export const ACTS: { key: string; title: string; line: string; nights: Night[] }
   { key: 'dist', title: 'The seven bells', line: 'They ring only when most of them agree', nights: [...distA, ...distB] },
   { key: 'dsx', title: 'The deep stair', line: 'Numbered steps, going down', nights: [...dsxA, ...dsxB] },
   { key: 'deep', title: 'The mirror room', line: 'It shows you what you want to see. Careful', nights: [...deepA, ...deepB] },
+  { key: 'llm', title: 'The word mill', line: 'Words go in whole and come out in pieces', nights: [...llmA, ...llmB] },
   { key: 'book', title: 'The exchange', line: 'Two prices for everything, and no time to think', nights: [...bookA, ...bookB] },
   { key: 'quant', title: 'The dice house', line: 'She will always offer you a bet', nights: [...quantA, ...quantB] },
   { key: 'fast', title: 'The short wire', line: 'The distance is short, and it is still too far', nights: [...fastA, ...fastB] },
