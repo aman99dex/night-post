@@ -4,7 +4,13 @@ A game you play by writing Python. You take over a post office that has been dar
 
 Each night has three waves, and each wave is bigger. Code that works for 8 letters can fall apart at 900.
 
-## Run it
+## Play it
+
+Open https://aman99dex.github.io/night-post/ in Chrome or Edge and choose Install in the address bar. After the first visit it works with no internet.
+
+Your progress is saved in that browser only. Use **Back up** and **Restore** to move it.
+
+## Run it from the code
 
 Needs Node 22.18 or newer.
 
