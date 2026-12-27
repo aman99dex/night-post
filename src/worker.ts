@@ -7,7 +7,7 @@ export type Job = { id: number; night: string; code: string; lib: string; wave: 
 let job: Job | null = null, run: Run | null = null, steady: Pace = { rate: 60, quiet: Infinity, tail: 60 }, speed = 0, paused = false, target = 0, last = 0, heatAt = 0, token = 0, outSent = 0, skipTo = 0, slow = 0, seen: number[] | null = null;
 const post = (m: any) => (self as any).postMessage({ ...m, id: job?.id });
 const auto = () => { const first = run!.L[0]?.at ?? 0; return !run!.nextL && first ? Math.max(steady.rate, first / 3) : run!.vm.now > steady.quiet ? steady.tail : steady.rate }; // at most three seconds of waiting for the first letter
-const rate = () => speed ? speed * 60 : slow || auto();
+const rate = () => speed > 8000 ? 1e12 : speed ? speed * 60 * Math.max(1, steady.rate / 5000) : slow || auto(); // the last step is as fast as the computer can, and a night of years moves faster at every step
 const RUNUP = 12; // a slow replay starts this many events before the moment, and takes six seconds to reach it
 function start(wave: number, from = 0) {
   try { run = new Run(byId(job!.night)!, wave, job!.seed ?? 1, job!.code, job!.lib) } catch (e) { if (e instanceof SyntaxErr) { post({ t: 'syntax', msg: e.message, line: e.line }); job = null; return } throw e }
