@@ -214,7 +214,7 @@ function speedUi() { const v = SPEED[+$<HTMLInputElement>('speed').value]; $('sp
 function setSpeed() { speedUi(); worker.postMessage({ t: 'speed', v: SPEED[+$<HTMLInputElement>('speed').value] }) } $('speed').oninput = setSpeed;
 let sure = 0; $('reset').onclick = () => { if (state !== 'idle') { say('Stop the run first, then reset.', true); return } if (Date.now() - sure > 4000) { sure = Date.now(); $('reset').textContent = 'Click again'; setTimeout(() => $('reset').textContent = 'Reset', 4000); return } sure = 0; $('reset').textContent = 'Reset'; main.dispatch({ changes: { from: 0, to: main.state.doc.length, insert: n().start }, effects: [setHeat.of(new Map()), setNow.of(null)] }) };
 $('hint').onclick = () => { const i = S.night, h = n().hints, got = S.hints[i] || 0, may = Math.min(h.length, S.fails[i] || 0); const list = (k: number) => h.slice(0, k).map((x, j) => /\n/.test(x) ? `<code>${esc(x)}</code>` : esc(x)).join('\n\n'); if (got < may) { S.hints[i] = got + 1; save(); ui(); say(list(got + 1), true) } else say((got ? list(got) + '\n\n' : '') + (got < h.length ? (got ? 'The next hint opens after another honest try.' : 'Run your code first. The first hint opens after a try that fails.') : 'That is every hint. You have what you need.'), true) };
-$('letterbtn').onclick = brief; $('atlasbtn').onclick = atlas; $('find').oninput = search;
+$('letterbtn').onclick = brief; $('atlasbtn').onclick = atlas; $('shopbtn').onclick = async () => { if (state === 'run') toggle(); (await import('./shop.ts')).shop(look) }; $('find').oninput = search;
 
 // ---------- settings ----------
 function prefs() {

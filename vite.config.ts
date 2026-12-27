@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'; import { readdirSync, readFileSync } from 'node:fs';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, type Plugin } from 'vite'; import { handle } from './workshop/api.ts';
 
 /** Makes the built game installable, and saves every file on first visit so it runs with no internet. */
 const offline = (): Plugin => ({
@@ -20,4 +20,8 @@ addEventListener('fetch', e => { if (e.request.method === 'GET' && new URL(e.req
   } },
 });
 
-export default defineConfig({ base: './', plugins: [offline()] });
+/** While the game runs from its own folder, the workshop page can check code with the compilers on this computer. */
+const workshop = (): Plugin => ({ name: 'workshop', apply: 'serve', configureServer(s) { s.middlewares.use('/api/workshop', (req, res) => void handle(req, res)) } });
+
+// The player's own files change while they play. That must not reload the page.
+export default defineConfig({ base: './', plugins: [offline(), workshop()], server: { watch: { ignored: ['**/workshop/**', '**/solutions/**'] } } });

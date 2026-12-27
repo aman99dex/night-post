@@ -87,7 +87,7 @@ function removeTemp(dir: string) {
   // A program that was just killed can hold its file for a moment. A leftover temp folder is not worth a crash.
   try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); temps.delete(dir); } catch { /* the system cleans it later */ }
 }
-function stopAll() { for (const c of live) killTree(c); }
+export function stopAll() { for (const c of live) killTree(c); }
 
 export type Ran = { code: number | null; signal: string | null; out: string; stopped?: 'time' | 'flood' };
 export function run(cmd: string, args: string[], cwd: string, seconds: number, env: NodeJS.ProcessEnv = process.env): Promise<Ran> {
@@ -186,13 +186,13 @@ export async function check(ex: Exercise, answer: string, seconds = CHECK_SECOND
 
 type Progress = { last?: string; done: string[] };
 const progressFile = path.join(MINE, 'progress.json');
-function readProgress(): Progress {
+export function readProgress(): Progress {
   try {
     const p = JSON.parse(fs.readFileSync(progressFile, 'utf8'));
     return { last: p.last, done: Array.isArray(p.done) ? p.done : [] };
   } catch { return { done: [] }; }
 }
-function saveProgress(p: Progress) {
+export function saveProgress(p: Progress) {
   fs.mkdirSync(MINE, { recursive: true });
   fs.writeFileSync(progressFile + '.new', JSON.stringify(p, null, 2));
   fs.renameSync(progressFile + '.new', progressFile);
@@ -201,16 +201,16 @@ function saveProgress(p: Progress) {
 const say = (s = '') => console.log(s);
 const bold = (s: string) => styleText('bold', s), dim = (s: string) => styleText('dim', s);
 const page = (md: string) => md.replaceAll('\r', '').trim().replace(/^#+ (.*)$/gm, (_, t) => bold(t));
-const mineOf = (ex: Exercise) => path.join(MINE, ex.track.id, ex.name, ex.task);
+export const mineOf = (ex: Exercise) => path.join(MINE, ex.track.id, ex.name, ex.task);
 const shown = (file: string) => path.relative(process.cwd(), file).replaceAll('\\', '/');
 
 /** Copy an exercise to the player's folder. Their own task file is never overwritten. */
-function lay(ex: Exercise) {
+export function lay(ex: Exercise) {
   const file = mineOf(ex);
   fs.cpSync(ex.dir, path.dirname(file), { recursive: true, filter: (_, to) => path.resolve(to) !== path.resolve(file) || !fs.existsSync(file) });
 }
 /** Start again from the original. Returns where the old code went. */
-function reset(ex: Exercise): string {
+export function reset(ex: Exercise): string {
   const file = mineOf(ex), ext = path.extname(file);
   let n = 1, old = ''; // Go compiles every file of a folder, except names that begin with _
   if (fs.existsSync(file)) {

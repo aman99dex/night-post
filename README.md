@@ -102,26 +102,29 @@ If you're stuck, hints open one at a time, a new one each time a try fails. Ever
 | The translators | 8 | compilers: lexers, parsers, type inference, bytecode, garbage collection, hot paths, regular expressions |
 | The picture house | 6 | games and graphics: the frame, collisions, cameras, depth, online play |
 
-## Play offline
+## Get everything on your computer
 
-Open [the game](https://aman99dex.github.io/night-post/) in Chrome or Edge and choose Install in the address bar. After the first visit it works with no internet.
+The website has all 248 nights. The 155 workshop jobs need real compilers, so they work when the game runs from a folder on your computer. Then everything is in one window.
 
-Your progress is saved in that browser only. Use **Back up** and **Restore** to move it.
+1. Install [Node](https://nodejs.org) 22.18 or newer.
+2. [Download Night Post](https://github.com/aman99dex/night-post/archive/refs/heads/main.zip) and unpack it.
+3. On Windows, open **Night Post.cmd**. On a Mac or Linux, open a terminal in the folder and run `npm install`, then `npm start`.
+
+The game opens in your browser. Click **Workshop** at the bottom right for the jobs.
+
+If you only want the nights, open [the website](https://aman99dex.github.io/night-post/) in Chrome or Edge and choose Install in the address bar. After the first visit it works with no internet.
+
+Your nights are saved in the browser, separately for the website and for your own copy. **Back up** and **Restore** in Settings move them.
 
 ## The workshop
 
-155 small jobs with real tools, in your own editor. A little program checks your file every time you save it. The ten tracks are HFT in C++, embedded C, Go, TypeScript, Rust, C++, Python, the machine under your programs, SQL and DevOps.
+155 small jobs with real tools: HFT in C++, embedded C, Go, TypeScript, Rust, C++, Python, the machine under your programs, SQL and DevOps. You read the task, write the code and press Check, and your own compiler tests it. If a track needs a tool you don't have, the page says how to install it.
 
-```bash
-npm install
-npm run workshop
-```
-
-What you need to install for each track is in [workshop/README.md](workshop/README.md).
+If you like your own editor better, `npm run workshop` does the same in a terminal. Both use the same files and the same progress. [workshop/README.md](workshop/README.md) has the details.
 
 ## How it's built
 
-The whole game runs in your browser. There is no server.
+The game runs in your browser and needs no server. Only the workshop uses a small helper on your own computer, `workshop/api.ts`, which answers nobody but the game's own page.
 
 - **Its own Python.** `src/lang` is a parser, compiler and virtual machine for Python, written in TypeScript. Time in the game is counted in steps of your program, so faster code really does better.
 - **The nights.** `src/sim` holds the simulated worlds, one or more files per act in `src/sim/acts`.
@@ -129,9 +132,7 @@ The whole game runs in your browser. There is no server.
 
 The full design is in [DESIGN.md](DESIGN.md), and [docs/BUILD.md](docs/BUILD.md) explains how to write a night.
 
-## Run it from the code
-
-You need Node 22.18 or newer.
+## Work on the code
 
 ```bash
 npm install
