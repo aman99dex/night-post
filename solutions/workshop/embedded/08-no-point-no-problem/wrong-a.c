@@ -1,0 +1,15 @@
+#include "board.h"
+
+static q16_t fit(int64_t x) {
+    return (q16_t)x;
+}
+
+q16_t q16_mul(q16_t a, q16_t b) {
+    int64_t product = (int64_t)a * b;
+    return fit((product + Q16_ONE / 2) >> 16);
+}
+
+q16_t q16_div(q16_t a, q16_t b) {
+    if (b == 0) return a >= 0 ? Q16_MAX : Q16_MIN;
+    return fit((int64_t)a * Q16_ONE / b);
+}

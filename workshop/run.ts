@@ -23,6 +23,7 @@ export const TRACKS: Track[] = [
   { id: 'sql', title: 'SQL', check: 'check.py', tools: ['python'] },
   { id: 'devops', title: 'DevOps', check: 'check.py', tools: ['python', 'bash'] },
   { id: 'hft', title: 'HFT in C++', check: 'check.cpp', tools: ['g++'] },
+  { id: 'embedded', title: 'Embedded C', check: 'check.py', tools: ['python', 'gcc'] },
 ];
 
 export function exercises(track: Track): Exercise[] {

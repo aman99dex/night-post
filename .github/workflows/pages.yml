@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-python@v7
         with: { python-version: '3.14' }
       - run: npm ci
-      - run: rustc --version && g++ --version
+      - run: rustc --version && g++ --version && gcc --version
       - run: npm run test:workshop
   publish:
     if: github.ref == 'refs/heads/main'
