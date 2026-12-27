@@ -141,3 +141,8 @@ print(list(heapq.merge([1, 4, 9], [], (2, 4, 4), iter([0, 10]))), list(heapq.mer
 import math
 print([round(math.erf(x), 12) for x in (-3.0, -0.5, 0.0, 0.1, 1.0, 2.4, 2.6, 6.0)], [f'{math.erfc(x):.9e}' for x in (-1.0, 0.0, 0.5, 2.6, 5.0)])
 print(round(0.5 * (1 + math.erf(1.96 / math.sqrt(2))), 9))
+
+from collections import namedtuple
+Level = namedtuple('Level', 'name count index')
+lv, plain = Level('salt', 7, 3), namedtuple('Plain', 'a b')(5, 5)
+print(lv.count, lv.index, lv._replace(count=9), getattr(lv, 'count'), plain.count(5), plain.index(5), (1, 1, 2).count(1))
