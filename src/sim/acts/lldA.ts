@@ -242,7 +242,7 @@ while _next():
       'class Hourly:\n    def __init__(self, coins):\n        self.coins = coins\n    def fee(self, cart, hours):\n        return self.coins * hours\n\nclass AtMost:\n    def fee(self, cart, hours):\n        return min(self.coins, ...)      # ask the rule inside\n\n# in Yard.arrive: remember (bay number, self.rule) for this cart\n# a bay is fine if all(sign.allows(cart, bay) for sign in self.signs)',
     ],
     card: {
-      name: 'Strategy objects, and "open for extension, closed for change"', plain: 'Give every rule the same small question to answer. New rules are then new objects, and the code that uses them never has to change. A rule around one other rule (AtMost) is called a decorator. A rule made of several (Cheaper) is a composite.',
+      name: 'Strategy objects, and "open for extension, closed for change"', plain: 'Give every rule the same small question to answer. New rules are then new objects, and the code that uses them never has to change. A rule around one other rule (AtMost) is called a decorator. Python\'s @ sign does the same thing to functions. A rule made of several (Cheaper) is a composite.',
       work: 'Pricing and discounts, payment providers, shipping rules, login methods, plug-ins. Keeping the rule with the order is why your old phone contract keeps its old price: real systems store the price rule, or a version of it, with each sale.',
       practise: 'The classic interview task "Design a parking lot": make the fee and the choice of bay two separate objects', say: 'When is a plain if better than a family of small classes?', twist: 'The yard restarts and all objects are gone. How do you write a rule inside a rule into a database, and get it back?',
     },
@@ -600,6 +600,6 @@ while _next():
       work: 'Order and payment status, TCP connections, login flows, games, lifts. The late alarm is a real bug too: a timer that was set in an old state must not act on a new one. The double "dropped" is the webhook that arrives twice.',
       practise: 'Draw the states of an online order from cart to refund, then write the table. LeetCode 65 Valid Number can be solved as a state machine', say: 'When two facts really are independent, one flat table of states grows too fast. What do you do then?', twist: 'The machine loses power while the motor is turning. What must be written down before turn(), so that it can wake up in the right state?',
     },
-    found: ['A child presses every button at once and holds them down. The machine waits, politely, until she is finished. Then it sells her nothing and gives her back her coin.', 'Bram opens the back of the oldest machine to show you his work, and stops. One spring is not his. It is better than his. Next to it, a small mark: a lamp with two flames.'],
+    found: ['A child presses every button at once and holds them down. The machine waits, politely, until she is finished. Then it sells her nothing and gives her back her coin.', 'Bram opens the back of the oldest machine to show you his work, and stops. One spring is not his. It is better than his. He closes the machine again, very gently.'],
   },
 ];

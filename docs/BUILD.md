@@ -20,7 +20,20 @@ The player (one person, a working junior backend engineer who wants to have fun 
 12. A **boss** night (`boss: true`, usually `storm` 0.6 to 1) combines the ideas of its act. No new idea. A program made of the player's earlier parts should win. Shortcuts that skip one part must lose.
 
 ## Costs in the language
-Free: variables, maths, comparing, calling functions, `len`, `range`, strings, reading attributes. 1 tick: reading, writing, appending or popping one item of a list, dict, set or deque; each item walked in a loop; each item checked by `x in list`. Sorting n: n x ceil(log2 n). Insert or delete in the middle of a list: 1 plus 1 per 32 moved. Slices: 1 per item copied. Strings are free, so hold data that should cost something in lists. heapq, bisect, collections, functools, math, random work. Not supported: `with`, `finally`, async, `**kwargs`, `yield from`, bytes, other imports.
+Only touching data costs time.
+
+- **Free:** variables, maths, calling functions, `len`, `range`, `print`, reading and setting attributes, `@property`, making objects. Small records are free too: tuples of up to 8 items and texts of up to 64 characters, to read, walk, copy, slice and compare.
+- **1 tick:** reading, writing, appending or popping one item of a list, dict, set or deque; each item walked in a loop or by a function that walks (`sum`, `min`, `max`, `any`, `all`, `map`, `filter`, `zip`, `enumerate`, `join`, `reduce`, itertools); each item checked by `x in list`; each item copied by a slice, `list()`, `tuple()`, `set()`, `dict()`, `copy`, `*` or unpacking. A comprehension pays for what it reads, not for the list it makes. `x in set`, `x in dict` and one call of a `@cache` function cost 1.
+- **Longer tuples and texts cost like a list.** A tuple of more than 8 items costs 1 per item read, walked, copied or added to another. A text of more than 64 characters costs 1 per character read, walked, searched, split or sliced; joining texts with `+` costs 1 per 64 characters. A long tuple as a dict or set key costs its length. So `tuple(big)` and `str(big)` are no shortcut.
+- **Comparing** two lists, dicts, sets or long tuples with `==` or `<`: 1 per item looked at. `str()`, `repr()` and f-strings of a collection with more than 8 items: 1 per item. `print(big)` is free, it is for looking.
+- Sorting n: n x ceil(log2 n). `heappush`: up to 2 x log2 n, `heappop`: about 4 x log2 n. `bisect`: log2 n. Insert or delete in the middle of a list: 1 plus 1 per 32 moved. `[0] * n`: 1 per 32. `combinations`, `permutations` and `product` of a list: 1 per result.
+- Known gap: objects that point to each other (`node.next`) and small tuples inside small tuples are free to walk. If a night needs that walk to cost something, charge for it in your own call.
+
+**Works like Python 3.14:** classes with several bases, `super()`, all the usual `__x__` methods, `@property` with setter, `@staticmethod`, `@classmethod`, `@dataclass` (`order`, `frozen`, `field`, `default_factory`, `replace`, `asdict`), `Enum` and `auto`, `ABC` and `@abstractmethod`, `namedtuple`, `NamedTuple`, `typing` (names only, no checks), `with`, `try`/`finally`, `raise ... from`, `match` (values, tuples, classes, dicts, `|`, `if`, `*rest`, `_`), `*args`, `**kwargs`, keyword-only arguments, generators with `send`, `throw`, `close` and `yield from`, `functools`, `itertools`, `operator`, `collections`, `contextlib` (`contextmanager`, `suppress`), `heapq`, `bisect`, `math`, `random`, `copy`, `string`.
+
+**Not supported:** async, bytes, complex numbers, files, threads, `time`, `json`, `re`, decorators from other libraries, extending built-in types (`class A(list)`, `IntEnum`), `def f[T]`, `except*`, `__init_subclass__`, `.format()` and `%` on text (use f-strings), `return` or `break` inside `finally`, whole numbers above 2^53 (use `pow(a, b, m)` or a small modulus).
+
+**Night calls** take their arguments by position or by the names written in `calls`: `make(step, key)` allows `make(key=1, step=2)`. Mark an optional one as `key=0` or `[key]`, and any number as `*items`. Missing, extra and unknown arguments get a clear error before your function runs. Methods of a `Host` get the same with `method('start(job, at=0)', fn)` from the kit. The wave ends by itself the moment `good + late + lost` reaches `total`, at the same tick at any speed.
 
 ## Two shapes of night
 - **Question nights** (algorithms): letters carry data and ask something. Use `question(r, at, due, road, {attrs}, want)` and `answer: answer(r)`; put `['answer(letter, value)', '10 ticks', '...']` in `calls`. Deadlines plus growing data make slow algorithms late.
@@ -110,3 +123,102 @@ Ids are fixed. Titles may be improved. The idea column is for you, never for the
 - `node --test test/acts/<file>.test.ts` must be fully green. `npx tsc` must be clean for your file (other people are working on other files at the same time; ignore errors in files you do not own).
 - Balance loop: write setup and api, write good and weak solutions, bench, tune until the gap is wide and the good solution has slack, then write the view, text and hints.
 - Night order inside a file is the order in the table. Do not touch files you do not own. Do not run git. Do not start servers. If the interpreter or engine has a bug that blocks you, work around it and report it.
+
+## Part two
+Eight more acts. Everything above still holds. They open after act 1, in any order, so the player may meet them **before** act 7: never mention the Reader, the furnace, who dates the letters, or any other secret of acts 2 to 7.
+
+Story: these are other places beyond the region. In each, somebody was there before the player and quietly mended one thing, and left a small mark: a lamp with two flames. It was **Tamsin Reed** (she/her), Marrow's apprentice, who walked out the morning after the valley went dark and has been mending things for eleven years because she believes the dark was her fault: she had seen `retry_delay = 0` and said nothing. The name appears only in the couriers act; before that only the mark, a habit (she always leaves the kettle full), and one line of her handwriting per act. In the last boss her last errand is found: a letter to Marrow she never sent. The player may send it.
+Each place has one host: the toolmaker **Bram Oakes** (he/him, sells to people who change their minds); the planner **Isolde Fenn** (she/her, asks "how many?" before anything else); the climb has no host, only carved puzzles; the librarian **Corvin Ash** (they/them, has seen one fire); the line-keeper **Nell Harrow** (she/her, trusts nobody, kindly); the clockmaker **Pim Vesper** (they/them, laughs a lot); the weather keeper **Agnes Thorne** (she/her, says "probably" and means a number); the courier master **Joss Merrin** (he/him, tired). Use the existing `place` values: pick what fits, but never `furnace`: it belongs to act 7.
+
+Story facts that must agree when you change a text:
+- Introduce a host once, in the first file of the act. The kettle, the mark and a mended thing are three different traces: use one or two of them on a night, not all three, and keep the mark to about half of the nights of an act.
+- One line of her handwriting on the last night of each act, always small and careful, each about a different way of saying nothing: `the-commission` let it bend, `the-exhibition` the wrong number, `the-summit` the climb, `the-fire` a number kept in the head, `the-break-in` the open door, `two-jobs` one beat, `changed-weather` waiting to be asked.
+- She stayed one winter with Bram and with Nell, and one autumn with Joss. `share-the-bill` (only hot water) pays off in `the-commission`. A warm kettle means that she is near: `middle-one`, `best-line`, `last-errand`.
+- The ticked list in `long-road` names real things from other nights: the bell rope, seat 12, the bindery press, the far gauge, the hut in the fog, the clock without an owner. Its last line, without a tick, is "Send Odd the letter."
+- In `last-errand` the letter has no date and was never sealed. `send_on(LETTER)` lights a village, changes the board and prints one line. It never changes the result.
+- When Agnes says probably, she means nine times in ten.
+
+Rules on top: LLD nights test design, so the driver calls the player's classes and later waves add a requirement that is stated in the brief from the start in the owner's words, never a surprise. HLD nights are systems the player's code runs, with real units (requests per second, bytes, milliseconds) and a cost. AI nights may simulate a model with seeded guesses, and the card must say that. ML nights must be the real mathematics on small data. Security nights teach defence.
+
+| File | id | Idea | Sketch |
+|---|---|---|---|
+| lldA | many-shapes | open for change: strategy objects | a cart yard: pricing and placing rules, and each wave the owner adds a rule. Code full of if-chains breaks, small swappable rules survive |
+| lldA | step-back | command pattern, nested undo | a key-value shelf with begin, commit and undo, nested; copying the whole shelf at every begin is too slow |
+| lldA | who-listens | publish and subscribe | many listeners join and leave during delivery; one is slow, one throws; the others must still hear |
+| lldA | the-right-door | state machine | a coin machine: what is allowed depends on the state; flags contradict each other, a table of states does not |
+| lldB | share-the-bill | ledger invariants, settling debts | friends split costs; the pennies must add up exactly; settle with few payments |
+| lldB | the-lift | elevator scheduling (LOOK), separating policy from mechanism | nearest-first starves the top floor |
+| lldB | keep-the-seat | holds with expiry, clean resource model | seats held for a few minutes, paid or released; double booking and leaked holds |
+| lldB | the-commission | BOSS, machine coding | one shop system whose requirements grow in each wave; the design must bend, not break |
+| hldA | short-names | URL shortener: id generation, cache, read-heavy | collisions, guessable ids, hot links |
+| hldA | morning-paper | feed: fan-out on write or on read, mixed for famous writers | one writer has a million readers |
+| hldA | half-a-word | typeahead: precomputed top results by prefix | answers must arrive before the next key press |
+| hldA | nearest-cart | ride matching: geographic grid, neighbours, stale positions | checking every cart is too slow; the nearest cell misses carts just over the line |
+| hldB | say-it-once | notifications: outbox, dedupe, priority, provider fallback | nobody hears an alarm twice, or not at all |
+| hldB | long-parcel | large file upload: chunks, resume, content hash | the line drops near the end of a huge parcel |
+| hldB | who-is-here | chat: ordering per conversation, connection routing, presence with heartbeats | messages arrive out of order at two windows |
+| hldB | the-exhibition | BOSS, whole design with a budget | estimate, then place caches, copies, queues and shards for a stated load and cost; the load shifts |
+| dsaA | first-letters | trie | many words, many questions about beginnings |
+| dsaA | middle-one | median with two heaps | the middle of a growing row |
+| dsaA | crossing-hours | intervals: sort, merge, sweep | the most ferries at once, and the free gaps |
+| dsaA | highest-lamp | monotonic deque | the highest value in every window of k |
+| dsaB | two-spellings | edit distance, 2D dynamic programming | how many slips of the pen between two names |
+| dsaB | coin-drawer | unbounded knapsack | fewest coins; greedy fails |
+| dsaB | not-both | tree dynamic programming | guards on a tree of huts, never two neighbours |
+| dsaB | odd-one | XOR and bit masks | find the letter without a pair with no memory |
+| dsaC | live-totals | Fenwick tree or segment tree | sums of ranges while values change |
+| dsaC | find-the-phrase | KMP or rolling hash | a pattern in a very long text |
+| dsaC | turn-the-chain | linked list: reverse, middle, cycle, in place | a chain of carts, only two hooks to hold |
+| dsaC | one-rope | minimum spanning tree | join all huts with the least rope |
+| dsaC | the-summit | BOSS | mixed questions where the kind is not named |
+| storeA | write-first | write-ahead log and crash recovery | the lamp goes out in the middle of a write |
+| storeA | shelves-that-split | B-tree: wide nodes, few page reads | a tall thin tree makes too many trips |
+| storeA | pile-then-sort | LSM tree: memtable, sorted runs, compaction, Bloom filter | fast writes, slow reads, and the price between them |
+| storeA | two-readers | MVCC snapshots | a long reader must see one moment while writers go on |
+| storeB | the-long-strip | Kafka-like log: partitions, keys, offsets, consumer groups | order per key, and restart without losing or repeating |
+| storeB | late-rain | event time, windows, watermarks | records arrive late; when is an hour closed |
+| storeB | half-done | saga with compensation, outbox | three offices, no shared transaction, one refuses |
+| storeB | only-the-column | columnar storage, run lengths, skipping blocks | sum one column of a wide ledger |
+| storeB | the-fire | BOSS | log, snapshots, streams and recovery together |
+| wireA | lost-in-fog | TCP: sliding window, acknowledgement, backing off when the line is full | one at a time is slow, all at once drowns the line |
+| wireA | whose-turn | CPU scheduling: time slices, priorities, ageing | short jobs behind a long one |
+| wireA | small-table | paging and page replacement (clock), thrashing | not everything fits in memory |
+| wireA | four-keys | deadlock, lock order | two clerks each hold what the other needs |
+| wireA | many-waiting | event loop and non-blocking work | a thousand slow callers and one clerk |
+| wireB | kind-stranger | injection, keeping data apart from commands | a name that is also an order |
+| wireB | the-stolen-list | password storage: salt, slow hash | the list will be stolen; make it useless |
+| wireB | signed-pass | signed tokens, expiry, revocation | passes that can be checked without asking the office |
+| wireB | only-yours | authorisation on every object, least privilege | a valid pass, and somebody else's letter |
+| wireB | the-break-in | BOSS | spot, contain and survive an attack while honest people are served |
+| pyA | a-little-at-a-time | generators and lazy pipelines | the whole list never fits |
+| pyA | the-shared-page | mutability, aliasing, default arguments, copying | one clerk's note appears in everybody's book |
+| pyA | wrapped | closures and decorators | add timing, retry and memory to twenty functions without editing them |
+| pyA | own-rules | __eq__, __hash__, __lt__, iterators | two equal keys that the dict thinks are different |
+| pyA | two-jobs | BOSS, cooperative scheduler from generators | the machine inside asyncio, built by hand |
+| mlA | best-line | linear regression with gradient descent | the step size: too small never arrives, too big flies away |
+| mlA | seen-before | train and test split, overfitting, regularisation | perfect on old weather, useless tomorrow |
+| mlA | rare-fever | precision, recall, threshold by cost, rare classes | 99% right and never useful |
+| mlA | twenty-questions | decision tree, information gain | which question first |
+| mlB | who-is-near | k-means and nearest neighbours, scaling features | metres and grams in the same distance |
+| mlB | blame-backwards | backpropagation in a tiny network | which weight was at fault |
+| mlB | word-distances | embeddings, cosine similarity | words that keep the same company |
+| mlB | which-word-matters | attention, by hand | who does the word it point at |
+| mlB | changed-weather | BOSS: leakage, drift, retraining, rollback | the world moved and the model did not |
+| agentsA | first-errand | the agent loop: observe, choose a tool, act, stop | a courier that never knows when it is done |
+| agentsA | small-satchel | context limits: what to keep, summarise, look up again | the satchel is full and the address was at the bottom |
+| agentsA | right-page | retrieval: chunking, keyword plus meaning, reranking, saying I do not know | a confident answer from the wrong page |
+| agentsA | forged-note | prompt injection, trust levels, tool permissions | a letter that gives the courier orders |
+| agentsB | ask-or-act | approval for irreversible actions, safe retries | which errands need a human yes |
+| agentsB | many-couriers | planning, parallel subagents, combining results, cost | five couriers bring back the same thing |
+| agentsB | was-it-good | evaluation: test sets, checks before judges, sample size | did the change make it better |
+| agentsB | long-road | durable agents: checkpoints, resume, no repeated side effects | the courier sleeps in the snow and must go on |
+| agentsB | last-errand | BOSS | a long job with tools, memory, forged notes, crashes and a budget |
+
+## The workshop: real tools, outside the browser
+`workshop/<track>/NN-name/` holds one exercise. Tracks: rust, cpp, python, machine, sql, devops. The game cannot compile Rust or C++, so these run on the player's own computer (Windows 11, Git Bash, rustc 1.100 with edition 2024, g++ 16 MinGW, Python 3.14, Node 22 or newer, Docker may be off). Nothing may need a download, an account or admin rights.
+- `task.md`: a short story line from the same world, then exactly what to do, then "Why it matters at work". The idea may be named here: this is practice, not discovery.
+- `task.<ext>`: the file the player edits. It must fail its check as shipped, for a reason that teaches something. Never give the answer in a comment.
+- `check.<ext>`: the test. rust: `include!("task.rs");` plus `#[cfg(test)]` tests, run with `rustc --edition 2024 --test`. cpp: includes "task.cpp", own small asserts, run with `g++ -std=c++23 -O2 -Wall -Wextra`. All other tracks: `check.py`, standard library only, run with the task's folder as the working directory. It prints friendly lines about what is wrong and ends with exit code 0 or 1. It must finish in under 20 seconds, work offline, change nothing outside its own folder and temporary folders, and never touch the player's git settings, Docker containers or images.
+- `hints.md`: 3 steps separated by a line with `---`.
+- The answer goes to `solutions/workshop/<track>/NN-name/` with the same task file name. Some tempting wrong answers go beside it as `wrong-a.<ext>`: the check must refuse them.
+- The player's own copy lives in `workshop/mine/` (ignored by git), so the originals stay clean.

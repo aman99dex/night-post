@@ -112,7 +112,7 @@ const sayItOnce: Night = {
   },
   found: [
     'In Brack a bell rings one time. People stop, listen, and walk to higher ground.',
-    'In the wire room the kettle is full, and no one has worked here for years. On the wall, under the dust, somebody has drawn a lamp with two flames.',
+    'No one has worked in this wire room for years. There is dust on the chairs, on the desk and on the stove. There is none on the kettle, and it is full.',
   ],
 };
 
@@ -195,7 +195,7 @@ const longParcel: Night = {
   },
   found: [
     'The last page arrives before the rain does. The far office reads the marks back, and Isolde ticks each one twice.',
-    'Halfway along the line there is an old break, joined by hand, very neat. Beside it somebody scratched a lamp with two flames. "How many years has that held?" asks Isolde. The dust says eleven.',
+    'Halfway along the line there is an old break, joined by hand, very neat. "How many years has that held?" asks Isolde. She counts the layers of dust. There are ten.',
   ],
 };
 
@@ -391,7 +391,7 @@ const theExhibition: Night = {
   },
   found: [
     'The doors close. Nobody had to wait, and there are still coins in the purse. Isolde looks at you. "How many?" You say: "Enough." She writes it down.',
-    'Behind the big plan hangs a smaller one, eleven years old. The same roof, the same desks, a lamp with two flames in the corner, and one line in a small careful hand: "I saw the wrong number and I said nothing. If you see one, say it."',
+    'Behind the big plan hangs a smaller one, nine years old. The same roof, the same desks, a lamp with two flames in the corner, and one line in a small careful hand: "I saw the wrong number and I said nothing. If you see one, say it."',
   ],
 };
 

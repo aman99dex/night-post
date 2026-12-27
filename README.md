@@ -13,6 +13,14 @@ Each night has three waves, and each wave is bigger. Code that works for 8 lette
 | The region | 8 | load shedding, load balancing, sharding, quorums, consensus, tracing |
 | The long winter | 9 | limits, scheduling, health checks, builds, canaries, autoscaling, alerts |
 | Under the floor | 8 | KV cache, batching, quantization, speculative decoding, routing |
+| The toolmaker's shop | 8 | low-level design and machine coding: strategy, undo, publish and subscribe, state machines, a lift, seat booking |
+| The planning room | 8 | high-level design: short links, news feed, autocomplete, nearby search, notifications, file sync, presence |
+| The long climb | 13 | harder DSA: tries, two heaps, intervals, edit distance, knapsack, bits, Fenwick trees, string search, spanning trees |
+| The stone library | 9 | inside a database: write-ahead log, B-trees, log-structured storage, MVCC, streams, two-phase commit |
+| The wire | 10 | networks, operating systems and security: lost messages, scheduling, paging, deadlock, injection, passwords, tokens |
+| The clockmaker | 5 | Python in depth: generators, shared references, decorators, special methods, an event loop |
+| The weather house | 9 | machine learning: gradient descent, honest testing, trees, backpropagation, embeddings, attention, drift |
+| The couriers | 9 | AI agents: tool loops, small context, retrieval, prompt injection, asking a person, evaluation, planning |
 
 After the first act every act is open, so you can go where you like.
 
