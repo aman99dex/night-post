@@ -1,6 +1,6 @@
 # Night Post
 
-**A game you play by writing Python.** You take over a post office that has been dark for eleven years. Your code sorts and sends the letters, and the windows of a 3D valley light up as they arrive.
+**Learn computer science by running a post office.** It has been dark for eleven years, and tonight you take over. You write Python that sorts and sends the letters, and the windows of a 3D valley light up as they arrive.
 
 **[Play it in your browser](https://aman99dex.github.io/night-post/)**. It's free, and there's nothing to sign up for.
 

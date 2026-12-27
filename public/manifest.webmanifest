@@ -1,6 +1,6 @@
 {
   "id": "./", "name": "Night Post", "short_name": "Night Post",
-  "description": "Light up a dark valley by writing Python",
+  "description": "Learn computer science by running a post office",
   "start_url": "./", "scope": "./", "display": "standalone",
   "background_color": "#10243a", "theme_color": "#10243a",
   "icons": [
