@@ -1,0 +1,62 @@
+# Remembers and undoes, but adds the wires one after another.
+made = {}           # two wires -> the part that joins them
+opposite = {}       # a wire -> the wire that always says the other thing
+
+
+def join(x, y):
+    """One part, but never the same part twice."""
+    if (x, y) not in made:
+        made[x, y] = made[y, x] = part(x, y)
+    return made[x, y]
+
+
+def no(x):
+    if x not in opposite:
+        turned = join(x, x)
+        opposite[x] = turned
+        opposite[turned] = x        # turning it back costs nothing
+    return opposite[x]
+
+
+def both(x, y):
+    return no(join(x, y))
+
+
+def either(x, y):
+    return join(no(x), no(y))
+
+
+def odd(x, y):
+    middle = join(x, y)
+    return join(join(x, middle), join(y, middle))
+
+
+RULES = {'all': both, 'any': either, 'odd': odd}
+
+
+def in_pairs(rule, wires):
+    """One after another."""
+    answer = wires[0]
+    for wire in wires[1:]:
+        answer = rule(answer, wire)
+    return answer
+
+
+def build(wish):
+    if isinstance(wish, str):
+        return wish
+    kind, *rest = wish
+    wires = [build(x) for x in rest]
+    if kind == 'not':
+        return no(wires[0])
+    if kind == 'if':
+        c, x, y = wires
+        return either(both(c, x), both(no(c), y))
+    return in_pairs(RULES[kind], wires)
+
+
+while is_open():
+    order = take()
+    made.clear()
+    opposite.clear()
+    hand_in(order, build(order.wish))
