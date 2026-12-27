@@ -1,0 +1,66 @@
+package lowmere
+
+// Fee with one fault, chosen by the check. The check puts this file in the place of fee.go for a moment.
+
+import (
+	"errors"
+	"os"
+)
+
+var (
+	ErrLength = errors.New("the length must be more than 0")
+	ErrNights = errors.New("the number of nights must be more than 0")
+)
+
+func Fee(metres, nights int) (int, error) {
+	fault := os.Getenv("FEE_FAULT")
+	short, long, week := 10, 30, 7
+	switch fault {
+	case "short":
+		short = 9
+	case "short+":
+		short = 11
+	case "long":
+		long = 29
+	case "long+":
+		long = 31
+	case "week":
+		week = 8
+	case "week-":
+		week = 6
+	}
+	if metres < 0 || metres == 0 && fault != "zero metres" {
+		if fault == "no error" {
+			return 0, nil
+		}
+		if fault == "fee with error" {
+			return 5, ErrLength
+		}
+		return 0, ErrLength
+	}
+	if nights < 0 || nights == 0 && fault != "zero nights" {
+		if fault == "same error" {
+			return 0, ErrLength
+		}
+		return 0, ErrNights
+	}
+	night := 30
+	switch {
+	case metres <= short:
+		night = 5
+	case metres <= long:
+		night = 12
+	}
+	fee := night * nights
+	if nights >= week {
+		if fault == "round up" {
+			fee = (fee*9 + 9) / 10
+		} else {
+			fee = fee * 9 / 10
+		}
+	}
+	if fault == "all" {
+		fee++
+	}
+	return fee, nil
+}

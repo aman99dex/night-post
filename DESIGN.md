@@ -6,7 +6,7 @@ Labels: **Measured** = we ran it. **Sourced** = read on a page linked in the res
 
 ## 0. Where it stands (28 December 2026, fourth pass)
 
-**Thirty-one acts are built and playable: 248 nights.** Beside them stands a workshop of 125 small jobs with real tools: HFT in C++, embedded C, Rust, C++, Python, the machine, SQL and DevOps (`npm run workshop`). This section wins wherever an older section disagrees.
+**Thirty-one acts are built and playable: 248 nights.** Beside them stands a workshop of 142 small jobs with real tools: HFT in C++, embedded C, Go, Rust, C++, Python, the machine, SQL and DevOps (`npm run workshop`). This section wins wherever an older section disagrees.
 
 It is now built for one player, Aman. So testers, market, rivals and release plans below are history, kept only for reference.
 
