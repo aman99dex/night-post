@@ -1,5 +1,5 @@
 // The modules a program can import. Those that touch data charge for it.
-import { big, Bound, Cls, Deque, Dict, DONE, EXC, Flt, Fn, half, Hint, Host, Inst, int, isNum, isWide, Iter, List, Mod, N, Native, needInt, needNum, NOKW, NOTIMPL, num, Only, PSet, Prop, raise, Range, RECORD, Row, Tuple, typeName, WORD, type Kw, type Val } from './vals.ts';
+import { sysCls, big, Bound, Cls, Deque, Dict, DONE, EXC, Flt, Fn, half, Hint, Host, Inst, int, isNum, isWide, Iter, List, Mod, N, Native, needInt, needNum, NOKW, NOTIMPL, num, Only, PSet, Prop, raise, Range, RECORD, Row, Tuple, typeName, WORD, type Kw, type Val } from './vals.ts';
 import { ABC, ABSTRACT, ENUM, M, NAMEDTUPLE, T } from './lib.ts';
 import type { VM } from './vm.ts';
 /** A generated method: it takes self when it is read from an object. */
@@ -122,7 +122,15 @@ const mods = (): Record<string, Record<string, Val>> => {
       sample: N('sample 1 2 k', (vm, [l, n], kw) => { const k = needInt(n ?? kw.k), p = pool(vm, l, k); if (k < 0 || k > p.n) raise('ValueError', 'the sample is larger than the list, or negative'); const m = new Map<number, number>(); return new List(Array.from({ length: k }, (_, i) => { const j = i + Math.floor(vm.rnd() * (p.n - i)), x = m.get(j) ?? j; m.set(j, m.get(i) ?? i); return p(x) })) }),
       shuffle: N('shuffle 1 1', (vm, [l]) => { if (!(l instanceof List)) raise('TypeError', `shuffle() needs a list, not ${typeName(l)}`); vm.charge(l.a.length); for (let i = l.a.length - 1; i > 0; i--) { const j = Math.floor(vm.rnd() * (i + 1));[l.a[i], l.a[j]] = [l.a[j], l.a[i]] } return null }), gauss, normalvariate: gauss, seed: N('seed 0 1', (vm, [x]) => { vm.rnd = seeded(x == null ? 0 : vm.hash(x)); return null }),
     },
+    sys: {
+      setrecursionlimit: N('setrecursionlimit 1 1', (vm, [n]) => { if (needInt(n) > 1000) vm.deeper = true; return null }), getrecursionlimit: N('getrecursionlimit 0 0', () => 1000), maxsize: Number.MAX_SAFE_INTEGER,
+    },
     functools: {
+      cmp_to_key: N('cmp_to_key 1 1', (_v, [f]) => {
+        const of = (x: Val) => x instanceof Inst ? x.d.get('obj') : x, rule = (n: string, ok: (x: number) => boolean) => method(n + ' 2 2', (vm, [a, b]) => ok(Number(needNum(vm.call(f, [of(a), of(b)])))));
+        const K = sysCls('K', [], { __lt__: rule('__lt__', x => x < 0), __gt__: rule('__gt__', x => x > 0), __le__: rule('__le__', x => x <= 0), __ge__: rule('__ge__', x => x >= 0), __eq__: rule('__eq__', x => x === 0) });
+        return N('K 1 1', (_vm, [x]) => { const i = new Inst(K); i.d.set('obj', x); return i });
+      }),
       cache: N('cache 1 1', (_v, [f]) => cached(f, null)), lru_cache: N('lru_cache 0 1 maxsize typed', (_v, [m], kw) => { if (m === undefined) m = kw.maxsize; if (m instanceof Fn || m instanceof Native || m instanceof Bound) return cached(m, 128); const max = m === undefined ? 128 : m === null ? null : Math.max(0, needInt(m)); return N('lru_cache 1 1', (_v, [f]) => cached(f, max)) }), partial,
       reduce: N('reduce 2 3', (vm, [f, v, s]) => { const a = vm.list(v); let i = 0, t = s; if (t === undefined) { if (!a.length) raise('TypeError', 'reduce() of empty iterable with no initial value'); t = a[i++] } for (; i < a.length; i++) t = vm.call(f, [t, a[i]]); return t }),
       wraps: N('wraps 1 1', (_v, [f]) => N('wraps 1 1', (_vm, [w]) => { if (w instanceof Fn) { const d = f instanceof Fn || f instanceof Native ? f.d : null; w.d = new Map([...d ?? [], ...w.d ?? [], ['__name__', nameOf(f)], ['__doc__', f instanceof Fn ? f.d?.get('__doc__') ?? f.p.doc : f instanceof Cls ? f.doc : null], ['__wrapped__', f]]) } return w })),

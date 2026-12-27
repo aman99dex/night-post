@@ -146,3 +146,9 @@ from collections import namedtuple
 Level = namedtuple('Level', 'name count index')
 lv, plain = Level('salt', 7, 3), namedtuple('Plain', 'a b')(5, 5)
 print(lv.count, lv.index, lv._replace(count=9), getattr(lv, 'count'), plain.count(5), plain.index(5), (1, 1, 2).count(1))
+
+import sys
+from functools import cmp_to_key
+sys.setrecursionlimit(10 ** 5)
+big = sorted(['3', '30', '34', '5', '9'], key=cmp_to_key(lambda a, b: -1 if a + b > b + a else 1 if a + b < b + a else 0))
+print(''.join(big), sys.maxsize > 10 ** 15, sorted([3, 1, 2], key=cmp_to_key(lambda a, b: b - a)), max([4, 9, 2], key=cmp_to_key(lambda a, b: a - b)))

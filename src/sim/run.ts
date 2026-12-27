@@ -15,7 +15,7 @@ export type Panel =
   | { kind: 'cells'; label: string; v: (number | string | null)[]; mark?: number[]; bad?: number[]; dim?: number[] } // a row of boxes: an array, a queue, a cache, memory blocks
   | { kind: 'bars'; label: string; v: number[]; names?: string[]; max?: number; limit?: number; bad?: number[]; mark?: number[] } // one bar each: machines, shards, queue depths
   | { kind: 'grid'; label: string; w: number; v: number[] } // v holds 0 empty, 1 filled, 2 active, 3 bad, 4 done, 5 wall
-  | { kind: 'graph'; label: string; nodes: { x: number; y: number; name?: string; s?: 0 | 1 | 2 | 3 | 4 }[]; edges: { a: number; b: number; s?: 0 | 1 | 2 | 3 | 4; w?: number }[] } // x and y from 0 to 1; s as in grid
+  | { kind: 'graph'; label: string; nodes: { x: number; y: number; name?: string; s?: 0 | 1 | 2 | 3 | 4 }[]; edges: { a: number; b: number; s?: 0 | 1 | 2 | 3 | 4; w?: number }[]; arrows?: true } // arrows: every link goes from a to b only; x and y from 0 to 1; s as in grid
   | { kind: 'line'; label: string; v: number[]; max?: number; limit?: number; v2?: number[] }; // a history, newest last
 export type Night = {
   /** Stable name: used for saves, seeds and the solution file. Never change it once shipped. */
