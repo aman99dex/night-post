@@ -35,6 +35,8 @@ import { metalA } from './acts/metalA.ts';
 import { metalB } from './acts/metalB.ts';
 import { cloudA } from './acts/cloudA.ts';
 import { cloudB } from './acts/cloudB.ts';
+import { webA } from './acts/webA.ts';
+import { webB } from './acts/webB.ts';
 import { bookA } from './acts/bookA.ts';
 import { bookB } from './acts/bookB.ts';
 import { quantA } from './acts/quantA.ts';
@@ -62,6 +64,7 @@ export const ACTS: { key: string; title: string; line: string; nights: Night[] }
   { key: 'logic', title: 'The silent machine', line: 'It answers yes or no, and that turns out to be enough', nights: [...logicA, ...logicB] },
   { key: 'metal', title: 'The engine room', line: 'Small machines that must never be late', nights: [...metalA, ...metalB] },
   { key: 'cloud', title: 'The weather balloons', line: 'Somebody else’s machines, and your bill', nights: [...cloudA, ...cloudB] },
+  { key: 'web', title: 'The front counter', line: 'Everybody comes to the counter, and some of them lie', nights: [...webA, ...webB] },
   { key: 'book', title: 'The exchange', line: 'Two prices for everything, and no time to think', nights: [...bookA, ...bookB] },
   { key: 'quant', title: 'The dice house', line: 'She will always offer you a bet', nights: [...quantA, ...quantB] },
   { key: 'fast', title: 'The short wire', line: 'The distance is short, and it is still too far', nights: [...fastA, ...fastB] },
