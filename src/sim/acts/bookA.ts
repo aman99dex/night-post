@@ -383,7 +383,7 @@ def quote(market):
       return [
         { kind: 'line', label: `${s.name}: ticks above its low, true and on your wall. Lots you ${s.pos < 0 ? 'owe' : 'hold'}: ${Math.abs(s.pos)}, at most ${MOST}`, v: p.length ? p.map(x => x - low) : [0], v2: wall.map(x => x - low) },
         { kind: 'cells', label: 'Your last trades: coins won or lost 4 beats later. Red: the visitor knew more than you', v: s.marks.map((x: number) => (x > 0 ? '+' : '') + x), bad: s.marks.flatMap((x: number, i: number) => x < 0 ? [i] : []) },
-        { kind: 'bars', label: `Coins from each good, ${GOAL} needed. Red: not won. The counter was closed ${s.shuts} times`, v: d.map(x => Math.max(0, x)), names: d.map((_, i) => String(from + i + 1)), limit: GOAL, max: Math.max(300, ...d), bad: d.flatMap((x, i) => x < GOAL ? [i] : []) },
+        { kind: 'bars', label: `Coins from each good, ${GOAL} needed. Red: not won. The counter was closed ${s.shuts} times`, v: d.map(x => Math.max(0, x)), names: d.map((_, i) => String(from + i + 1)), least: true, limit: GOAL, max: Math.max(300, ...d), bad: d.flatMap((x, i) => x < GOAL ? [i] : []) },
       ];
     },
     hints: ['Look at the middle panel. Each number is one trade, 4 beats later. In a calm hour most are small gains. In a wild hour a few red ones eat all of them. The same gap between your prices cannot be right for both.',
