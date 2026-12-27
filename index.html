@@ -8,13 +8,15 @@
 <body>
 <canvas id="scene" aria-label="The valley. Drag to look around, scroll to zoom."></canvas>
 <section id="desk" aria-label="Your code">
-  <header><div role="tablist" id="tabs"><button role="tab" data-tab="main">tonight.py</button><button role="tab" data-tab="lib">lib.py</button><button role="tab" data-tab="guide">Field guide</button></div><button id="reset" class="quiet">Reset code</button></header>
-  <div id="editor"></div><div id="libeditor" hidden></div><div id="guide" hidden></div>
+  <div id="notice" role="alert" hidden></div>
+  <header><div role="tablist" id="tabs" aria-label="Your desk"><button role="tab" data-tab="main" id="t-main" aria-controls="editor">tonight.py</button><button role="tab" data-tab="lib" id="t-lib" aria-controls="libeditor">lib.py</button><button role="tab" data-tab="guide" id="t-guide" aria-controls="guide">Field guide</button><button role="tab" data-tab="notebook" id="t-notebook" aria-controls="notebook">Notebook</button></div><button id="reset" class="quiet" title="Put back the code this night started with">Reset</button></header>
+  <div id="editor" role="tabpanel" aria-labelledby="t-main"></div><div id="libeditor" role="tabpanel" aria-labelledby="t-lib" hidden></div><div id="guide" role="tabpanel" aria-labelledby="t-guide" tabindex="0" hidden></div>
+  <div id="notebook" role="tabpanel" aria-labelledby="t-notebook" hidden><input id="find" type="search" placeholder="Search your notebook" aria-label="Search your notebook"><p id="findnote" role="status"></p><div id="cards"></div></div>
   <div id="msg" role="status" hidden></div>
   <div id="bar"><button id="run">Run</button><button id="stop" class="quiet" disabled>Stop</button><label id="speedbox">Speed <input id="speed" type="range" min="0" max="7" step="1" value="0"><output id="speedout">Auto</output></label><button id="hint" class="quiet">Hint</button></div>
-  <pre id="out" aria-label="Printed output"></pre>
+  <pre id="out" tabindex="0" aria-label="Printed output"></pre>
 </section>
-<nav id="nights" aria-label="Nights"></nav>
+<div id="top"><button id="atlasbtn" class="quiet" aria-haspopup="dialog"></button><nav id="nights" aria-label="Nights"></nav></div>
 <section id="board" aria-hidden="true"></section>
 <section id="status" hidden aria-live="off">
   <h2 id="wtitle"></h2><div id="wsize"></div>
@@ -22,8 +24,17 @@
   <dl><div><dt id="goodL">On time</dt><dd id="sgood">0</dd></div><div><dt id="lateL">Late or lost</dt><dd id="slate">0</dd></div><div><dt id="trayL">In the tray</dt><dd id="stray">0</dd></div><div id="deskbox"><dt>Books on desk</dt><dd id="sdesk">0</dd></div></dl>
   <div id="clock"><i></i></div>
 </section>
-<div id="tools"><button id="letterbtn" class="quiet">Read the brief</button><button id="sound" class="quiet" aria-pressed="false">Sound on</button><button id="save" class="quiet">Back up</button><button id="load" class="quiet">Restore</button><input id="file" type="file" accept=".json" hidden></div>
-<dialog id="letter"><div class="paper"><div id="body"></div><footer id="acts"></footer></div></dialog>
+<div id="tools"><button id="letterbtn" class="quiet">Read the brief</button><button id="sound" class="quiet" aria-pressed="false">Sound on</button><button id="setbtn" class="quiet" aria-haspopup="dialog">Settings</button></div>
+<dialog id="letter" aria-label="Letter"><div class="paper"><div id="body"></div><footer id="acts"></footer></div></dialog>
+<dialog id="atlas" aria-labelledby="atlash"><div class="paper"><div id="map"></div></div></dialog>
+<dialog id="settings" aria-labelledby="seth"><div class="paper"><div class="sheet">
+  <h2 id="seth">Settings</h2>
+  <fieldset><legend>Size of the code</legend><label><input type="radio" name="size" value="small"> Small</label><label><input type="radio" name="size" value="medium"> Medium</label><label><input type="radio" name="size" value="large"> Large</label></fieldset>
+  <label class="field" for="volume">Sound volume</label><div class="slide"><input id="volume" type="range" min="0" max="100" step="5"><output id="volumeout" for="volume"></output></div>
+  <h3>Your save</h3><p>The game saves by itself in this browser. A backup is a file you can keep or move to another computer.</p>
+  <div class="row"><button id="save" class="quiet">Back up</button><button id="load" class="quiet">Restore</button><input id="file" type="file" accept=".json" hidden></div>
+  <form method="dialog"><button>Close</button></form>
+</div></div></dialog>
 <script type="module" src="/src/ui/main.ts"></script>
 </body>
 </html>

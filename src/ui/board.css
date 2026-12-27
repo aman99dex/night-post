@@ -1,0 +1,4 @@
+/* The board is drawn on one canvas. This box is only the space it may use; the glass itself is painted as tall as its content. */
+#board { position: fixed; top: 78px; right: 22px; width: 360px; height: min(350px, calc(100vh - 372px)); pointer-events: none; contain: strict } #board canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+/* Narrow: on the scene strip (the top 44vh), under the night buttons and above the status bar. */
+@media (max-width: 860px) { #board { top: 54px; right: 10px; width: min(46vw, 320px); height: min(24vh, calc(44vh - 180px)) } }
