@@ -22,7 +22,7 @@ Each night has three waves, and each wave is bigger. Code that works for 8 lette
 | The weather house | 9 | machine learning: gradient descent, honest testing, trees, backpropagation, embeddings, attention, drift |
 | The couriers | 9 | AI agents: tool loops, small context, retrieval, prompt injection, asking a person, evaluation, planning |
 
-After the first act every act is open, so you can go where you like.
+Every act is open from the start, so you can go where you like. The atlas shows what each act teaches and what you have done. Every night you win can be watched again, next to the code you started with.
 
 ## Play it
 

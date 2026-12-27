@@ -1,7 +1,7 @@
 // The player's record: reading it, writing it, and what it says about each night. No DOM here except the backup download, so Node can test it.
 import { ACTS, NIGHTS } from '../sim/nights.ts';
 
-export type Won = { best: number; at: number; next: number; reps: number; runs: number[] };
+export type Won = { best: number; at: number; next: number; reps: number; runs: number[]; /** The newest code that won. */ code?: string };
 export type Size = 'small' | 'medium' | 'large';
 export type Save = { v: 2; night: string; code: Record<string, string>; lib: string; won: Record<string, Won>; hints: Record<string, number>; fails: Record<string, number>; kept: Record<string, string>; tried: Record<string, string>; read: Record<string, boolean>; muted: boolean;
   /** The player's own explanation of each night. */ words: Record<string, string>; /** The letter written at the very end. */ letter: string; size: Size; volume: number };
@@ -24,7 +24,7 @@ export function read(raw: any): { save: Save; dropped: boolean } {
   if (x.v !== 2 || !plain(x.code)) throw new Error('not a save');
   for (const [f, ok] of MAPS) if (x[f] === undefined) delete x[f]; else if (!plain(x[f])) { dropped = true; delete x[f] } else { const all = Object.entries(x[f]), good = all.filter(([, v]) => ok(v)); dropped ||= good.length < all.length; x[f] = Object.fromEntries(good) }
   for (const [f, ok] of ONES) if (x[f] !== undefined && !ok(x[f])) { dropped ||= f === 'lib' || f === 'letter'; delete x[f] } else if (x[f] === undefined) delete x[f];
-  for (const [k, w] of Object.entries<any>(x.won ?? {})) x.won[k] = { ...w, at: num(w.at) ? w.at : 0, next: num(w.next) ? w.next : 0, reps: num(w.reps) ? w.reps : 0, runs: Array.isArray(w.runs) ? w.runs.filter(num) : [] };
+  for (const [k, { code, ...w }] of Object.entries<any>(x.won ?? {})) x.won[k] = { ...w, ...(str(code) ? { code } : {}), at: num(w.at) ? w.at : 0, next: num(w.next) ? w.next : 0, reps: num(w.reps) ? w.reps : 0, runs: Array.isArray(w.runs) ? w.runs.filter(num) : [] };
   return { save: { ...fresh(), ...x }, dropped };
 }
 export const upgrade = (x: any): Save => read(x).save;
@@ -52,9 +52,9 @@ export const backup = (S: Save) => download(JSON.stringify(S, null, 1), 'night-p
 // ---------- what the save says ----------
 type Act = (typeof ACTS)[number];
 export const actOf = (id: string): Act => ACTS.find(a => a.nights.some(n => n.id === id)) ?? ACTS[0];
-/** The first act opens night by night. After its storm, every act is open, and each opens night by night. */
-export const actOpen = (S: Save, a: Act) => a === ACTS[0] || ACTS[0].nights.every(n => S.won[n.id]);
-export const isOpen = (S: Save, id: string) => { const a = ACTS.find(a => a.nights.some(n => n.id === id)); return !!a && (!!S.won[id] || actOpen(S, a) && a.nights.slice(0, a.nights.findIndex(n => n.id === id)).every(n => S.won[n.id])) };
+/** Every act is open from the start. Inside an act the nights open one by one, because each builds on the one before. */
+export const isOpen = (S: Save, id: string) => { const a = ACTS.find(a => a.nights.some(n => n.id === id)); return !!a && (!!S.won[id] || a.nights.slice(0, a.nights.findIndex(n => n.id === id)).every(n => S.won[n.id])) };
+export const nextIn = (S: Save, a: Act) => a.nights.find(n => !S.won[n.id]);
 export const isDue = (S: Save, id: string, now = Date.now()) => !!S.won[id] && S.won[id].next < now;
 /** Up to three flickering nights in a mixed order. The ones already chosen stay until they are repaired. */
 export function repairs(S: Save, before: string[], now = Date.now(), rnd: () => number = Math.random): string[] {

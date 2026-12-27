@@ -27,6 +27,11 @@
 <div id="tools"><button id="letterbtn" class="quiet">Read the brief</button><button id="sound" class="quiet" aria-pressed="false">Sound on</button><button id="setbtn" class="quiet" aria-haspopup="dialog">Settings</button></div>
 <dialog id="letter" aria-label="Letter"><div class="paper"><div id="body"></div><footer id="acts"></footer></div></dialog>
 <dialog id="atlas" aria-labelledby="atlash"><div class="paper"><div id="map"></div></div></dialog>
+<dialog id="film" aria-labelledby="filmh"><div class="paper"><div id="cinema">
+  <header><h2 id="filmh"></h2><button id="filmx" class="quiet">Close</button></header><p id="filmp"></p><p id="wait" role="status"></p>
+  <div id="reelbox"><button id="play">Play</button><input id="reel" type="range" min="0" max="1" step="0.005" value="0" aria-label="Time of the night"><button id="breaks" class="quiet">Go to where it breaks</button></div>
+  <div id="pair"><section><h3>The code you started with</h3><p id="count0"></p><p id="end0"></p><div id="show0" class="show"></div></section><section><h3>Your code</h3><p id="count1"></p><p id="end1"></p><div id="show1" class="show"></div></section></div>
+</div></div></dialog>
 <dialog id="settings" aria-labelledby="seth"><div class="paper"><div class="sheet">
   <h2 id="seth">Settings</h2>
   <fieldset><legend>Size of the code</legend><label><input type="radio" name="size" value="small"> Small</label><label><input type="radio" name="size" value="medium"> Medium</label><label><input type="radio" name="size" value="large"> Large</label></fieldset>

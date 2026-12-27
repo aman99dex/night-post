@@ -1,6 +1,6 @@
 import '@fontsource/im-fell-english/400.css'; import '@fontsource/im-fell-english/400-italic.css'; import '@fontsource/fira-code/400.css'; import '@fontsource-variable/commissioner'; import './style.css';
 import { EditorView, basicSetup } from 'codemirror'; import { python } from '@codemirror/lang-python'; import { Compartment, EditorState, Prec, StateEffect, StateField, RangeSet } from '@codemirror/state'; import { Decoration, GutterMarker, gutter, keymap } from '@codemirror/view'; import { HighlightStyle, syntaxHighlighting, indentUnit } from '@codemirror/language'; import { indentWithTab } from '@codemirror/commands'; import { tags as t } from '@lezer/highlight';
-import { ACTS, NIGHTS, byId } from '../sim/nights.ts'; import * as rec from './save.ts'; import type { Result, Night } from '../sim/run.ts'; import { Valley } from './scene.ts'; import * as snd from './sound.ts'; import { Board } from './board.ts';
+import { ACTS, NIGHTS, byId } from '../sim/nights.ts'; import * as rec from './save.ts'; import type { Result, Night } from '../sim/run.ts'; import { Valley } from './scene.ts'; import * as snd from './sound.ts'; import { Board } from './board.ts'; import { see } from './see.ts'; import { TOPICS } from '../sim/topics.ts';
 type Do = [string, () => void];
 const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E, DAY = 864e5, esc = (s: any) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!), fmt = (n: number) => Math.round(n).toLocaleString('en');
 const curl = (s: string) => esc(s).replace(/&quot;(.*?)&quot;/g, '“$1”').replace(/'/g, '’');
@@ -84,7 +84,7 @@ function show(html: string, acts: Do[]) { const d = $<HTMLDialogElement>('letter
 // A dialog gives focus back to the button that opened it. If that button was redrawn meanwhile, the current night's window takes it.
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => { if (document.activeElement === document.body && !document.querySelector('dialog[open]')) document.querySelector<HTMLElement>('#nights [aria-current]')?.focus() }));
 const unit = (x: Night) => esc(x.unit || 'ticks of work'), graph = (x: Night) => { const w = S.won[x.id]; return w ? rec.chart(w.runs, w.best, x.par, unit(x)) : '' };
-const cardHtml = (x: Night) => `<p>${esc(x.card.plain)}</p><p><b>At work.</b> ${esc(x.card.work)}</p><p><b>Say it aloud.</b> ${esc(x.card.say)}</p>${x.card.twist ? `<p><b>Harder.</b> ${esc(x.card.twist)}</p>` : ''}<p><b>Take it outside.</b> ${esc(x.card.practise)}</p>`;
+const cardHtml = (x: Night) => `<p>${esc(x.card.plain)}</p><button class="see" data-see="${x.id}">Watch it work</button><p><b>At work.</b> ${esc(x.card.work)}</p><p><b>Say it aloud.</b> ${esc(x.card.say)}</p>${x.card.twist ? `<p><b>Harder.</b> ${esc(x.card.twist)}</p>` : ''}<p><b>Take it outside.</b> ${esc(x.card.practise)}</p>`;
 const foundHtml = (x: Night) => x.found.map(p => `<p class="${p.includes('"') ? 'hand' : ''}">${curl(p)}</p>`).join('');
 const medal = (i: string, b: number) => { const p = byId(i)!.par; return b < p * .985 ? 'better than the house' : b <= p * 1.08 ? 'gold' : b <= p * 1.4 ? 'silver' : 'bronze' };
 
@@ -123,7 +123,7 @@ function replay(l: Loss) {
   $<HTMLInputElement>('speed').value = '0'; setSpeed(); say(`Watching again, slowly, from just before it went wrong. ${same ? '' : 'This is your code as it was then, not as it is now. '}Press Stop when you have seen enough.`, true); launch({ code: l.code, lib: l.lib, wave: l.wave, seed: l.seed, at }); $('run').focus();
 }
 function won(busy: number) {
-  state = 'idle'; const i = S.night, x = n(), old = S.won[i], first = !old, best = Math.min(busy, old?.best ?? Infinity), reps = (old?.reps ?? 0) + (rebuild ? 1 : 0); S.won[i] = { best, at: Date.now(), next: rebuild || first ? Date.now() + DAY * [3, 7, 20, 60][Math.min(3, reps)] : old!.next, reps, runs: [...(old?.runs ?? []), busy].slice(-30) }; const was = rebuild; rebuild = false; delete S.kept[i]; save(); ui(); if (!$('notebook').hidden && !writing()) notebook(); snd.win(); valley.celebrate(); valley.setStorm(0); mark(main, null);
+  state = 'idle'; const i = S.night, x = n(), old = S.won[i], first = !old, best = Math.min(busy, old?.best ?? Infinity), reps = (old?.reps ?? 0) + (rebuild ? 1 : 0); S.won[i] = { best, at: Date.now(), next: rebuild || first ? Date.now() + DAY * [3, 7, 20, 60][Math.min(3, reps)] : old!.next, reps, runs: [...(old?.runs ?? []), busy].slice(-30), code: sent.code }; const was = rebuild; rebuild = false; delete S.kept[i]; save(); ui(); if (!$('notebook').hidden && !writing()) notebook(); snd.win(); valley.celebrate(); valley.setStorm(0); mark(main, null);
   const score = `<p>${fmt(busy)} ${unit(x)}: <b>${medal(i, busy)}</b>. ${old && busy < old.best ? `Your old best was ${fmt(old.best)}.` : old && !was ? `Your best is ${fmt(best)}.` : ''} The house record is ${fmt(x.par)}.</p>${graph(x)}`;
   const last = isLast(x), after = NIGHTS[NIGHTS.indexOf(x) + 1], fix = was ? tonight()[0] : undefined, stay: Do = ['Stay and make it faster', () => main.focus()];
   const next: Do[] = fix ? [['Go to the next repair', () => visit(fix)], stay] : last ? [['Write the next letter', ending], stay] : after ? [['Go to the next night', () => visit(after.id)], stay] : [['Look at the valley', () => { }], stay];
@@ -141,17 +141,24 @@ function posted() {
 }
 
 // ---------- atlas ----------
+const meter = (n: number, of: number) => `<i class="meter" role="img" aria-label="${n} of ${of} done"><i style="width:${100 * n / of}%"></i></i>`;
+/** One night in the list of what is done. An unfinished night never says which idea it teaches. */
+const stand = (x: Night) => { const w = S.won[x.id]; return w ? `${esc(x.card.name)}, ${medal(x.id, w.best)}, ${new Date(w.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : S.fails[x.id] ? `Not yet. Tries so far: ${S.fails[x.id]}` : 'Not yet' };
 let chosen: string[] = []; const tonight = () => chosen = rec.repairs(S, chosen);
 function atlas() {
-  const d = $<HTMLDialogElement>('atlas'), leave = (i: string) => () => { d.close(); visit(i) }, fix = tonight(), box = $('map'); box.innerHTML = '<header><h2 id="atlash">The atlas</h2><button class="quiet" id="atlasx">Close</button></header><p>Light a window to open the one after it.</p>'; $('atlasx').onclick = () => d.close();
+  const d = $<HTMLDialogElement>('atlas'), leave = (i: string) => () => { d.close(); visit(i) }, fix = tonight(), box = $('map'); box.innerHTML = '<header><h2 id="atlash">The atlas</h2><button class="quiet" id="atlasx">Close</button></header>'; $('atlasx').onclick = () => d.close();
+  const all = NIGHTS.filter(x => S.won[x.id]), gold = all.filter(x => S.won[x.id].best <= x.par * 1.08).length, whole = ACTS.filter(a => a.nights.length && !rec.nextIn(S, a)).length, top = document.createElement('div'); top.className = 'sofar';
+  top.innerHTML = `${meter(all.length, NIGHTS.length)}<p><b>${all.length} of ${NIGHTS.length}</b> nights done. <b>${gold}</b> gold or better. <b>${whole} of ${ACTS.filter(a => a.nights.length).length}</b> acts finished.</p><div class="row"><input id="want" type="search" placeholder="What do you want to learn? Try graphs, cache or agents" aria-label="Find an act by what it teaches"><button id="lucky">Surprise me</button></div><p id="wantnote" role="status"></p>`; box.append(top);
+  $('lucky').onclick = () => { const open = ACTS.flatMap(a => rec.nextIn(S, a) ?? []), x = open[Math.floor(Math.random() * open.length)] ?? NIGHTS[Math.floor(Math.random() * NIGHTS.length)]; leave(x.id)() };
+  $('want').oninput = () => { const q = $<HTMLInputElement>('want').value.toLowerCase().split(/\s+/).filter(Boolean), list = [...box.querySelectorAll<HTMLElement>('section[data-words]')]; for (const s of list) s.hidden = !q.every(w => s.dataset.words!.includes(' ' + w)); $('wantnote').textContent = list.every(s => s.hidden) ? 'No act teaches that. Try another word.' : '' };
   if (fix.length) {
     const s = document.createElement('section'); s.className = 'repairs'; s.innerHTML = "<h3>Tonight's repairs</h3><p>These windows are flickering. Rebuild them from memory, in this order.</p><ol></ol>";
     for (const i of fix) { const li = document.createElement('li'), b = document.createElement('button'); b.textContent = byId(i)!.title; b.onclick = leave(i); li.append(b); s.lastElementChild!.append(li) } box.append(s);
   }
   for (const a of ACTS) {
-    const s = document.createElement('section'), free = rec.actOpen(S, a), lit = a.nights.filter(x => S.won[x.id]).length, flick = a.nights.filter(x => due(x.id)).length, some = free || lit > 0; s.className = (a === act() ? 'here' : '') + (some && a.nights.length ? '' : ' shut');
-    s.innerHTML = `<div><h3>${esc(a.title)}${a === act() ? ' <small>You are here</small>' : ''}</h3><p>${esc(a.line)}</p></div><div class="wins"></div><p class="prog">${!some ? `Opens when every window of ${esc(ACTS[0].title)} is lit` : !a.nights.length ? 'No post from here yet' : `${lit} of ${a.nights.length} lit${flick ? `, ${flick} flickering` : ''}`}</p>`;
-    s.querySelector('.wins')!.append(...a.nights.map((x, k) => pane(x, k, leave(x.id)))); box.append(s);
+    if (!a.nights.length) continue; const s = document.createElement('section'), lit = a.nights.filter(x => S.won[x.id]).length, flick = a.nights.filter(x => due(x.id)).length, next = rec.nextIn(S, a); s.className = a === act() ? 'here' : ''; s.dataset.words = ' ' + [a.title, TOPICS[a.key], ...a.nights.flatMap(x => [x.title, x.card.name])].join(' ').toLowerCase().replace(/[^\p{L}\p{N}+]+/gu, ' ');
+    s.innerHTML = `<div><h3>${esc(a.title)}${a === act() ? ' <small>You are here</small>' : ''}</h3><p class="topic">${esc(TOPICS[a.key] ?? '')}</p><p>${esc(a.line)}</p></div><div class="wins"></div><div class="prog">${meter(lit, a.nights.length)}<span>${lit} of ${a.nights.length} done${flick ? `, ${flick} to repair` : ''}</span></div><details><summary>What is done</summary><ul>${a.nights.map(x => `<li class="${S.won[x.id] ? 'done' : ''}"><b>${esc(x.title)}</b> <span>${stand(x)}</span></li>`).join('')}</ul></details>`;
+    s.querySelector('.wins')!.append(...a.nights.map((x, k) => pane(x, k, leave(x.id)))); if (next) { const b = document.createElement('button'); b.textContent = lit ? 'Carry on' : 'Start'; b.setAttribute('aria-label', `${b.textContent}: ${a.title}`); b.onclick = leave(next.id); s.querySelector('.prog')!.append(b) } box.append(s);
   }
   const w = document.createElement('section'); w.innerHTML = '<div><h3>The workshop</h3><p>91 small jobs with real tools, in your own editor: Rust, C++, Python, the machine, SQL and DevOps</p></div><p class="prog">On your computer, in the folder of the game: <code>npm run workshop</code></p>'; box.append(w);
   if (!d.open) d.showModal(); d.scrollTop = 0; box.querySelector<HTMLElement>('[aria-current]')?.focus({ preventScroll: true });
@@ -178,6 +185,8 @@ function search() {
   for (const s of $('cards').children) { let any = false; for (const d of s.querySelectorAll('details')) { const text = (d.textContent + ' ' + (d.querySelector('textarea')?.value ?? '')).toLowerCase(), ok = words.every(w => text.includes(w)); d.hidden = !ok; if (ok) { any = true; hits++ } } (s as HTMLElement).hidden = !any }
   $('findnote').textContent = !$('cards').children.length ? 'Your notebook is empty. Every night you win leaves a card here.' : !hits ? 'Nothing in your notebook matches that.' : words.length ? `${hits} ${hits > 1 ? 'cards match' : 'card matches'}` : '';
 }
+
+document.addEventListener('click', e => { const i = (e.target as HTMLElement).dataset?.see; if (i) see(byId(i)!, S.won[i]?.code ?? S.code[i] ?? '', S.lib) });
 
 // ---------- the worker ----------
 let hot: [number, number][] = [];
