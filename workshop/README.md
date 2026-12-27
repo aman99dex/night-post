@@ -1,13 +1,13 @@
 # The workshop
 
-Small jobs with real tools: Rust, C++, Python, the machine under the programs, SQL and DevOps. You work in your own editor. A little program watches your file and checks it on every save. Nothing is downloaded, and no account is needed.
+Small jobs with real tools: HFT in C++, Rust, C++, Python, the machine under the programs, SQL and DevOps. You work in your own editor. A little program watches your file and checks it on every save. Nothing is downloaded, and no account is needed.
 
 ## Play
 
 | Command | What it does |
 |---|---|
 | `npm run workshop` | goes on with the first unfinished exercise of your last track, or shows all tracks |
-| `npm run workshop rust` | starts or continues a track: `rust`, `cpp`, `python`, `machine`, `sql`, `devops` |
+| `npm run workshop rust` | starts or continues a track: `hft`, `rust`, `cpp`, `python`, `machine`, `sql`, `devops` |
 | `npm run workshop rust 03` | opens one exercise again |
 | `npm run workshop rust once` | one check, no watching. Exit code 0 means it passes. `npm run workshop rust -- --once` is the same |
 
@@ -15,7 +15,7 @@ While it watches: `h` next hint, `l` list, `r` start this one again (your old co
 
 Your files and your progress are in `workshop/mine/`. Git ignores that folder. Only your task file counts there: the check always comes from the original folder, so changing the copy of the check changes nothing.
 
-You need `rustc` for Rust, `g++` for C++, Python 3 for the other tracks, and bash (it comes with Git on Windows) for DevOps. A track without its tool is skipped.
+You need `rustc` for Rust, `g++` for C++ and HFT, Python 3 for the other tracks, and bash (it comes with Git on Windows) for DevOps. A track without its tool is skipped.
 
 ## Write an exercise
 
@@ -31,7 +31,7 @@ workshop/<track>/NN-name/              solutions/workshop/<track>/NN-name/
 
 - `NN` is two digits, used once per track. The numbers are the order.
 - There is exactly one `task.<ext>` besides `task.md`. The answer has the same name, and wrong answers have the same extension. Other files the check needs may lie in the exercise folder, under any other name.
-- `check.rs` for rust, `check.cpp` for cpp, `check.py` for all other tracks.
+- `check.rs` for rust, `check.cpp` for cpp and hft, `check.py` for all other tracks.
 - `task.md` starts with `# Title` and has the line `## Why it matters at work`. No em dashes and no exclamation marks in the prose (code in backticks is free).
 - The shipped task and every wrong answer must be refused **by the check itself**, with a plain line about what is wrong. A Python traceback, a silent failure or a stop by the time limit does not count.
 - The solution compiles without warnings.

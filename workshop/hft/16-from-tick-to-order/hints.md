@@ -1,0 +1,5 @@
+Go rule by rule, the check does the same. Cut `on_packet` into steps that each do one thing: is this copy whole, is it its turn, apply all its messages, decide once. Which of these steps may change the book?
+---
+To know whether a copy is whole, walk through it once without changing anything: every kind is known, `ok()` is still true, and `left()` is 0 at the end. A packet that is too early is copied into a free slot, with its number and its size. After each applied packet, look whether the next one waits in a slot. For the signal, one variable with the last signal is enough, and it changes after every packet, also to none.
+---
+For rule 6: orders in an array with 8,192 places, by id. Quantities in an array with 1,024 places for each side, by price, and 16 numbers of 64 bits to find the best one, as in exercise 05. 32 slots of 256 bytes for the waiting packets. In `on_packet`: `if (!whole(packet)) return;`, `if (number > next_) { keep(packet); return; }`, `if (number < next_) return;`, then apply it, and then `while` a slot holds the number `next_`, apply that one and free the slot.

@@ -1,0 +1,5 @@
+A map is sorted from small to big, so `begin()` is the smallest price. Which end does a buyer want? And after `levels[price] -= quantity` with a result of 0, is the price still in the map?
+---
+For the flat book, keep a second row of marks: `Row<std::uint64_t, 64>`. The bit `price % 64` of number `price / 64` says "somebody is here". One look answers for 64 prices. But 64 such numbers are still too many to walk along. The same trick works once more, and one last number of 64 bits is a single variable.
+---
+To add: raise the level, set the bit in `marks[price / 64]`, set the bit `price / 64` in `top`. To take: lower the level, and when it is 0, clear its bit. When the whole mark is 0 then, clear the bit in `top` too. The lowest full place: `word = std::countr_zero(top)`, then `word * 64 + std::countr_zero(marks[word])`. For the highest one use `63 - std::countl_zero(x)`. Write `std::uint64_t{1} << n` for a bit: a plain `1` has only 32 bits. One class for one side of the book saves you from writing all this twice.

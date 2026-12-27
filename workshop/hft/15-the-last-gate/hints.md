@@ -1,0 +1,5 @@
+Write down everything the gate has to remember between two calls. For `position` it is more than one number: what is traded, what is open to be bought, what is open to be sold. And when a trade comes in, you only get an id. What do you have to look up?
+---
+A table from id to side and open quantity is enough: `std::unordered_map<std::uint64_t, Open>`. The sum of all open buys and the sum of all open sells are two running numbers, so no check has to walk through the table. For `value`, `price > max_value / quantity` says the same as `price * quantity > max_value`, for positive whole numbers, and it cannot run over the end.
+---
+The worst case for a buy is `position_ + open_buys_ + quantity > max_position`. For a sell it is `position_ - open_sells_ - quantity < -max_position`. For `too_fast`, keep the times of the last orders that passed in a `std::deque`, throw away from the front what is older than the window, and compare its size. Test all rules first, and only then change anything. `on_closed` is like a trade for the open part, but the position stays where it is.

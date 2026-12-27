@@ -22,6 +22,7 @@ export const TRACKS: Track[] = [
   { id: 'machine', title: 'The machine', check: 'check.py', tools: ['python'] },
   { id: 'sql', title: 'SQL', check: 'check.py', tools: ['python'] },
   { id: 'devops', title: 'DevOps', check: 'check.py', tools: ['python', 'bash'] },
+  { id: 'hft', title: 'HFT in C++', check: 'check.cpp', tools: ['g++'] },
 ];
 
 export function exercises(track: Track): Exercise[] {
@@ -48,13 +49,15 @@ const WANTED: Record<string, { try: string[]; says: RegExp; get: string }> = {
   rustc: { try: ['rustc'], says: /^rustc/, get: 'Rust: https://rustup.rs' },
   'g++': { try: ['g++'], says: /\S/, get: 'g++: on Windows "winget install BrechtSanders.WinLibs.POSIX.UCRT", on Ubuntu "sudo apt install g++"' },
   python: { try: ['python', 'python3', 'py'], says: /^Python 3/, get: 'Python 3: https://python.org' },
+  gcc: { try: ['gcc'], says: /\S/, get: 'gcc: it comes with g++, see the C++ track' },
+  go: { try: ['go'], says: /^go version/, get: 'Go: https://go.dev/dl' },
   bash: { try: WIN ? (gitBash ? [path.join(gitBash, 'bash.exe')] : []) : ['bash'], says: /bash/, get: 'bash: on Windows it comes with Git, https://git-scm.com' },
 };
 const found = new Map<string, string>();
 /** The command for a tool, or '' when it is not on this computer. */
 function tool(name: string): string {
   if (!found.has(name)) found.set(name, WANTED[name].try.find(cmd => {
-    const r = spawnSync(cmd, ['--version'], { encoding: 'utf8', windowsHide: true, timeout: 60_000 });
+    const r = spawnSync(cmd, [cmd === 'go' ? 'version' : '--version'], { encoding: 'utf8', windowsHide: true, timeout: 60_000 });
     return r.status === 0 && WANTED[name].says.test(r.stdout);
   }) ?? '');
   return found.get(name)!;

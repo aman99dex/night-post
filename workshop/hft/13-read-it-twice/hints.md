@@ -1,0 +1,5 @@
+Point 1 changes only the types and the calls: `weak::atomic<std::int64_t>`, `store(price.bid, std::memory_order_relaxed)` and `load(std::memory_order_relaxed)`. Then run the check. It shows a list of values that the reader saw. At which line should the reader have become suspicious?
+---
+Think of the writer first. The odd version must be on its way before any of the three numbers. A `release` on the version store does not help, because it only holds back what stands above it. You need a wall between the version and the numbers. The reader needs a wall too, between the numbers and the second look.
+---
+Each side needs exactly one `weak::fence(...)`. In `write` it stands between the odd version and the first number, in `try_read` between the last number and the second look. The task says which order a fence needs before stores. What does the fence need that comes after loads? Two orders from the start stay as they are: the last store of the writer is `release`, and the first load of the reader is `acquire`. Everything else can be relaxed.
