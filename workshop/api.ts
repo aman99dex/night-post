@@ -22,7 +22,9 @@ export function refuse(req: IncomingMessage): string {
 async function body(req: IncomingMessage): Promise<any> {
   const parts: Buffer[] = [];
   let size = 0;
-  for await (const b of req) { if ((size += b.length) > LIMIT) throw new Error('That file is too big.'); parts.push(b); }
+  // Too much is read to its end and forgotten: hanging up half way would hide the reason from the page.
+  for await (const b of req) if ((size += b.length) <= LIMIT) parts.push(b);
+  if (size > LIMIT) throw new Error('That file is too big.');
   return JSON.parse(Buffer.concat(parts).toString('utf8') || '{}');
 }
 
