@@ -1,8 +1,8 @@
 # The workshop
 
-Small jobs with real tools: HFT in C++, embedded C, Go, TypeScript, Rust, C++, Python, the machine under the programs, SQL and DevOps. You work in your own editor. A little program watches your file and checks it on every save. Nothing is downloaded, and no account is needed.
+Small jobs with real tools: HFT in C++, embedded C, Go, TypeScript, Rust, C++, Python, the machine under the programs, SQL and DevOps. You work in the game's window (open `Night Post.cmd`, or run `npm start`, and click Workshop) or in your own editor. There a little program watches your file and checks it on every save. Nothing is downloaded, and no account is needed.
 
-## Play
+## Play in a terminal
 
 | Command | What it does |
 |---|---|

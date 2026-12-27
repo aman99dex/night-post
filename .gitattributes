@@ -1,3 +1,4 @@
 workshop/** text=auto eol=lf
 solutions/workshop/** text=auto eol=lf
 *.feed binary
+*.cmd text eol=crlf
