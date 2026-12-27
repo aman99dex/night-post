@@ -31,6 +31,8 @@ import { voltA } from './acts/voltA.ts';
 import { voltB } from './acts/voltB.ts';
 import { metalA } from './acts/metalA.ts';
 import { metalB } from './acts/metalB.ts';
+import { quantA } from './acts/quantA.ts';
+import { quantB } from './acts/quantB.ts';
 import { fastA } from './acts/fastA.ts';
 import { fastB } from './acts/fastB.ts';
 
@@ -52,6 +54,7 @@ export const ACTS: { key: string; title: string; line: string; nights: Night[] }
   { key: 'agents', title: 'The couriers', line: 'They can think a little. That is the trouble', nights: [...agentsA, ...agentsB] },
   { key: 'volt', title: 'The lamp works', line: 'A little current goes a long way, and too much goes further', nights: [...voltA, ...voltB] },
   { key: 'metal', title: 'The engine room', line: 'Small machines that must never be late', nights: [...metalA, ...metalB] },
+  { key: 'quant', title: 'The dice house', line: 'She will always offer you a bet', nights: [...quantA, ...quantB] },
   { key: 'fast', title: 'The short wire', line: 'The distance is short, and it is still too far', nights: [...fastA, ...fastB] },
 ];
 export const NIGHTS = ACTS.flatMap(a => a.nights);
