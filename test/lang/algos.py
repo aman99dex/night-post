@@ -137,3 +137,7 @@ print(sorted(Counter('mississippi').items(), key=lambda kv: (-kv[1], kv[0])))
 def matrix(m): return [list(r) for r in zip(*m[::-1])]
 print(matrix([[1, 2], [3, 4]]))
 print(list(heapq.merge([1, 4, 9], [], (2, 4, 4), iter([0, 10]))), list(heapq.merge(['bb', 'a'], ['cc', 'd'], key=lambda s: -len(s))), next(heapq.merge([3], [1])))
+
+import math
+print([round(math.erf(x), 12) for x in (-3.0, -0.5, 0.0, 0.1, 1.0, 2.4, 2.6, 6.0)], [f'{math.erfc(x):.9e}' for x in (-1.0, 0.0, 0.5, 2.6, 5.0)])
+print(round(0.5 * (1 + math.erf(1.96 / math.sqrt(2))), 9))
