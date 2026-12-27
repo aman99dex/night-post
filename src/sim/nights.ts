@@ -33,6 +33,8 @@ import { logicA } from './acts/logicA.ts';
 import { logicB } from './acts/logicB.ts';
 import { metalA } from './acts/metalA.ts';
 import { metalB } from './acts/metalB.ts';
+import { robotA } from './acts/robotA.ts';
+import { robotB } from './acts/robotB.ts';
 import { cloudA } from './acts/cloudA.ts';
 import { cloudB } from './acts/cloudB.ts';
 import { webA } from './acts/webA.ts';
@@ -63,6 +65,7 @@ export const ACTS: { key: string; title: string; line: string; nights: Night[] }
   { key: 'volt', title: 'The lamp works', line: 'A little current goes a long way, and too much goes further', nights: [...voltA, ...voltB] },
   { key: 'logic', title: 'The silent machine', line: 'It answers yes or no, and that turns out to be enough', nights: [...logicA, ...logicB] },
   { key: 'metal', title: 'The engine room', line: 'Small machines that must never be late', nights: [...metalA, ...metalB] },
+  { key: 'robot', title: 'The walking yard', line: 'Everything here moves, and most of it knows where it is', nights: [...robotA, ...robotB] },
   { key: 'cloud', title: 'The weather balloons', line: 'Somebody else’s machines, and your bill', nights: [...cloudA, ...cloudB] },
   { key: 'web', title: 'The front counter', line: 'Everybody comes to the counter, and some of them lie', nights: [...webA, ...webB] },
   { key: 'book', title: 'The exchange', line: 'Two prices for everything, and no time to think', nights: [...bookA, ...bookB] },
