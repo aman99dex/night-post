@@ -85,7 +85,7 @@ export class Run {
       wait: vm => { this.spend(1); if (!this.tray.length && this.nextL < this.L.length) { const d = this.L[this.nextL].at - vm.now; this.waited += d; vm.sleep(d); this.sync() } return null },
       ...this.night.api(this),
     };
-    const r: Record<string, Val> = {}; for (const n of Object.keys(f)) { const sigs = this.night.calls.filter(c => c[0].startsWith(n + '(')).map(c => argsOf(c[0])); if (n[0] !== '_' && !sigs.length) continue; const sig = sigs.includes(null) || !sigs.length ? null : sigs.reduce((a, b) => b!.length > a!.length ? b : a)!.map((s, i) => ({ ...s, opt: s.opt || sigs.some(o => o!.length <= i) })); r[n] = new Native(n, (vm, a, kw) => f[n](vm, sig || kw !== NOKW ? bind(n, sig, a, kw) : a)) } return Object.assign(r, this.night.consts?.(this) ?? {});
+    const r: Record<string, Val> = {}; for (const n of Object.keys(f)) { const sigs = this.night.calls.filter(c => c[0].startsWith(n + '(')).map(c => argsOf(c[0])); if (n[0] !== '_' && !sigs.length) continue; const sig = sigs.includes(null) || !sigs.length ? null : sigs.reduce((a, b) => b!.length > a!.length ? b : a)!.map((s, i) => ({ ...s, opt: s.opt || sigs.some(o => o!.length <= i) })); r[n] = new Native(n, (vm, a, kw) => n[0] === '_' && vm.file !== 'driver' ? raise('NameError', `name '${n}' is not defined`) : f[n](vm, sig || kw !== NOKW ? bind(n, sig, a, kw) : a)) } return Object.assign(r, this.night.consts?.(this) ?? {});
   }
   /** Runs until game time `until`. Returns true once the wave is over. */
   step(until = Infinity, max = Infinity): boolean {
