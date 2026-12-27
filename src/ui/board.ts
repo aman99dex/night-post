@@ -69,7 +69,7 @@ export const hold = (old: Held | undefined, v: number, now: number, ms = 2500): 
 export function describe(panels: Panel[]): string {
   const list = (v: unknown[]) => v.slice(0, 8).map(x => x === null || x === undefined ? 'empty' : typeof x === 'number' ? fmt(x) : String(x)).join(', ') + (v.length > 8 ? ` and ${v.length - 8} more` : ''), some = (a: number[] | undefined, w: string) => a?.length ? `, ${a.length} ${w}` : '';
   return panels.map(p => { const c = (s: number) => (p.kind === 'grid' ? p.v : p.kind === 'graph' ? p.nodes.map(n => n.s) : []).filter(x => x === s).length, states = () => [[2, 'active'], [3, 'bad'], [4, 'done']].map(([s, w]) => c(s as number) ? `, ${c(s as number)} ${w}` : '').join('');
-    return p.label + ': ' + (p.kind === 'grid' ? `${p.v.length} squares${states()}` : p.kind === 'graph' ? `${p.nodes.length} points and ${p.edges.length} links${states()}` : !p.v.length ? 'empty' : p.kind === 'line' ? `now ${fmt(p.v[p.v.length - 1])}${p.limit === undefined ? '' : `, limit ${fmt(p.limit)}`}` : (p.kind === 'bars' && p.names ? list(p.v.map((x, i) => `${p.names![i] ?? ''} ${fmt(x)}`.trim())) : list(p.v)) + (p.kind === 'bars' && p.limit !== undefined ? `, limit ${fmt(p.limit)}` : '') + some(p.mark, 'marked') + some(p.bad, 'bad')) }).join('. ');
+    return p.label + ': ' + (p.kind === 'grid' ? `${p.v.length} squares${states()}` : p.kind === 'graph' ? `${p.nodes.length} points and ${p.edges.length} links${states()}` : !p.v.length ? 'empty' : p.kind === 'line' ? `now ${fmt(p.v[p.v.length - 1])}${p.limit === undefined ? '' : `, ${p.least ? 'at least' : 'limit'} ${fmt(p.limit)}`}` : (p.kind === 'bars' && p.names ? list(p.v.map((x, i) => `${p.names![i] ?? ''} ${fmt(x)}`.trim())) : list(p.v)) + (p.kind === 'bars' && p.limit !== undefined ? `, limit ${fmt(p.limit)}` : '') + some(p.mark, 'marked') + some(p.bad, 'bad')) }).join('. ');
 }
 
 // ---------- drawing ----------
@@ -129,7 +129,7 @@ export class Board {
   private ease2(g: number) { if (g < .02) return 0; this.moving = true; return this.still.matches ? 0 : g * (1 - this.f * .4) } // a glow fades more slowly than things move
   /** The label in up to five lines, and the number that stands at the end of the first. */
   private label(p: Panel, W: number, most = 5) {
-    const c = this.c, size = W < 240 ? 12 : 13, now = p.kind === 'line' && p.v.length ? fmt(p.v[p.v.length - 1]) : '', note = [now, 'limit' in p && p.limit !== undefined ? `limit ${fmt(p.limit)}` : ''].filter(Boolean).join(', ');
+    const c = this.c, size = W < 240 ? 12 : 13, now = p.kind === 'line' && p.v.length ? fmt(p.v[p.v.length - 1]) : '', note = [now, 'limit' in p && p.limit !== undefined ? `${'least' in p && p.least ? 'at least' : 'limit'} ${fmt(p.limit)}` : ''].filter(Boolean).join(', ');
     c.font = `500 ${size}px ${SAY}`; return { size, now, note, lines: wrap(p.label, note ? W - 10 - note.length * WIDE * 12 : W, W, s => c.measureText(s).width, most) };
   }
   private head(s: Slot, two: number) {
@@ -196,6 +196,6 @@ export class Board {
     c.fillStyle = INK.line; c.fillRect(0, Y(0), W, 1); if (p.limit !== undefined) this.dash(0, Y(p.limit), W, Y(p.limit), INK.text, [3, 3]); c.lineJoin = 'round';
     if (n2) { c.strokeStyle = INK.mark; c.lineWidth = 1.3; c.setLineDash([5, 3]); c.beginPath(); p.v2!.forEach((v, i) => c.lineTo(i * step, Y(real(v)))); c.stroke(); c.setLineDash([]) }
     if (!n) return; s.it.forEach((o, i) => { const x = n === 1 ? W : i * step, v = real(p.v[i]); if (Number.isNaN(o.x)) { o.x = x; o.v = v } o.x = this.ease(o.x, x, .3); o.v = this.ease(o.v, v, all * .003) });
-    c.strokeStyle = INK.text; c.lineWidth = 1.8; c.beginPath(); for (const o of s.it) c.lineTo(o.x, Y(o.v)); c.stroke(); const e = s.it[n - 1], over = p.limit !== undefined && real(p.v[n - 1]) > p.limit; if (over) this.cross(e.x, Y(e.v), 3.5); else { c.fillStyle = INK.lamp; c.beginPath(); c.arc(e.x, Y(e.v), 3.2, 0, 7); c.fill() }
+    c.strokeStyle = INK.text; c.lineWidth = 1.8; c.beginPath(); for (const o of s.it) c.lineTo(o.x, Y(o.v)); c.stroke(); const e = s.it[n - 1], v = real(p.v[n - 1]), over = p.limit !== undefined && (p.least ? v < p.limit : v > p.limit); if (over) this.cross(e.x, Y(e.v), 3.5); else { c.fillStyle = INK.lamp; c.beginPath(); c.arc(e.x, Y(e.v), 3.2, 0, 7); c.fill() }
   }
 }
