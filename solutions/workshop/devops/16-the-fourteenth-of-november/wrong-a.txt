@@ -1,0 +1,9 @@
+# The last change before the alarm must be the cause.
+started: 02:14
+refused_by: database
+change: d-419
+trigger: new-version
+connections_wanted: 310
+connections_free: 197
+failed_requests: 22611
+pool_size: 15

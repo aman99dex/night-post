@@ -1,0 +1,57 @@
+# Runs already. The selector of a Deployment can never be changed.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stamp-desk
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: stamps
+  template:
+    metadata:
+      labels:
+        app: stamps
+        team: stamps
+    spec:
+      containers:
+        - name: desk
+          image: registry.night-post.example/stamp-desk:3.2.0
+          ports:
+            - name: web
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: web
+---
+# Runs already. Prints stamps from a queue and listens on no port at all.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stamp-printer
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: stamp-printer
+  template:
+    metadata:
+      labels:
+        app: stamp-printer
+        team: stamps
+    spec:
+      containers:
+        - name: printer
+          image: registry.night-post.example/stamp-printer:1.4.1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: stamp-desk
+spec:
+  selector:
+    app: stamps
+  ports:
+    - port: 80
+      targetPort: web

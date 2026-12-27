@@ -46,3 +46,14 @@ This compares the game's Python with stored results of real Python, proves every
 `solutions/` holds the answer to every night. Play first.
 
 The design is in [DESIGN.md](DESIGN.md).
+
+## The workshop
+
+Small jobs with real tools, in your own editor: Rust, C++, Python, the machine under your programs, SQL and DevOps. A little program checks your file every time you save it.
+
+```
+npm install
+npm run workshop
+```
+
+What you need to install for each track is in [workshop/README.md](workshop/README.md).

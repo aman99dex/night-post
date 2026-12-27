@@ -1,0 +1,12 @@
+# Only the short window: every hiccup rings.
+groups:
+  - name: letters
+    interval: 30s
+    rules:
+      - alert: LettersBurning
+        expr: |
+          sum(rate(http_requests_total{job="letters", status=~"5.."}[5m])) / sum(rate(http_requests_total{job="letters"}[5m])) > 14.4 * 0.001
+        labels:
+          severity: page
+        annotations:
+          summary: The letters burn their error budget too fast.

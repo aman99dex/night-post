@@ -1,0 +1,9 @@
+# Forgets the program that is not in the pods, and the failure of another kind.
+started: 02:07
+refused_by: database
+change: d-417
+trigger: more-pods
+connections_wanted: 300
+connections_free: 197
+failed_requests: 22612
+pool_size: 16

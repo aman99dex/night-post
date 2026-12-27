@@ -1,0 +1,11 @@
+# The first page of the report. Joss Merrin has filled it in, at 03:10, after the third coffee.
+# Correct what the evidence does not support. Keep the names on the left.
+
+started: 02:14
+refused_by: site
+change: d-419
+trigger: new-version
+connections_wanted: 120
+connections_free: 200
+failed_requests: 22612
+pool_size: 25

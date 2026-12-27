@@ -1,0 +1,55 @@
+# Asks with a program that is not in the image.
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ledger
+      POSTGRES_DB: ledger
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes:
+      - books:/var/lib/postgresql
+    healthcheck:
+      # -h asks over TCP. While the image prepares a new database, only the local socket answers.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "ledger", "-d", "ledger"]
+      interval: 2s
+      timeout: 3s
+      retries: 5
+      start_period: 60s
+
+  migrate:
+    image: ledger:2.4
+    command: ["python", "migrate.py"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    image: ledger:2.4
+    command: ["python", "serve.py"]
+    ports: ["8080:8080"]
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 15s
+
+  desk:
+    image: desk:1.9
+    ports: ["80:80"]
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  books: {}
+
+secrets:
+  db_password:
+    file: ./db_password.txt

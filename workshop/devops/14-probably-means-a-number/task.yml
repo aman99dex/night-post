@@ -1,0 +1,12 @@
+groups:
+  - name: letters
+    interval: 30s
+    rules:
+      - alert: LettersBurning
+        expr: |
+          rate(http_requests_total{status=~"5.."}[5m])
+            / rate(http_requests_total[5m]) > 0.01
+        labels:
+          severity: page
+        annotations:
+          summary: The letters burn their error budget too fast.

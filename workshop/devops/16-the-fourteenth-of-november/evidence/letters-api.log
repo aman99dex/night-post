@@ -1,0 +1,127 @@
+# A sample: about one line of three thousand, but the first and the last error of each kind are always here.
+01:45:27 INFO  pod=letters-api-7d9-k2pfl req=c96e60 GET /letters/5716 200 115ms
+01:46:52 INFO  pod=letters-api-7d9-m4tnd req=f2ca24 GET /letters/5979 200 62ms
+01:47:11 INFO  pod=letters-api-7d9-q9rjc req=80a0e5 GET /letters/7164 200 134ms
+01:48:47 INFO  pod=letters-api-7d9-k2pfl req=ce6d0f GET /letters/7314 200 41ms
+01:49:13 INFO  pod=letters-api-7d9-k2pfl req=c70be2 GET /letters/1183 200 101ms
+01:50:22 INFO  pod=letters-api-7d9-x8wqz req=d46784 GET /letters/3115 200 143ms
+01:51:12 ERROR pod=letters-api-7d9-q9rjc req=4d007e GET /letters/%F0%28 500 3ms UnicodeDecodeError: the name of the letter is not UTF-8
+01:51:50 INFO  pod=letters-api-7d9-m4tnd req=3750a0 GET /letters/4532 200 32ms
+01:52:46 INFO  pod=letters-api-7d9-q9rjc req=700546 GET /letters/4667 200 179ms
+01:53:24 INFO  pod=letters-api-7d9-x8wqz req=2eda01 GET /letters/2753 200 57ms
+01:54:50 INFO  pod=letters-api-7d9-q9rjc req=92b530 GET /letters/1103 200 61ms
+01:55:20 INFO  pod=letters-api-7d9-x8wqz req=6be2a3 GET /letters/2070 200 74ms
+01:56:22 INFO  pod=letters-api-7d9-x8wqz req=6ce2fd GET /letters/3226 200 166ms
+01:57:10 INFO  pod=letters-api-7d9-q9rjc req=0d1eda GET /letters/4643 200 111ms
+01:58:29 INFO  pod=letters-api-7d9-k2pfl req=91ab79 GET /letters/4972 200 163ms
+01:59:29 INFO  pod=letters-api-7d9-m4tnd req=211cdc GET /letters/9980 200 105ms
+02:00:24 INFO  pod=letters-api-7d9-k2pfl req=4d6532 GET /letters/5030 200 137ms
+02:01:15 INFO  pod=letters-api-7d9-x8wqz req=017fdf GET /letters/3520 200 23ms
+02:02:00 INFO  pod=letters-api-7d9-x8wqz req=ff5b12 GET /letters/3664 200 100ms
+02:03:53 INFO  pod=letters-api-7d9-k2pfl req=770a68 GET /letters/4110 200 100ms
+02:03:59 INFO  pod=letters-api-7d9-m4tnd req=5384ee GET /letters/5678 200 49ms
+02:04:43 INFO  pod=letters-api-7d9-m4tnd req=600fb5 GET /letters/2743 200 93ms
+02:04:47 INFO  pod=letters-api-7d9-x8wqz req=268990 GET /letters/9602 200 104ms
+02:05:06 INFO  pod=letters-api-7d9-t3gcx req=28657a GET /letters/6250 200 60ms
+02:05:45 INFO  pod=letters-api-7d9-q9rjc req=024a04 GET /letters/6445 404 5ms
+02:06:42 INFO  pod=letters-api-7d9-q9rjc req=78d033 GET /letters/3129 200 79ms
+02:06:54 INFO  pod=letters-api-7d9-m4tnd req=8432a0 GET /letters/2252 200 29ms
+02:07:10 INFO  pod=letters-api-7d9-t3gcx req=08a57f GET /letters/8627 200 67ms
+02:07:31 ERROR pod=letters-api-7d9-c4vbt req=6ca518 GET /letters/8660 500 5008ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:07:31 ERROR pod=letters-api-7d9-h8xjq req=f85529 GET /letters/3755 500 5002ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:07:46 INFO  pod=letters-api-7d9-h8xjq req=609f27 GET /letters/6363 200 20ms
+02:07:48 ERROR pod=letters-api-7d9-k2pfl req=b57462 GET /letters/2276 500 5005ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:08:00 ERROR pod=letters-api-7d9-h8xjq req=02a043 GET /letters/1327 500 5004ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:08:06 ERROR pod=letters-api-7d9-q9rjc req=f567a0 GET /letters/5650 500 5007ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:08:27 INFO  pod=letters-api-7d9-z6mrp req=59a061 GET /letters/5621 200 59ms
+02:08:33 INFO  pod=letters-api-7d9-c4vbt req=ed5fd3 GET /letters/5880 200 105ms
+02:09:15 INFO  pod=letters-api-7d9-k2pfl req=644703 GET /letters/5332 200 146ms
+02:09:38 ERROR pod=letters-api-7d9-k2pfl req=95627d GET /letters/1739 500 5011ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:09:54 INFO  pod=letters-api-7d9-z6mrp req=47e566 GET /letters/5645 200 94ms
+02:09:57 ERROR pod=letters-api-7d9-t3gcx req=c984b2 GET /letters/3562 500 5001ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:10:05 ERROR pod=letters-api-7d9-r7fzk req=abfde6 GET /letters/8873 500 5009ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:10:11 INFO  pod=letters-api-7d9-m4tnd req=c3bc9b GET /letters/5216 200 107ms
+02:10:27 ERROR pod=letters-api-7d9-r7fzk req=a99d26 GET /letters/1377 500 5001ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:10:56 INFO  pod=letters-api-7d9-b7hsv req=d0d7c1 GET /letters/3192 200 120ms
+02:11:20 ERROR pod=letters-api-7d9-k2pfl req=2b95ab GET /letters/5725 500 5011ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:11:38 INFO  pod=letters-api-7d9-z6mrp req=5f7d67 GET /letters/5523 200 180ms
+02:11:52 ERROR pod=letters-api-7d9-m4tnd req=a75ee0 GET /letters/7575 500 5002ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:11:57 INFO  pod=letters-api-7d9-q9rjc req=7a843b GET /letters/8860 200 25ms
+02:12:20 ERROR pod=letters-api-7d9-b7hsv req=ccdafe GET /letters/9735 500 5011ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:12:36 INFO  pod=letters-api-7d9-x8wqz req=002387 GET /letters/2447 200 76ms
+02:12:39 INFO  pod=letters-api-7d9-k2pfl req=fcbf05 GET /letters/8952 200 91ms
+02:12:48 ERROR pod=letters-api-7d9-c4vbt req=d60754 GET /letters/2038 500 5003ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:13:08 ERROR pod=letters-api-7d9-t3gcx req=53dbfc GET /letters/3126 500 5007ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:13:13 INFO  pod=letters-api-7d9-r7fzk req=c3f2a1 GET /letters/1449 200 25ms
+02:13:20 INFO  pod=letters-api-7d9-c4vbt req=a46248 GET /letters/9849 200 89ms
+02:13:56 ERROR pod=letters-api-7d9-x8wqz req=fa51f8 GET /letters/3977 500 5010ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:14:07 INFO  pod=letters-api-7d9-r7fzk req=b146ca GET /letters/3423 200 115ms
+02:14:13 INFO  pod=letters-api-7d9-m4tnd req=9367ac GET /letters/1810 200 133ms
+02:14:26 ERROR pod=letters-api-7d9-c4vbt req=5f796a GET /letters/1593 500 5007ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:14:58 ERROR pod=letters-api-7d9-b7hsv req=b51473 GET /letters/3849 500 5003ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:15:01 ERROR pod=letters-api-7d9-r7fzk req=4d9926 GET /letters/1800 500 5009ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:15:14 INFO  pod=letters-api-7d9-x8wqz req=fecf53 GET /letters/5967 200 174ms
+02:15:20 INFO  pod=letters-api-7d9-w5nkd req=d3d318 GET /letters/2813 200 138ms
+02:15:56 ERROR pod=letters-api-7d9-c4vbt req=c981f4 GET /letters/6681 500 5012ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:16:02 ERROR pod=letters-api-7d9-k2pfl req=74897a GET /letters/5949 500 5004ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:16:22 ERROR pod=letters-api-7d9-m4tnd req=d79f03 GET /letters/5548 500 5001ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:16:43 INFO  pod=letters-api-7d9-w5nkd req=345db1 GET /letters/4783 200 125ms
+02:16:58 INFO  pod=letters-api-7d9-z6mrp req=363cb8 GET /letters/2554 200 123ms
+02:17:18 INFO  pod=letters-api-7d9-q9rjc req=ec32f9 GET /letters/8482 200 151ms
+02:17:32 ERROR pod=letters-api-7d9-q9rjc req=7a5113 GET /letters/3373 500 5008ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:17:36 INFO  pod=letters-api-7d9-z6mrp req=2b696b GET /letters/2243 200 176ms
+02:17:50 ERROR pod=letters-api-7d9-w5nkd req=d5cf55 GET /letters/1814 500 5001ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:18:07 INFO  pod=letters-api-7d9-q9rjc req=ed4319 GET /letters/4103 200 79ms
+02:18:09 ERROR pod=letters-api-7d9-x8wqz req=a25705 GET /letters/2592 500 5010ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:18:22 ERROR pod=letters-api-7d9-c4vbt req=da725c GET /letters/2860 500 5004ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:18:40 INFO  pod=letters-api-7d9-h8xjq req=78444b GET /letters/1771 200 174ms
+02:19:14 ERROR pod=letters-api-7d9-n2dsw req=ca7182 GET /letters/3265 500 5002ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:19:20 INFO  pod=letters-api-7d9-k2pfl req=e8f0dd GET /letters/8626 200 39ms
+02:19:30 INFO  pod=letters-api-7d9-h8xjq req=70cfbf GET /letters/3777 200 58ms
+02:19:46 ERROR pod=letters-api-7d9-c4vbt req=5cf0cf GET /letters/1546 500 5005ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:20:07 INFO  pod=letters-api-7d9-t3gcx req=2d3f24 GET /letters/8958 200 125ms
+02:20:09 ERROR pod=letters-api-7d9-h8xjq req=4f9c30 GET /letters/1645 500 5012ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:20:41 ERROR pod=letters-api-7d9-h8xjq req=101444 GET /letters/9436 500 5007ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:20:54 INFO  pod=letters-api-7d9-t3gcx req=6e9442 GET /letters/7936 200 30ms
+02:21:04 ERROR pod=letters-api-7d9-b7hsv req=dcffe4 GET /letters/5580 500 5012ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:21:22 ERROR pod=letters-api-7d9-r7fzk req=2b85fb GET /letters/4738 500 5006ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:21:22 INFO  pod=letters-api-7d9-w5nkd req=487869 GET /letters/4531 200 134ms
+02:21:23 INFO  pod=letters-api-7d9-k2pfl req=5be4f9 GET /letters/2364 200 35ms
+02:22:19 ERROR pod=letters-api-7d9-b7hsv req=d9b029 GET /letters/3537 500 5002ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:22:19 INFO  pod=letters-api-7d9-r7fzk req=aeac15 GET /letters/2318 200 116ms
+02:22:35 ERROR pod=letters-api-7d9-w5nkd req=8d56ff GET /letters/7637 500 5006ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:22:51 INFO  pod=letters-api-7d9-r7fzk req=b1588c GET /letters/1442 200 145ms
+02:23:10 INFO  pod=letters-api-7d9-w5nkd req=d5f612 GET /letters/1866 200 25ms
+02:23:22 ERROR pod=letters-api-7d9-h8xjq req=feced8 GET /letters/4763 500 5009ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:23:40 INFO  pod=letters-api-7d9-c4vbt req=abaa60 GET /letters/5035 200 157ms
+02:23:57 ERROR pod=letters-api-7d9-m4tnd req=be5544 GET /letters/3093 500 5007ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:24:09 INFO  pod=letters-api-7d9-w5nkd req=ef2e86 GET /letters/4513 200 110ms
+02:24:32 ERROR pod=letters-api-7d9-z6mrp req=f8029d GET /letters/3866 500 5012ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:24:42 ERROR pod=letters-api-7d9-n2dsw req=0479e2 GET /letters/6063 500 5004ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:24:54 INFO  pod=letters-api-7d9-x8wqz req=1c229d GET /letters/2394 200 162ms
+02:25:15 INFO  pod=letters-api-7d9-h8xjq req=f6bc3b GET /letters/9876 200 101ms
+02:25:30 ERROR pod=letters-api-7d9-x8wqz req=1b2e34 GET /letters/2814 500 5011ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:25:31 INFO  pod=letters-api-7d9-c4vbt req=5069ae GET /letters/7252 404 7ms
+02:25:32 ERROR pod=letters-api-7d9-x8wqz req=cc8603 GET /letters/6465 500 5004ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:26:29 INFO  pod=letters-api-7d9-b7hsv req=d24e74 GET /letters/3735 200 80ms
+02:26:49 INFO  pod=letters-api-7d9-m4tnd req=b94dbe GET /letters/4792 200 117ms
+02:26:58 ERROR pod=letters-api-7d9-m4tnd req=5834b7 GET /letters/2916 500 5005ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:27:15 INFO  pod=letters-api-7d9-x8wqz req=7a6662 GET /letters/5366 200 62ms
+02:27:41 ERROR pod=letters-api-7d9-x8wqz req=ca3a06 GET /letters/7804 500 5006ms no connection from the pool after 5 s: FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:27:42 INFO  pod=letters-api-7d9-k2pfl req=f37357 GET /letters/1179 200 88ms
+02:28:00 INFO  pod=letters-api-7d9-q9rjc req=2d0bc0 GET /letters/8484 200 34ms
+02:28:42 INFO  pod=letters-api-7d9-x8wqz req=5777b8 GET /letters/5769 200 119ms
+02:29:38 INFO  pod=letters-api-7d9-b7hsv req=6d28ce GET /letters/9639 200 32ms
+02:29:46 INFO  pod=letters-api-7d9-t3gcx req=b634e0 GET /letters/8902 200 22ms
+02:30:38 INFO  pod=letters-api-7d9-t3gcx req=0fa335 GET /letters/4120 200 85ms
+02:30:47 INFO  pod=letters-api-7d9-t3gcx req=9012f0 GET /letters/8437 404 8ms
+02:31:29 INFO  pod=letters-api-7d9-x8wqz req=9471cf GET /letters/2493 200 35ms
+02:31:38 INFO  pod=letters-api-7d9-m4tnd req=9a7a9d GET /letters/1189 200 85ms
+02:32:05 INFO  pod=letters-api-7d9-m4tnd req=4cae8a GET /letters/1874 404 5ms
+02:32:08 INFO  pod=letters-api-7d9-t3gcx req=808348 GET /letters/4703 200 83ms
+02:33:25 INFO  pod=letters-api-7d9-m4tnd req=3a4da0 GET /letters/6441 200 100ms
+02:33:31 INFO  pod=letters-api-7d9-k2pfl req=679d25 GET /letters/2642 200 179ms
+02:34:19 INFO  pod=letters-api-7d9-b7hsv req=545f83 GET /letters/4546 200 29ms
+02:34:58 INFO  pod=letters-api-7d9-k2pfl req=d7b2b4 GET /letters/4405 200 89ms
+02:35:13 INFO  pod=letters-api-7d9-b7hsv req=b16e4d GET /letters/6788 200 86ms
+02:35:27 INFO  pod=letters-api-7d9-m4tnd req=9df396 GET /letters/7734 200 152ms

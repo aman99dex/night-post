@@ -1,0 +1,32 @@
+name: check
+on: [push, pull_request_target]
+permissions: write-all
+env:
+  SHELF_TOKEN: ${{ secrets.SHELF_TOKEN }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: echo "Checking ${{ github.event.pull_request.title }}"
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/pip
+          key: pip-packages
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements.txt
+      - run: python -m unittest
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: bram-oakes/ship-box@main
+        with:
+          shelf-token: ${{ secrets.SHELF_TOKEN }}

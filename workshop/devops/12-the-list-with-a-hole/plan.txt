@@ -1,0 +1,100 @@
+module.office[0].aws_s3_bucket.letters: Refreshing state... [id=night-post-hollin]
+module.office[1].aws_s3_bucket.letters: Refreshing state... [id=night-post-fern-gate]
+module.office[2].aws_s3_bucket.letters: Refreshing state... [id=night-post-harbour]
+module.office[3].aws_s3_bucket.letters: Refreshing state... [id=night-post-mill]
+module.office[0].aws_s3_bucket_lifecycle_configuration.letters: Refreshing state... [id=night-post-hollin]
+module.office[1].aws_s3_bucket_lifecycle_configuration.letters: Refreshing state... [id=night-post-fern-gate]
+module.office[2].aws_s3_bucket_lifecycle_configuration.letters: Refreshing state... [id=night-post-harbour]
+module.office[3].aws_s3_bucket_lifecycle_configuration.letters: Refreshing state... [id=night-post-mill]
+
+Note: Objects have changed outside of Terraform
+
+Terraform detected the following changes made outside of Terraform since the
+last "terraform apply" which may have affected this plan:
+
+  # module.office[2].aws_s3_bucket_lifecycle_configuration.letters has changed
+  ~ resource "aws_s3_bucket_lifecycle_configuration" "letters" {
+        id     = "night-post-harbour"
+        # (1 unchanged attribute hidden)
+
+      ~ rule {
+            id     = "old-letters"
+            # (1 unchanged attribute hidden)
+
+          ~ expiration {
+              ~ days = 30 -> 365
+            }
+        }
+    }
+
+─────────────────────────────────────────────────────────────────────────────
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # module.office[1].aws_s3_bucket.letters must be replaced
+-/+ resource "aws_s3_bucket" "letters" {
+      ~ bucket        = "night-post-fern-gate" -> "night-post-harbour" # forces replacement
+        force_destroy = true
+      ~ id            = "night-post-fern-gate" -> (known after apply)
+        # (9 unchanged attributes hidden)
+    }
+
+  # module.office[1].aws_s3_bucket_lifecycle_configuration.letters must be replaced
+-/+ resource "aws_s3_bucket_lifecycle_configuration" "letters" {
+      ~ bucket = "night-post-fern-gate" -> (known after apply) # forces replacement
+      ~ id     = "night-post-fern-gate" -> (known after apply)
+
+      ~ rule {
+            id     = "old-letters"
+            # (1 unchanged attribute hidden)
+
+            # (2 unchanged blocks hidden)
+        }
+    }
+
+  # module.office[2].aws_s3_bucket.letters must be replaced
+-/+ resource "aws_s3_bucket" "letters" {
+      ~ bucket        = "night-post-harbour" -> "night-post-mill" # forces replacement
+        force_destroy = true
+      ~ id            = "night-post-harbour" -> (known after apply)
+        # (9 unchanged attributes hidden)
+    }
+
+  # module.office[2].aws_s3_bucket_lifecycle_configuration.letters must be replaced
+-/+ resource "aws_s3_bucket_lifecycle_configuration" "letters" {
+      ~ bucket = "night-post-harbour" -> (known after apply) # forces replacement
+      ~ id     = "night-post-harbour" -> (known after apply)
+
+      ~ rule {
+            id     = "old-letters"
+            # (1 unchanged attribute hidden)
+
+          ~ expiration {
+              ~ days = 365 -> 30
+            }
+        }
+    }
+
+  # module.office[3].aws_s3_bucket.letters will be destroyed
+  # (because index [3] is out of range for count)
+  - resource "aws_s3_bucket" "letters" {
+      - bucket        = "night-post-mill" -> null
+      - force_destroy = true -> null
+      - id            = "night-post-mill" -> null
+        # (9 unchanged attributes hidden)
+    }
+
+  # module.office[3].aws_s3_bucket_lifecycle_configuration.letters will be destroyed
+  # (because index [3] is out of range for count)
+  - resource "aws_s3_bucket_lifecycle_configuration" "letters" {
+      - bucket = "night-post-mill" -> null
+      - id     = "night-post-mill" -> null
+        # (1 unchanged block hidden)
+    }
+
+Plan: 4 to add, 0 to change, 6 to destroy.
