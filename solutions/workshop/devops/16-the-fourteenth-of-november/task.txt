@@ -1,0 +1,11 @@
+# 02:04 to 02:06: more letters than usual, the autoscaler went from 4 pods to 12.
+# Each pod had a pool of 25 since d-417, so 12 x 25 + 10 for reports = 310 were wanted.
+# PostgreSQL gives 200 - 3 = 197. A safe pool is (197 - 10) / 12 = 15, and an alert on open connections.
+started: 02:07
+refused_by: database
+change: d-417
+trigger: more-pods
+connections_wanted: 310
+connections_free: 197
+failed_requests: 22611
+pool_size: 15

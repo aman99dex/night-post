@@ -1,0 +1,34 @@
+"""What a letter costs. All prices are in pence."""
+
+STAMP = 20
+
+
+def price(grams, fast=False):
+    """The price of one letter. A fast letter costs double."""
+    total = STAMP
+    if grams > 100:
+        total += 15
+    if fast:
+        total *= 2
+    return total
+
+
+def label(name, grams, town, fast=False):
+    """The text on the envelope."""
+    note = ' FAST' if fast else ''
+    return f'{name}, {town}: {price(grams, fast)}p{note}'
+
+
+def day_total(letters):
+    """What all letters of a day cost. A letter is (name, grams, town)."""
+    return sum(price(grams) for name, grams, town in letters)
+
+
+def names(letters):
+    """Who gets a letter today, in the order of the alphabet."""
+    return sorted(name for name, grams, town in letters)
+
+
+def dear(letters, limit):
+    """The names on the letters that cost more than the limit."""
+    return [name for name, grams, town in letters if price(grams) > limit]

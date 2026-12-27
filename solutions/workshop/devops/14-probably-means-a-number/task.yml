@@ -1,0 +1,22 @@
+groups:
+  - name: letters
+    interval: 30s
+    rules:
+      - record: letters:errors:ratio_rate5m
+        expr: |
+          sum(rate(http_requests_total{job="letters", status=~"5.."}[5m]))
+            / sum(rate(http_requests_total{job="letters"}[5m]))
+      - record: letters:errors:ratio_rate1h
+        expr: |
+          sum(rate(http_requests_total{job="letters", status=~"5.."}[1h]))
+            / sum(rate(http_requests_total{job="letters"}[1h]))
+
+      # 0.001 of all requests may fail. At 14.4 times that speed, 2% of the budget of 30 days is gone in one hour.
+      - alert: LettersBurning
+        expr: |
+          letters:errors:ratio_rate1h > 14.4 * 0.001
+            and letters:errors:ratio_rate5m > 14.4 * 0.001
+        labels:
+          severity: page
+        annotations:
+          summary: The letters burn their error budget too fast.

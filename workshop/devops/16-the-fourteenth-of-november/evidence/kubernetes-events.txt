@@ -1,0 +1,10 @@
+TIME      KIND                      OBJECT                    MESSAGE
+01:42:10  Deployment                letters-api               Scaled up replica set letters-api-7d9 from 0 to 1
+01:44:52  Deployment                letters-api               Scaled down replica set letters-api-6c4 from 1 to 0
+01:55:31  Deployment                stamp-printer             Scaled up replica set stamp-printer-5f2 from 0 to 1
+02:04:03  HorizontalPodAutoscaler   letters-api               New size: 8; reason: cpu resource utilization (percentage of request) above target
+02:06:04  HorizontalPodAutoscaler   letters-api               New size: 12; reason: cpu resource utilization (percentage of request) above target
+02:09:40  Pod                       letters-api-7d9-x8wqz     Readiness probe failed: HTTP probe failed with statuscode: 503
+02:10:12  Pod                       letters-api-7d9-m4tnd     Readiness probe failed: HTTP probe failed with statuscode: 503
+02:12:20  Deployment                site                      Scaled up replica set site-9b1 from 0 to 1
+02:26:15  HorizontalPodAutoscaler   letters-api               New size: 6; reason: Current number of replicas above Spec.MaxReplicas

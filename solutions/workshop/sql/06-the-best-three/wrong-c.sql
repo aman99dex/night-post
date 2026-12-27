@@ -1,0 +1,8 @@
+WITH placed AS (
+  SELECT road, RANK() OVER (ORDER BY letters DESC) AS place, name, letters
+  FROM courier
+)
+SELECT road, place, name, letters
+FROM placed
+WHERE place <= 3
+ORDER BY road, place, name;

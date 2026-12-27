@@ -1,0 +1,14 @@
+# The mean of the shares: a tiny instance weighs as much as a big one.
+groups:
+  - name: letters
+    interval: 30s
+    rules:
+      - alert: LettersBurning
+        expr: |
+          avg(sum by (instance) (rate(http_requests_total{job="letters", status=~"5.."}[1h]))
+            / sum by (instance) (rate(http_requests_total{job="letters"}[1h]))) > 0.0144 and avg(sum by (instance) (rate(http_requests_total{job="letters", status=~"5.."}[5m]))
+            / sum by (instance) (rate(http_requests_total{job="letters"}[5m]))) > 0.0144
+        labels:
+          severity: page
+        annotations:
+          summary: The letters burn their error budget too fast.

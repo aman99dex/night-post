@@ -1,0 +1,25 @@
+PostgreSQL 18.1
+
+postgres=# SHOW max_connections;                  200
+postgres=# SHOW superuser_reserved_connections;     3
+postgres=# SHOW reserved_connections;               0
+
+Who may connect, from the settings of each program:
+
+  program        connections
+  letters-api    DB_POOL_SIZE for each pod. A pool grows when it is busy, up to this number
+  reports        always 10
+  (nobody else uses this database)
+
+Log of the server:
+
+01:33:02 UTC LOG:  checkpoint complete: wrote 812 buffers (5.0%)
+02:02:44 UTC LOG:  duration: 4107.331 ms  statement: SELECT town, count(*) FROM letters GROUP BY town
+02:03:09 UTC LOG:  checkpoint complete: wrote 1204 buffers (7.3%)
+02:07:26 UTC FATAL:  remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:07:26 UTC FATAL:  remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:07:27 UTC FATAL:  remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:07:27 UTC FATAL:  remaining connection slots are reserved for roles with the SUPERUSER attribute
+             ... the same line 19,884 more times ...
+02:27:36 UTC FATAL:  remaining connection slots are reserved for roles with the SUPERUSER attribute
+02:33:12 UTC LOG:  checkpoint complete: wrote 1377 buffers (8.4%)

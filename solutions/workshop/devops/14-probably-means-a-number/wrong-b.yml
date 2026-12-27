@@ -1,0 +1,12 @@
+# Only the long window: it rings on, long after the repair.
+groups:
+  - name: letters
+    interval: 30s
+    rules:
+      - alert: LettersBurning
+        expr: |
+          sum(rate(http_requests_total{job="letters", status=~"5.."}[1h])) / sum(rate(http_requests_total{job="letters"}[1h])) > 14.4 * 0.001
+        labels:
+          severity: page
+        annotations:
+          summary: The letters burn their error budget too fast.

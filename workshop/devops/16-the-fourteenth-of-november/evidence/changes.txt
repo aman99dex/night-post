@@ -1,0 +1,7 @@
+All changes of this night. Times are UTC.
+
+d-416  00:58  site           8.0.0 -> 8.0.1   the lamp on the front page is brighter
+d-417  01:42  letters-api    settings only    DB_POOL_SIZE 10 -> 25, "letters feel slow in the evening"
+d-418  01:55  stamp-printer  1.4.1 -> 1.4.2   thicker ink
+d-419  02:12  site           8.0.1 -> 8.1.0   new colours, and a text about the harbour festival
+       02:26  letters-api    by hand          Nell Harrow: autoscaler maxReplicas 12 -> 6
