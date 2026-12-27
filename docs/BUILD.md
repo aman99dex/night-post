@@ -222,3 +222,167 @@ Rules on top: LLD nights test design, so the driver calls the player's classes a
 - `hints.md`: 3 steps separated by a line with `---`.
 - The answer goes to `solutions/workshop/<track>/NN-name/` with the same task file name. Some tempting wrong answers go beside it as `wrong-a.<ext>`: the check must refuse them.
 - The player's own copy lives in `workshop/mine/` (ignored by git), so the originals stay clean.
+
+## Part three
+Sixteen more acts. Everything above still holds. They open after act 1 in any order, so the player may meet them before acts 2 to 15: never mention the Reader, the furnace, who dates the letters, Tamsin, the lamp with two flames, or any other secret of the earlier acts.
+
+Story: down the river, past the last valley, lies the coast. Its harbour city **Lowmere** went quiet too. Its people were builders, and they left things half finished and still running. Each act is one house of Lowmere with one host. Every clear night a lighthouse far out on the water, **the Far Light**, blinks a message that nobody can read. The last night of each act gives the player exactly one word of it, with its place, in the `found` text, in this form: `The seventh word is YOU.` Never print more than your own word, never the whole message, and never hint at what it says. The player puts it together alone. No villain. Nobody died. The people of Lowmere are practical, funny and proud of their work. Do not invent facts about other houses.
+
+| Act key | House | Host | Its word |
+|---|---|---|---|
+| volt | The lamp works (electronics) | Hessa Brandt (she/her), burns her fingers and keeps going | 1 WE |
+| logic | The silent machine (from gates to a computer) | Orrin Pell (he/him), answers only yes or no | 2 KEPT |
+| metal | The engine room (embedded systems) | Juno Marsh (she/her), sleeps between interrupts | 3 A |
+| robot | The walking yard (robotics) | Tobias Rook (he/him), talks to his machines | 4 WINDOW |
+| sig | The listening post (signals and codes) | Mirela Voss (she/her), hears what others call noise | 5 LIT |
+| cloud | The weather balloons (cloud) | Anselm Grey (he/him), always knows what it costs | 6 FOR |
+| web | The front counter (web and APIs) | Lotte Finch (she/her), has seen every kind of request | 7 YOU |
+| dist | The seven bells (distributed systems) | Brother Ives (he/him), rings only when most agree | 8 TOO |
+| dsx | The deep stair (advanced DSA) | no host, only numbered steps | 9 COME |
+| deep | The mirror room (more machine learning) | Sunniva Holt (she/her), distrusts her first idea | 10 WHEN |
+| llm | The word mill (language models from inside) | Caspian Lorne (he/him), collects endings | 11 THE |
+| lang | The translators (compilers and runtimes) | Yara Quist (she/her), means exactly what she says | 12 RIVER |
+| pixel | The picture house (graphics and games) | Fen Albright (they/them), only believes what they see | 13 FREEZES |
+| book | The exchange (trading systems) | Viggo Stahl (he/him), polite, fast, never late | 14 AND |
+| quant | The dice house (probability and quantitative finance) | Delphine Marsh (she/her), Juno's aunt, offers bets | 15 BRING |
+| fast | The short wire (low latency) | Piet Okker (he/him), counts everything twice | 16 BREAD |
+
+Story facts of part three that must agree when you change a text:
+- "Lighthouse" means only the Far Light. No machine, house or graph node that the story talks about is called that.
+- Only the 16 boss nights print a word. No other `found` text may sound like a piece of the message, and no text says that hosts have compared their words. Delphine's 200 nights and Fen's film are about their own word only.
+- Nobody keeps the deep stair, but on one part of it (meet-above) people live.
+- Juno Marsh is Delphine's niece. Viggo's exchange looks across the harbour to an older hall with a bigger book.
+- Each running joke belongs to one host: Piet counts twice, Orrin says yes or no, Fen must see it, Sunniva distrusts her first idea, Anselm names the price.
+- The workshop tracks have the same hosts: `hft` Viggo and Piet, `embedded` Juno, `go` Lotte, `ts` Yara, with Lotte in the last exercise. They never mention the Far Light.
+
+Rules on top. The numbers and formulas are real: check them with real Python. Simulated money only, invented names of goods, no real tickers, no advice; the card of a trading night says what the simulation leaves out (fees, slippage, hidden orders, other fast traders). Electronics and embedded nights are simulated: state units (volts, amps, ohms, farads, microseconds) and remind the player on a card where real parts differ or mains voltage is dangerous. Hardware registers, pins and buses are Host objects with calls, so the player writes firmware in Python and the card shows the C name of the idea. Security stays defence only.
+
+The cloud act may take scenarios from the campaign of Server Survival by Kostyantyn Pshenychnyy and contributors (MIT). There the player places boxes; here the player writes the rule inside the box. Use our own words, names and numbers. The notice is in CREDITS.md.
+
+| File | id | Idea | Sketch |
+|---|---|---|---|
+| voltA | just-enough | Ohm's law, resistor for a lamp, power | too much current burns the lamp, too little and nobody sees it; the supply sags |
+| voltA | half-of-it | voltage divider and loading | read a sensor with a divider; the thing you connect changes the answer |
+| voltA | slow-to-fill | RC charging, time constant | wait the right time; use it to smooth a noisy switch |
+| voltA | small-hand | transistor as a switch, flyback diode, PWM for power | a weak pin must drive a heavy coil, and the coil bites back |
+| voltB | how-many-steps | ADC resolution, sampling, averaging, reference | read a temperature well with few steps and noise |
+| voltB | hold-it-there | feedback amplifier and regulator, stability | gain too high rings, too low sags |
+| voltB | the-power-cut | BOSS | a battery, a sun panel and loads to keep alive through the night: budget, charging, brown-out |
+| logicA | only-nand | every gate from one gate | fewest gates and shortest path |
+| logicA | carry-the-one | adder, carry look-ahead, two's complement | the slow carry arrives after the answer is read |
+| logicA | remember-this | latch, flip-flop, register, set-up time | a circuit that keeps a bit, and a clock that is too fast |
+| logicA | what-next | finite state machine in hardware, counters | a lock or a crossing with safe states |
+| logicB | small-mind | ALU, instruction decode, fetch and execute | write the control of a tiny processor |
+| logicB | words-to-numbers | assembler, two passes, labels | jumps forward to labels not seen yet |
+| logicB | four-at-once | pipeline, hazards, forwarding, branch guess | the next step needs a result that is not ready |
+| logicB | the-silent-machine | BOSS | a program for the machine you built, under a cycle budget |
+| metalA | do-not-wait | non-blocking loop and timers | delay() makes it deaf |
+| metalA | knock-knock | interrupts, volatile, atomic sections, short handlers | a counter torn in two between two reads |
+| metalA | one-press | debounce with a state machine | one press counts as nine |
+| metalA | round-and-round | ring buffer between interrupt and main loop, overrun, DMA idea | bytes lost while the program is busy |
+| metalB | two-lines | I2C and SPI: address, acknowledge, stuck bus, retries | a sensor that holds the line down |
+| metalB | who-goes-first | RTOS tasks, priority inversion and inheritance, rate monotonic | the important task waits for the least important |
+| metalB | asleep-mostly | sleep modes, duty cycle, energy budget, watchdog | two years on one battery, and wake up when stuck |
+| metalB | new-heart | BOSS, update over the air: two slots, checksum, signature, rollback, power loss at any step | never end up with a dead machine |
+| robotA | steady-now | PID, windup, derivative kick | overshoot, then a motor that is already at full power |
+| robotA | where-am-i | odometry drift, fusing with a landmark | small errors grow into metres |
+| robotA | two-liars | complementary filter and one-dimensional Kalman filter | a gyroscope that drifts and a level that shakes |
+| robotA | reach-for-it | inverse kinematics of a two-part arm, singular poses | two answers, or none |
+| robotB | follow-the-line | pure pursuit and look-ahead distance, speed in bends | too near wobbles, too far cuts corners |
+| robotB | through-the-yard | planning with A star on a cost map, inflation, replanning when a crate moves | the shortest way scrapes the wall |
+| robotB | a-thousand-guesses | particle filter localisation, resampling, kidnapped robot | the map has two rooms that look the same |
+| robotB | the-night-shift | BOSS | many robots, one yard: tasks, reservations, no deadlock, charging |
+| sigA | too-few-looks | sampling and aliasing, Nyquist, low-pass before sampling | a fast light seems to turn slowly backwards |
+| sigA | which-notes | discrete Fourier transform, then the fast one | find the bells inside a noise |
+| sigA | clean-it | FIR and moving average, delay against smoothness | too smooth arrives too late |
+| sigB | one-wrong-bit | parity, CRC, Hamming code, interleaving for bursts | find and repair a flipped bit |
+| sigB | fewer-marks | Huffman and run lengths, LZ77 idea | the same message in half the lamp blinks |
+| sigB | the-far-light | BOSS | synchronise, filter, decode and correct a signal through storm noise. Its word is LIT |
+| cloudA | near-the-door | CDN: cache keys, TTL, purge, origin shield | the same picture carried across the sea a thousand times |
+| cloudA | grow-in-time | autoscaling with cold starts, pre-warming, scheduled scaling | the new one is ready after the crowd has gone |
+| cloudA | pay-for-what | serverless against always-on, reserved and spot capacity | the cheapest choice changes with the load |
+| cloudA | nothing-lost | queue visibility time, retries, dead-letter queue and redrive | one poisoned message blocks the rest |
+| cloudB | who-may | identity policies: deny wins, least privilege, short-lived roles | one wildcard opens every door |
+| cloudB | which-street | subnets, longest prefix match, route tables, security groups | a private shelf that the whole world can reach |
+| cloudB | one-tells-many | publish and fan out, slow subscriber, filters, isolation | the slow reader must not stop the fast one |
+| cloudB | two-coasts | BOSS | regions, DNS failover with TTL, replication lag, RPO and RTO, a budget |
+| webA | have-you-got | HTTP caching: ETag, max-age, stale-while-revalidate, Vary | send the page only if it changed |
+| webA | page-by-page | cursor pagination, filters, stable order, limits | rows move while the reader turns pages |
+| webA | old-friends | API versioning and compatible change, unknown fields, deprecation | an old client that never updates |
+| webA | ask-once | GraphQL-style nested queries, N plus one, batching loader, depth limit | one question makes a thousand trips |
+| webB | someone-vouches | OAuth authorisation code with PKCE and state, scopes, refresh rotation | a stolen code must be useless |
+| webB | sealed-line | TLS idea: key exchange, certificate chain, expiry, hostname, replay | a polite stranger in the middle |
+| webB | call-me-back | webhooks: signature, timestamp, retries, out of order, idempotent | the same call three times, one of them false |
+| webB | the-front-counter | BOSS, streaming with backpressure, limits, partial failure | an API gateway that must stay polite under load |
+| distA | the-same-diary | Raft log replication, commit index, leader change, log repair | two leaders wrote different pages |
+| distA | old-key | leases and fencing tokens | a sleeper wakes and still believes they hold the lock |
+| distA | what-came-before | Lamport and vector clocks, conflicts | two clocks that disagree about an order |
+| distA | both-off-duty | isolation levels, write skew, lost update, serialisable check | each rule was kept, and together they broke it |
+| distB | they-will-agree | CRDTs: counters, sets, text idea | edits from two ships without a line between them |
+| distB | whisper-round | gossip, failure detection with suspicion | who is alive, when nobody can ask everybody |
+| distB | find-every-word | inverted index, posting lists, ranking with BM25, segments | search a harbour full of letters |
+| distB | the-seven-bells | BOSS | a small replicated store that stays correct through splits, checked for linearisability |
+| dsxA | only-the-kth | quickselect, bad pivots, median of medians idea | sorting everything to find one |
+| dsxA | which-first | interval dynamic programming | the order of cutting changes the price |
+| dsxA | every-choice | bitmask dynamic programming | visit twelve houses, shortest round |
+| dsxA | round-in-circles | strongly connected components, condensation | streets that all lead back |
+| dsxB | paid-to-walk | Bellman-Ford, negative cycles | a road that gives money back, and a loop that is too good |
+| dsxB | how-much-through | maximum flow and minimum cut, matching | the narrowest place decides |
+| dsxB | meet-above | lowest common ancestor by binary lifting, rerooting | many questions about a tall family tree |
+| dsxB | the-deep-stair | BOSS | mixed hard questions where the kind is not named |
+| deepA | yes-or-no | logistic regression, cross-entropy, calibration, class weights | a line that says how sure it is |
+| deepA | many-small-ones | boosting and bagging, learning rate, early stop | many weak judges beat one strong one |
+| deepA | fewer-numbers | PCA by power iteration, scaling first | thirty gauges that say three things |
+| deepA | small-window | convolution, stride, sharing weights, pooling | find the same mark anywhere in a picture |
+| deepB | downhill-faster | momentum, Adam, normalisation, learning rate schedule, exploding gradients | a narrow valley that throws you from side to side |
+| deepB | is-it-better | A/B tests: power, sample size, peeking, multiple tests, CUPED idea | stop early and fool yourself |
+| deepB | you-may-like | matrix factorisation, implicit feedback, cold start, ranking metrics, feedback loops | recommend books in a harbour library |
+| deepB | the-mirror-room | BOSS, an ML system: features at serving time, leakage, skew, retraining, rollout | good in the test, bad in the harbour |
+| llmA | in-pieces | byte pair encoding, spaces, unknown text | cut words so that common ones are cheap |
+| llmA | how-bold | temperature, top-k, top-p, repetition | boring, or mad |
+| llmA | where-it-stands | positions: sinusoidal and rotary, long contexts | the same words in another order |
+| llmA | small-change | LoRA: low rank update, merging, what to freeze | teach the mill one accent without rebuilding it |
+| llmB | which-is-better | reward from pairs (Bradley-Terry), DPO, reward hacking | it learns to please the judge instead of the reader |
+| llmB | near-enough | approximate nearest neighbours: HNSW graph, recall against time | find the closest of a million quickly |
+| llmB | only-valid | constrained decoding with a grammar, tool calls, MCP-style discovery | the answer must always fit the form |
+| llmB | the-word-mill | BOSS, training across machines: data and tensor parallel, gradient accumulation, checkpoints, a slow worker, a dead one | |
+| langA | into-words | tokeniser, longest match, positions for errors | |
+| langA | what-binds | expression parser with precedence, syntax tree | |
+| langA | does-it-fit | type checking and simple inference | catch the mistake before the night begins |
+| langA | small-steps | bytecode compiler and stack machine | |
+| langB | who-still-holds-it | garbage collection: reference counts, cycles, mark and sweep, generations | |
+| langB | hot-path | optimising: constant folding, dead code, inline cache, when a JIT pays | |
+| langB | any-pattern | regular expressions with an automaton, catastrophic backtracking | one bad pattern stops the whole office |
+| langB | the-translators | BOSS | a small language from text to running program under a budget |
+| pixelA | one-frame | game loop: fixed step with interpolation | fast machines run the show faster |
+| pixelA | did-they-touch | collision: broad phase with a grid, swept tests, tunnelling | the fast ball passes through the wall |
+| pixelA | from-here | vectors, matrices, projection, order of transforms | draw a cube as seen from the last row |
+| pixelB | what-is-hidden | rasterising a triangle, depth buffer, back faces | |
+| pixelB | who-did-what | netcode: prediction, reconciliation, lag compensation idea | two players, one ball, and a long wire |
+| pixelB | the-picture-house | BOSS | a small show with moving things under a frame budget: culling, pooling, level of detail |
+| bookA | first-in-line | matching engine: price-time priority, partial fills, cancel in constant time | the queue at one price, and a cancel in the middle |
+| bookA | from-the-tape | rebuild the order book from a feed: sequence numbers, gaps, two lines A and B, snapshot recovery | one lost message and every price after it is a lie |
+| bookA | both-sides | market making: spread, inventory skew, adverse selection | you buy all day, just before it falls |
+| bookA | place-in-line | queue position, order types (limit, immediate or cancel, post only), maker and taker fees | |
+| bookB | without-a-ripple | execution: TWAP, VWAP, participation, market impact, implementation shortfall | sell a shipload without moving the price |
+| bookB | before-it-leaves | pre-trade risk checks, position and loss limits, kill switch, runaway orders, idempotent order ids | the check must be fast and never skipped |
+| bookB | they-move-together | pairs: spread, z-score, hedge ratio, break of the relation, costs | |
+| bookB | the-opening-bell | BOSS, tick to trade | feed, book, quote, risk and orders together through an opening auction and a shock |
+| quantA | a-fair-price | expected value, variance, conditional probability, linearity | she offers bets, take only the good ones |
+| quantA | how-much | Kelly fraction, ruin, half Kelly, uncertain edge | a good bet played too big |
+| quantA | what-you-know-now | Bayes, updating, selection effects | |
+| quantA | walk-home | random walks, martingales, stopping times, gambler's ruin, Markov chains | |
+| quantB | the-right-to-buy | options: payoff, replication, binomial tree, Black-Scholes, delta and gamma hedging | price it by building it, not by guessing the future |
+| quantB | a-million-nights | Monte Carlo: error as one over root n, control variates, antithetic, seeds | |
+| quantB | eggs-and-baskets | covariance, correlation, minimum variance portfolio, shrinkage, risk | |
+| quantB | the-dice-house | BOSS, honest backtest: lookahead, survivorship, costs, many tries, out of sample, deflated Sharpe idea | the best of a thousand strategies is luck |
+| fastA | next-to-it | cache lines, stride, arrays of fields against array of records, prefetch | the same sum, eight times slower |
+| fastA | do-not-touch | false sharing, padding, ownership of a line between cores | two counters that have nothing to do with each other |
+| fastA | guess-the-road | branch prediction, sorted data, branchless choice | |
+| fastA | one-writer | single producer single consumer ring, acquire and release, cached indexes | |
+| fastB | nothing-new | no allocation on the hot path: pools, arenas, fixed-point prices, warm-up | |
+| fastB | the-slowest-one | tail latency, histograms, coordinated omission, jitter, pinning, busy polling | the average is lovely and the 99.9th is a disaster |
+| fastB | read-without-asking | seqlock, read-copy-update idea, the ABA problem | |
+| fastB | the-short-wire | BOSS | a budget of nanoseconds from packet to order: decode, book, decide, send; spend it well |
+
+Workshop tracks of part three: `hft` (C++23, `check.cpp`), `embedded` (C11 compiled with gcc on the computer against simulated registers, `check.py`), `go` (standard library only, offline, `check.py`), `ts` (TypeScript run by Node with types removed, `check.py`).
