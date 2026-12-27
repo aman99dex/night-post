@@ -4,9 +4,9 @@ Written 27 December 2026 from five research reports in [docs/research](docs/rese
 
 Labels: **Measured** = we ran it. **Sourced** = read on a page linked in the research. **Guess** = our judgement, not tested yet.
 
-## 0. Where it stands (27 December 2026, third pass)
+## 0. Where it stands (28 December 2026, fourth pass)
 
-**Fifteen acts are built and playable: 125 nights.** Beside them stands a workshop of 125 small jobs with real tools: HFT in C++, embedded C, Rust, C++, Python, the machine, SQL and DevOps (`npm run workshop`). This section wins wherever an older section disagrees.
+**Thirty-one acts are built and playable: 248 nights.** Beside them stands a workshop of 125 small jobs with real tools: HFT in C++, embedded C, Rust, C++, Python, the machine, SQL and DevOps (`npm run workshop`). This section wins wherever an older section disagrees.
 
 It is now built for one player, Aman. So testers, market, rivals and release plans below are history, kept only for reference.
 
@@ -24,9 +24,9 @@ It is now built for one player, Aman. So testers, market, rivals and release pla
 
 How a night works: read the letter, write code, survive three growing waves, then the same code is checked on four hidden nights. Hints open one at a time, only after a new failed attempt. A won window starts to flicker after 3 days, then 7, 20 and 60, and asks you to rebuild it from an empty page. `lib.py` keeps your own functions for later nights.
 
-**Every night of all fifteen acts was won in a real browser with real clicks**, and every starting program was seen to lose with a clear message.
+**Every night of all thirty-one acts was won in a real browser with real clicks**, and every starting program was seen to lose with a clear message.
 
-**Not covered yet:** REST, GraphQL and gRPC design, HTTP caching, TLS, OAuth. DNS, networks and IAM in a real cloud, disaster recovery. Raft log replication, fencing tokens, isolation levels, inverted indexes. Quickselect, interval and bitmask DP, strongly connected components. Logistic regression, boosting, CNN, A/B test statistics, recommenders. Tokenisation, sampling, LoRA, RLHF, HNSW, MCP. No Go, Java or TypeScript track. Speaking aloud under time pressure.
+**Not covered yet:** gRPC, MCP, a Java track, a real cloud account, disaster recovery drills. Speaking aloud under time pressure.
 
 **Not known yet:** whether it is fun and whether the difficulty is right. Only bots and Claude have played it.
 

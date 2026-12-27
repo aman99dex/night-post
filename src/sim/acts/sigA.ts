@@ -166,7 +166,7 @@ while is_open():
   view: r => {
     const w = r.world, hand = r.L.slice(0, r.nextL).filter(l => l.state === 'hand'), l = hand[0] ?? r.tray[0], log = w.log[w.log.length - 1], n = l ? w.of.get(l).n : 0, all = log ? [...log.bells.map((b: any) => [b.note, b.loud, log.said.has(b.note)]), ...log.extra.slice(0, 8).map((v: number) => [v, .1, false])] as [number, number, boolean][] : [], open = [...hand, ...r.tray].slice(0, 20), gone = w.log.filter((x: any) => x.late).length;
     return [
-      { kind: 'line', label: l ? `Strip ${l.h.at.id}: the first 80 of ${n} numbers` : 'No strip on the table', v: l ? l.h.at.sound.a.slice(0, 80).map((x: Val) => x instanceof Flt ? x.f : typeof x === 'number' ? x : 0) : [] },
+      { kind: 'line', label: l ? `Strip ${l.h.at.id}: ${n > 80 ? `the first 80 of ${n}` : `all ${n}`} numbers` : 'No strip on the table', v: l ? l.h.at.sound.a.slice(0, 80).map((x: Val) => x instanceof Flt ? x.f : typeof x === 'number' ? x : 0) : [] },
       { kind: 'bars', label: log ? `Bells in strip ${log.id}, by note. Red: ${log.bells.length - all.filter(x => x[2]).length} missed, ${log.extra.length} not there` : 'Nothing answered yet', v: all.map(x => Math.round(x[1] * 100) / 100), names: all.map(x => String(x[0])), max: 1.3, bad: red(all.length, i => !all[i][2]), mark: red(all.length, i => all[i][2]) },
       { kind: 'bars', label: `Wait of each open strip, in thousand ticks. ${gone} of the last ${w.log.length} came too late`, v: open.map(l => Math.round((r.vm.now - l.at) / 100) / 10), limit: w.allow / 1000, bad: red(open.length, i => r.vm.now > open[i].due) },
     ];

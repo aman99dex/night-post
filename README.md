@@ -21,6 +21,22 @@ Each night has three waves, and each wave is bigger. Code that works for 8 lette
 | The clockmaker | 5 | Python in depth: generators, shared references, decorators, special methods, an event loop |
 | The weather house | 9 | machine learning: gradient descent, honest testing, trees, backpropagation, embeddings, attention, drift |
 | The couriers | 9 | AI agents: tool loops, small context, retrieval, prompt injection, asking a person, evaluation, planning |
+| The lamp works | 7 | electronics: Ohm's law, sensors, capacitors, relays, analogue to digital, feedback, batteries |
+| The silent machine | 8 | a computer from NAND gates: adders, registers, state machines, an instruction set, a pipeline |
+| The engine room | 8 | embedded: timers, interrupts, debouncing, ring buffers, I2C, priority inversion, sleep, safe updates |
+| The walking yard | 8 | robotics: PID control, dead reckoning, sensor fusion, arms, path following, path planning, particle filters, fleets |
+| The listening post | 6 | signals: sampling, Fourier transforms, filters, error correction, compression, a receiver |
+| The weather balloons | 8 | cloud: edge caches, autoscaling, cost, queues, permissions, subnets, fan-out, failover |
+| The front counter | 8 | web backends: HTTP caching, paging, API versions, GraphQL batching, OAuth, TLS, webhooks |
+| The seven bells | 8 | distributed systems: replicated logs, fencing tokens, vector clocks, isolation, CRDTs, gossip, search, quorums |
+| The deep stair | 8 | the hardest DSA: quickselect, interval and bitmask DP, components, negative edges, flow, common ancestors |
+| The mirror room | 8 | more machine learning: honest scores, boosting, PCA, convolution, optimisers, A/B tests, recommenders |
+| The word mill | 8 | inside language models: tokens, sampling, positions, LoRA, preferences, HNSW, structured output, training on many machines |
+| The translators | 8 | compilers: lexers, parsers, type inference, bytecode, garbage collection, hot paths, regular expressions |
+| The picture house | 6 | games and graphics: the frame, collisions, cameras, depth, online play |
+| The exchange | 8 | trading systems: order matching, market data, queues, order types, slicing, risk checks, pairs, market making |
+| The dice house | 8 | quant maths: expected value, bet sizing, testing an edge, ruin, options, Monte Carlo, risk, false discoveries |
+| The short wire | 8 | low latency: memory layout, false sharing, branches, lock-free queues, allocation, honest timing, clocks |
 
 Every act is open from the start, so you can go where you like. The atlas shows what each act teaches and what you have done. Every night you win can be watched again, next to the code you started with.
 
@@ -57,7 +73,7 @@ The design is in [DESIGN.md](DESIGN.md).
 
 ## The workshop
 
-Small jobs with real tools, in your own editor: Rust, C++, Python, the machine under your programs, SQL and DevOps. A little program checks your file every time you save it.
+Small jobs with real tools, in your own editor: HFT in C++, embedded C, Rust, C++, Python, the machine under your programs, SQL and DevOps. A little program checks your file every time you save it.
 
 ```
 npm install

@@ -130,7 +130,7 @@ while is_open():
       return [
         { kind: 'grid', label: 'One puppet in each hall. Blue: the height in the book. Red: a bad picture. Dark: film jammed', w: wide, v },
         { kind: 'line', label: `Hall ${f.name}, height in each picture. Dashed: the book${f.bad ? '. ' + s.why : ''}`, v: f.told.slice(), v2: f.real.slice() },
-        { kind: 'bars', label: 'Good pictures of every 100 in each hall. You need 95', v: s.halls.map((h: Hall) => h.seen ? Math.round(100 * h.good / h.seen) : 100), names: s.halls.map((h: Hall) => `${h.name}, ${h.pace} a second`), max: 100, limit: 95, bad: s.halls.flatMap((h: Hall) => h.seen && h.good < h.seen * .95 ? [h.n] : []) },
+        { kind: 'bars', label: 'Good pictures of every 100 in each hall. You need 95', v: s.halls.map((h: Hall) => h.seen ? Math.round(100 * h.good / h.seen) : 100), names: s.halls.map((h: Hall) => `${h.name}, ${h.pace} a second`), max: 100, least: true, limit: 95, bad: s.halls.flatMap((h: Hall) => h.seen && h.good < h.seen * .95 ? [h.n] : []) },
       ];
     },
     hints: ["Look at the first panel. In the hall with the most pictures a second, the puppet hurries. In the slow hall it crawls. Your code moves it once for each picture. What does the lamp of a hall have to do with the time of the show?",
