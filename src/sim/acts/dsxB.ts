@@ -35,7 +35,7 @@ const hill = (r: Run, w: number, kind: number): Hill => {
   const hard = w > 0 && r.rnd() < .65;
   for (; ;) {
     const id = shuffle(Array.from({ length: n }, (_, i) => i), r.rnd), at: number[][] = [], high = id.map(() => pick(r, 0, 25)); let roads: Road[] = [];
-    for (let i = 0; i < n; i++) at[id[i]] = [((i % C) + .5 + (r.rnd() - .5) * .6) / C, (Math.floor(i / C) + .5 + (r.rnd() - .5) * .6) / R];
+    for (let i = 0; i < n; i++) at[id[i]] = [((i % C) + .5 + (r.rnd() - .5) * .3) / C, (Math.floor(i / C) + .5 + (r.rnd() - .5) * .3) / R];
     const toll = (a: number, b: number) => w ? pick(r, 0, 10) + high[a] - high[b] : pick(r, 1, 20), add = (a: number, b: number) => { if (r.rnd() < .5) [a, b] = [b, a]; const u = r.rnd(); if (u < .85) roads.push([a, b, toll(a, b)]); if (u < .22) roads.push([b, a, toll(b, a)]) };
     for (let i = 0; i < n; i++) { const x = i % C, y = Math.floor(i / C); if (x + 1 < C) add(id[i], id[i + 1]); if (y + 1 < R) { add(id[i], id[i + C]); if (x + 1 < C) add(id[i], id[i + C + 1]); if (x) add(id[i], id[i + C - 1]) } }
     const start = id[pick(r, 0, R - 1) * C], goal = id[pick(r, 0, R - 1) * C + C - 1]; if (!reach(n, roads, start).has(goal)) continue;
